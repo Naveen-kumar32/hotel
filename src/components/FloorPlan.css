@@ -1,0 +1,164 @@
+.plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--f-body);
+}
+
+.plan__terrace {
+  stroke: var(--c-line-strong);
+  stroke-width: 1;
+}
+
+.plan--unit .plan__terrace {
+  fill: rgba(241, 236, 227, 0.025);
+  stroke: var(--c-line);
+}
+
+.plan__hatch-line {
+  stroke: rgba(241, 236, 227, 0.07);
+  stroke-width: 1;
+}
+
+.plan__envelope {
+  fill: var(--c-charcoal);
+  stroke: var(--c-ivory-60);
+  stroke-width: 2.5;
+}
+
+.plan__spine {
+  fill: rgba(241, 236, 227, 0.03);
+}
+
+/* Units */
+.plan__unit-fill {
+  fill: transparent;
+  transition: fill 0.5s var(--ease-out);
+}
+
+.plan__room {
+  fill: none;
+  stroke: rgba(241, 236, 227, 0.32);
+  stroke-width: 1.2;
+  transition: stroke 0.5s var(--ease-out);
+}
+
+.plan__unit-edge {
+  fill: none;
+  stroke: var(--c-ivory-80);
+  stroke-width: 3;
+  transition: stroke 0.5s var(--ease-out);
+}
+
+.plan__glyph {
+  fill: none;
+  stroke: rgba(241, 236, 227, 0.22);
+  stroke-width: 1;
+}
+
+.plan__label {
+  fill: var(--c-ivory-60);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.plan__badge circle {
+  fill: var(--c-black);
+  stroke: var(--c-champagne);
+  stroke-width: 1;
+  transition: fill 0.4s var(--ease-out);
+}
+
+.plan__badge text {
+  fill: var(--c-champagne-light);
+  font-family: var(--f-display);
+  font-size: 17px;
+}
+
+.plan__unit.is-interactive {
+  cursor: pointer;
+  outline: none;
+}
+
+.plan__unit.is-hovered .plan__unit-fill,
+.plan__unit.is-interactive:focus-visible .plan__unit-fill {
+  fill: rgba(200, 167, 116, 0.08);
+}
+
+.plan__unit.is-selected .plan__unit-fill {
+  fill: rgba(200, 167, 116, 0.14);
+}
+
+.plan__unit.is-selected .plan__room,
+.plan__unit.is-hovered .plan__room {
+  stroke: rgba(226, 205, 162, 0.6);
+}
+
+.plan__unit.is-selected .plan__unit-edge {
+  stroke: var(--c-champagne);
+}
+
+.plan__unit.is-selected .plan__badge circle {
+  fill: var(--c-champagne);
+}
+
+.plan__unit.is-selected .plan__badge text {
+  fill: var(--c-black);
+}
+
+.plan__unit.is-dimmed .plan__room,
+.plan__unit.is-dimmed .plan__glyph {
+  stroke: rgba(241, 236, 227, 0.14);
+}
+
+.plan__unit.is-dimmed .plan__label {
+  fill: var(--c-ivory-40);
+}
+
+/* Core */
+.plan__core rect:first-child {
+  fill: var(--c-graphite);
+  stroke: var(--c-ivory-60);
+  stroke-width: 2;
+}
+
+.plan__lift {
+  fill: none;
+  stroke: rgba(241, 236, 227, 0.35);
+}
+
+.plan__north path {
+  fill: var(--c-champagne);
+}
+
+.plan__north text {
+  fill: var(--c-ivory-60);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+/* Compact previews */
+.plan--compact .plan__badge,
+.plan--compact .plan__glyph {
+  display: none;
+}
+
+.plan--compact .plan__room {
+  stroke: rgba(241, 236, 227, 0.22);
+}
+
+@media (max-width: 767px) {
+  .plan:not(.plan--unit) .plan__label {
+    display: none;
+  }
+  .plan__badge circle {
+    r: 24px;
+  }
+  .plan__badge text {
+    font-size: 24px;
+  }
+}

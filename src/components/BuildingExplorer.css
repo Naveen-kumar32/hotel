@@ -1,0 +1,360 @@
+.explorer {
+  background:
+    radial-gradient(60% 50% at 30% 60%, rgba(42, 53, 77, 0.35), transparent 70%),
+    var(--c-charcoal);
+  border-top: 1px solid var(--c-line);
+}
+
+.explorer__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem 4rem;
+}
+
+.explorer__hint {
+  max-width: 26rem;
+  color: var(--c-ivory-60);
+  font-size: var(--fs-small);
+}
+
+.explorer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: center;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+/* ---------- Stage ---------- */
+.explorer__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  outline: none;
+}
+
+.explorer__stage:focus-visible {
+  outline: 1px solid var(--c-champagne);
+  outline-offset: 8px;
+}
+
+.tower {
+  width: auto;
+  height: min(82vh, 860px);
+  max-width: 100%;
+  overflow: visible;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tower__ground {
+  stroke: var(--c-line-strong);
+}
+
+.tower__podium {
+  fill: #141821;
+  stroke: rgba(241, 236, 227, 0.25);
+}
+
+.tower__lobby {
+  fill: #e7b672;
+  opacity: 0.55;
+}
+
+.tower__planting {
+  fill: #2c3a2d;
+}
+
+.tower__window {
+  fill: #f2c27e;
+}
+
+.tower__slab {
+  stroke: rgba(241, 236, 227, 0.32);
+  stroke-width: 1.2;
+}
+
+.tower__crown {
+  fill: none;
+  stroke: rgba(241, 236, 227, 0.75);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.tower__fin {
+  fill: none;
+  stroke: url(#tower-fin);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.tower__selected {
+  fill: rgba(200, 167, 116, 0.45);
+  stroke: var(--c-champagne-light);
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 10px rgba(200, 167, 116, 0.6));
+  pointer-events: none;
+}
+
+.tower__hover {
+  fill: rgba(241, 236, 227, 0.16);
+  pointer-events: none;
+}
+
+.tower__hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.tower__zone {
+  cursor: pointer;
+}
+
+.tower__zone line {
+  stroke: var(--c-line-strong);
+}
+
+.tower__zone text,
+.tower__hover-label,
+.tower__indicator text {
+  font-family: var(--f-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.tower__zone text {
+  fill: var(--c-ivory-60);
+  transition: fill 0.3s;
+}
+
+.tower__zone:hover text {
+  fill: var(--c-champagne-light);
+}
+
+.tower__hover-label {
+  fill: var(--c-ivory-80);
+  pointer-events: none;
+}
+
+.tower__indicator line {
+  stroke: var(--c-champagne);
+  stroke-dasharray: 2 4;
+}
+
+.tower__indicator circle {
+  fill: var(--c-champagne);
+}
+
+.tower__indicator text {
+  fill: var(--c-champagne-light);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+.explorer__note {
+  margin-top: 1rem;
+  font-size: 0.5625rem;
+  color: var(--c-ivory-40);
+}
+
+/* ---------- Panel ---------- */
+.explorer__panel {
+  display: flex;
+  flex-direction: column;
+  max-width: 36rem;
+}
+
+.explorer__zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.explorer__zone {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--c-line);
+  color: var(--c-ivory-60);
+  transition: color 0.4s, border-color 0.4s, background-color 0.4s;
+}
+
+.explorer__zone:hover {
+  color: var(--c-ivory);
+  border-color: var(--c-line-strong);
+}
+
+.explorer__zone.is-active {
+  color: var(--c-black);
+  background: var(--c-champagne-light);
+  border-color: var(--c-champagne-light);
+}
+
+.explorer__level {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.explorer__level-label {
+  color: var(--c-ivory-60);
+  padding-bottom: 1.1rem;
+}
+
+.explorer__level-num-wrap {
+  overflow: hidden;
+}
+
+.explorer__level-num {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: clamp(4.5rem, 3rem + 5vw, 8rem);
+  line-height: 0.85;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.explorer__stepper {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+  padding-bottom: 0.5rem;
+}
+
+.explorer__stepper button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 50%;
+  transition: background-color 0.4s, color 0.4s, opacity 0.3s;
+}
+
+.explorer__stepper button:hover:not(:disabled) {
+  background: var(--c-ivory);
+  color: var(--c-black);
+}
+
+.explorer__stepper button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.explorer__zone-name {
+  margin-top: 1.75rem;
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+}
+
+.explorer__zone-desc {
+  margin-top: 0.75rem;
+  color: var(--c-ivory-80);
+}
+
+.explorer__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  margin-top: 2rem;
+}
+
+.explorer__facts dt {
+  color: var(--c-ivory-40);
+  margin-bottom: 0.35rem;
+}
+
+.explorer__facts dd {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.explorer__facts .is-available {
+  color: var(--c-champagne-light);
+}
+
+.explorer__facts .is-reserved {
+  color: var(--c-ivory-60);
+}
+
+.explorer__types {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 1.75rem;
+}
+
+.explorer__type {
+  padding: 0.45rem 0.8rem;
+  background: rgba(241, 236, 227, 0.06);
+  color: var(--c-ivory-80);
+}
+
+.explorer__elev {
+  color: var(--c-ivory-40);
+  letter-spacing: 0.16em;
+}
+
+.explorer__preview {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--c-line);
+}
+
+.explorer__preview-meta {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  font-size: var(--fs-small);
+  color: var(--c-ivory-60);
+}
+
+.explorer__preview-meta .label {
+  color: var(--c-champagne);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1099px) {
+  .explorer__head {
+    grid-template-columns: 1fr;
+  }
+  .explorer__grid {
+    grid-template-columns: 1fr;
+  }
+  .explorer__panel {
+    max-width: none;
+  }
+  .tower {
+    height: min(70vh, 720px);
+  }
+}
+
+@media (max-width: 767px) {
+  .tower {
+    height: auto;
+    width: 100%;
+    max-height: 68vh;
+  }
+  .explorer__zones {
+    margin-bottom: 1.75rem;
+  }
+  .explorer__preview {
+    grid-template-columns: 1fr;
+  }
+  .explorer__preview-plan {
+    max-width: 20rem;
+  }
+}
