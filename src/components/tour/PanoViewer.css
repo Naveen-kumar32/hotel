@@ -1,0 +1,64 @@
+.pano {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--night);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+.pano:active { cursor: grabbing; }
+.pano:focus-visible { box-shadow: inset 0 0 0 2px var(--brass-2); }
+
+.pano__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.pano__flat {
+  position: absolute;
+  inset: 0;
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+}
+
+.pano__spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+  will-change: transform;
+}
+.pano__spot-ring {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 6px, rgba(255, 255, 255, 0.12) 7px);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14), 0 6px 22px rgba(0, 0, 0, 0.35);
+  animation: pano-pulse 2.4s var(--ease-io) infinite;
+}
+.pano__spot-label {
+  padding: 0.35rem 0.6rem;
+  background: rgba(15, 17, 21, 0.78);
+  color: var(--on-night);
+  font-family: var(--f-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pano__spot:hover .pano__spot-ring, .pano__spot:focus-visible .pano__spot-ring { background: radial-gradient(circle, var(--brass-2) 0 8px, rgba(196, 160, 106, 0.25) 9px); }
+@keyframes pano-pulse { 50% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.06), 0 6px 22px rgba(0, 0, 0, 0.35); } }
+
+.pano__loading, .pano__error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--on-night-2);
+  pointer-events: none;
+}
+.pano--loading .pano__loading { background: var(--night); }

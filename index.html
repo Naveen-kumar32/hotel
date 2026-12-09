@@ -3,17 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#08080a" />
-    <meta name="description" content="Aurelis Residences — private waterfront residences where architecture, nature and refined interiors come together." />
-    <title>Aurelis Residences — An Elevated Way of Living</title>
+    <meta name="theme-color" content="#f2eee6" />
+    <meta name="description" content="Explore Elysian Hotel & Resort floor by floor: choose a level on the facade, step into a room and see the view from its window." />
+    <title>Elysian Hotel &amp; Resort — Explore the building</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap"
     />
-    <link rel="preload" as="image" href="/images/hero/hero-clifftop-residences.jpg" fetchpriority="high" />
+    <script>
+      // Warm the facade image only when the visitor lands on the building view
+      const sample = !sessionStorage.getItem('elysian.activeProject');
+      if (sample && !location.hash.startsWith('#/admin')) {
+        const j = document.createElement('link');
+        Object.assign(j, { rel: 'preload', as: 'fetch', href: '/data/projects/elysian/project.json', crossOrigin: 'anonymous' });
+        document.head.appendChild(j);
+      }
+      if (sample && (!location.hash || location.hash === '#/' || location.hash.startsWith('#/?'))) {
+        const l = document.createElement('link');
+        Object.assign(l, { rel: 'preload', as: 'image', fetchPriority: 'high' });
+        l.setAttribute('imagesrcset', '/images/architecture/hotel-exterior-1600.jpg 1600w, /images/architecture/hotel-exterior.jpg 2688w');
+        l.setAttribute('imagesizes', '100vw');
+        document.head.appendChild(l);
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

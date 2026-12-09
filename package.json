@@ -1,5 +1,5 @@
 {
-  "name": "aurelis-residences",
+  "name": "elysian-experience",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "placeholders": "node scripts/generate-placeholders.mjs"
+    "validate": "node scripts/validate-project.mjs",
+    "placeholders": "node scripts/generate-placeholders.mjs",
+    "seed": "node scripts/seed-project.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -1,0 +1,38 @@
+.enq {
+  width: min(640px, calc(100vw - 2rem));
+  max-height: calc(100svh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+}
+.enq::backdrop { background: rgba(20, 18, 15, 0.55); }
+.enq__inner { position: relative; padding: clamp(1.5rem, 4vw, 2.5rem); }
+.enq__close { position: absolute; top: 1rem; right: 1rem; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--rule-strong); border-radius: 50%; }
+.enq__close:hover { background: var(--ink); color: var(--paper); }
+.enq__title { font-size: var(--fs-xl); margin: 0.2rem 0 1.25rem; }
+.enq__form { display: grid; gap: 1rem; }
+.enq__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.enq__row--3 { grid-template-columns: 1.4fr 0.8fr 0.8fr; }
+.enq__field { display: grid; gap: 0.3rem; }
+.enq__field > label { font-family: var(--f-mono); font-size: var(--fs-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.enq__field > label em { font-style: normal; color: var(--ink-2); margin-left: 0.4rem; text-transform: none; letter-spacing: 0; }
+.enq input, .enq select, .enq textarea {
+  width: 100%;
+  padding: 0.6rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: transparent;
+  font-size: 1rem;
+}
+.enq textarea { resize: vertical; }
+.enq input:focus, .enq select:focus, .enq textarea:focus { outline: none; border-bottom-color: var(--brass); }
+.enq [aria-invalid='true'] { border-bottom-color: var(--danger); }
+.enq__err { min-height: 1em; font-size: var(--fs-xs); color: var(--danger); }
+.enq__demo { padding: 0.6rem 0.8rem; border: 1px dashed var(--brass-2); font-size: var(--fs-xs); color: var(--brass-text); }
+.enq__form .btn { justify-self: start; }
+.enq__done { display: grid; gap: 1rem; justify-items: start; color: var(--ink-2); }
+.enq__tick { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--brass); border-radius: 50%; color: var(--brass); }
+@media (max-width: 560px) { .enq__row, .enq__row--3 { grid-template-columns: 1fr; } }

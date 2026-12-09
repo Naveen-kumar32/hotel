@@ -1,0 +1,94 @@
+.tour {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--on-night);
+  isolation: isolate;
+}
+
+.tour__head {
+  position: absolute;
+  top: 1.25rem;
+  left: var(--gutter);
+  right: 40%;
+  display: grid;
+  gap: 0.3rem;
+  pointer-events: none;
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.55);
+}
+.tour__head .t-mono { color: var(--on-night); opacity: 0.85; }
+.tour__title { font-size: var(--fs-xl); outline: none; }
+.tour__hint { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+.tour__compass {
+  position: absolute;
+  top: 1.25rem;
+  right: var(--gutter);
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  pointer-events: none;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+.tour__compass svg { width: 64px; height: 64px; }
+.tour__compass circle { fill: rgba(15, 17, 21, 0.55); stroke: rgba(243, 239, 231, 0.45); }
+.tour__compass text { fill: var(--on-night); font-family: var(--f-mono); font-size: 8px; }
+.tour__north { fill: var(--brass-2); }
+.tour__you { fill: var(--on-night); }
+
+.tour__map {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 5.5rem;
+  width: 260px;
+  padding: 0.6rem;
+  background: rgba(242, 238, 230, 0.94);
+  color: var(--ink);
+  display: grid;
+  gap: 0.4rem;
+}
+.tour__map .t-mono { color: var(--ink-2); font-size: 0.625rem; }
+.tour__plan { width: 100%; height: auto; display: block; }
+.mp__room { fill: rgba(150, 112, 62, 0.1); stroke: var(--brass); stroke-width: 4; }
+.mp__spot { cursor: pointer; }
+.mp__spot circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.mp__spot text { fill: var(--ink); font-family: var(--f-mono); font-weight: 600; pointer-events: none; }
+.mp__spot.is-current circle { fill: var(--brass); stroke: var(--brass); }
+.mp__spot.is-current text { fill: #fff; }
+.mp__cone { fill: rgba(150, 112, 62, 0.35); stroke: var(--brass); stroke-width: 1.5; }
+
+.tour__bar {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.tour__bar .btn { background: rgba(15, 17, 21, 0.55); }
+.tour__spots { display: inline-flex; border: 1px solid rgba(243, 239, 231, 0.45); background: rgba(15, 17, 21, 0.55); }
+.tour__spots button {
+  padding: 0.75rem 1rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--on-night-2);
+  transition: background-color 0.3s, color 0.3s;
+}
+.tour__spots button + button { border-left: 1px solid rgba(243, 239, 231, 0.25); }
+.tour__spots button[aria-pressed='true'] { background: var(--on-night); color: var(--night); }
+.tour__note { margin-left: auto; font-size: var(--fs-xs); color: var(--on-night-2); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+
+@media (max-width: 820px) {
+  .tour__head { right: 96px; }
+  .tour__title { font-size: var(--fs-lg); }
+  .tour__hint { display: none; }
+  .tour__map { display: none; }
+  .tour__note { margin-left: 0; flex-basis: 100%; }
+  .tour__spots { order: -1; flex-basis: 100%; overflow-x: auto; }
+  .tour__spots button { flex: 1; white-space: nowrap; }
+}

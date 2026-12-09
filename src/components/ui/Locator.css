@@ -1,0 +1,5 @@
+.locator { display: grid; gap: 0.5rem; }
+.locator__img { aspect-ratio: 2.1 / 1; background: var(--paper-2); }
+.locator .spotlight { fill: rgba(242, 238, 230, 0.62); }
+.locator .hotspot.is-active polygon { fill: transparent; stroke: var(--brass); stroke-width: 1.5; }
+.locator .hotspot.is-idle:hover polygon { stroke: var(--ink); stroke-dasharray: 3 3; }

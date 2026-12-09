@@ -1,0 +1,14 @@
+[
+  {
+    "key": "pano-deluxe-bedroom",
+    "assetId": "ast_pano_deluxe_bedroom",
+    "model": "gpt_image_2_6",
+    "refs": [
+      "1d5a2706-bf20-442c-82a9-2473aafdc0ea"
+    ],
+    "out": "public/images/tours/elysian-deluxe-bedroom-360.jpg",
+    "prompt": "A seamless 360-degree equirectangular panorama (2:1 projection covering 360 degrees horizontally and 180 degrees vertically) photographed from the centre of the deluxe hotel guest room shown in the reference image, at standing eye height. Show the whole room all around: the floor-to-ceiling sliding glass doors to the balcony with gardens beyond, the king bed with ivory linen and upholstered headboard, the reading chair and brass floor lamp, the oak floor and wool rug, travertine and timber-slatted walls, a wardrobe and the doorway to the bathroom, and the ceiling with recessed downlights. Same materials, furniture and golden-hour light as the reference. Correct equirectangular distortion: the horizon is a straight line across the vertical centre, the ceiling stretches across the top edge and the floor across the bottom edge, and the left and right edges join seamlessly. Photorealistic architectural interior photography. No people, no text, no watermark.",
+    "size": "3840x1920",
+    "quality": "high"
+  }
+]

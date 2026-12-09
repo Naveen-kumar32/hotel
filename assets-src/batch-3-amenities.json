@@ -1,0 +1,65 @@
+[
+  {
+    "key": "amenity-lobby",
+    "assetId": "ast_am_lobby",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-lobby.jpg",
+    "prompt": "Interior of the double-height arrival lobby behind the glass atrium of the hotel in the reference image: a tall tiered crystal chandelier, a long travertine reception desk, bronze-framed glazing looking out to the circular forecourt, low lounge seating, large potted olive trees. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark."
+  },
+  {
+    "key": "amenity-restaurant",
+    "assetId": "ast_am_restaurant",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-restaurant.jpg",
+    "prompt": "The hotel's all-day Olive Restaurant in the low east pavilion: tables set with linen and glassware, rattan and oak chairs, a timber slatted ceiling with pendant lights, floor-to-ceiling glass doors opening onto a garden terrace with olive trees. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark."
+  },
+  {
+    "key": "amenity-lounge",
+    "assetId": "ast_am_lounge",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-lounge-bar.jpg",
+    "prompt": "The hotel lounge and bar on the ground floor: a long backlit onyx bar with bronze stools, deep velvet sofas and armchairs, a travertine fireplace, tall windows to the gardens, warm evening lamplight. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark."
+  },
+  {
+    "key": "amenity-spa",
+    "assetId": "ast_am_spa",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-spa.jpg",
+    "prompt": "The hotel spa: a calm indoor heated pool lined in pale stone, timber slatted ceiling, loungers with white towels, full-height glazing to a private garden of olive trees and ferns, soft daylight reflections on the water. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark."
+  },
+  {
+    "key": "amenity-gym",
+    "assetId": "ast_am_gym",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-fitness-studio.jpg",
+    "prompt": "The hotel fitness studio: premium cardio machines and a free-weights area on an oak floor, a mirrored wall, full-height windows on two sides overlooking palms and gardens, bright morning light. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark."
+  },
+  {
+    "key": "amenity-dining",
+    "assetId": "ast_am_dining",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-private-dining.jpg",
+    "prompt": "An intimate private dining room for twelve: a long oak table set for dinner, upholstered chairs, a sculptural brass chandelier, a wine wall behind bronze glass, candlelight and warm evening light. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark."
+  },
+  {
+    "key": "amenity-gardens",
+    "assetId": "ast_am_gardens",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-garden-terrace.jpg",
+    "prompt": "The hotel's garden terrace at the east end: tables shaded by mature olive trees and linen umbrellas, travertine paving, lavender and rosemary planting, low path lights, rolling hills beyond, late golden-hour light. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark."
+  }
+]

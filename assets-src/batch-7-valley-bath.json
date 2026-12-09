@@ -1,0 +1,15 @@
+[
+  {
+    "key": "pano-valley-bathroom-v2",
+    "assetId": "ast_pano_valley_bathroom",
+    "model": "gpt_image_2_6",
+    "size": "3840x1920",
+    "resolution": "4k",
+    "quality": "high",
+    "refs": [
+      "f0879f08-8186-48e3-931f-b1b248653875"
+    ],
+    "out": "public/images/tours/elysian-valley-bathroom-v2-360.jpg",
+    "prompt": "The same hotel bathroom as the reference image, re-photographed as a seamless 360-degree equirectangular panorama from the centre of the room, but WITHOUT any exterior window: it is an interior bathroom beside the corridor, lit by warm cove lighting and backlit mirrors. A walk-in shower with a travertine bench behind clear glass, a floating oak vanity with a stone basin and a round backlit mirror, brushed brass fittings, travertine floor and walls, a niche with folded white towels and a small olive tree in a pot, and one open doorway leading back into the bedroom where the bed and a window to green mountains are visible. Horizon straight across the vertical centre, left and right edges joining seamlessly. Photorealistic architectural photography. No people, no text, no watermark."
+  }
+]

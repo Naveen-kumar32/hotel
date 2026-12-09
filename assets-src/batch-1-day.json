@@ -1,0 +1,58 @@
+[
+  {
+    "key": "interior-deluxe-balcony-room",
+    "assetId": "ast_int_deluxe",
+    "refs": ["b82de8e0-923d-446f-96b4-2bf30bfa5580"],
+    "out": "public/images/interiors/elysian-deluxe-balcony-room.jpg",
+    "prompt": "Photorealistic architectural interior photograph of a deluxe guest room inside the hotel shown in the reference image, using the same materials: warm cream travertine, dark bronze window frames, warm oak. Eye-level view from inside the room toward the facade: floor-to-ceiling sliding glass doors fill the centre of the frame and open onto a balcony with a frameless glass railing and two lounge chairs, softly lit gardens and trees beyond. King bed with ivory linen and a low upholstered headboard on the right, a reading chair and brass floor lamp on the left, oak floor, wool rug, recessed ceiling downlights, warm 3000K interior light mixed with late golden-hour daylight. Calm, minimal, luxurious resort hotel. No people, no text, no logos, no watermark. 24mm lens, straight verticals."
+  },
+  {
+    "key": "interior-corner-suite",
+    "assetId": "ast_int_corner",
+    "refs": ["b82de8e0-923d-446f-96b4-2bf30bfa5580"],
+    "out": "public/images/interiors/elysian-corner-suite.jpg",
+    "prompt": "Photorealistic architectural interior photograph of a corner suite living room inside the hotel shown in the reference image, using the same materials: cream travertine, dark bronze window frames, warm oak, linen. Two floor-to-ceiling glass walls meet at a corner in the centre of the frame, giving a wide wraparound view of palm trees, olive trees and low green hills in golden-hour light. Low sculptural sofa, travertine coffee table, two armchairs, dining table for four with pendant light, oak floor, soft rug, warm 3000K lamps. Calm, minimal, luxurious resort suite. No people, no text, no logos, no watermark. 20mm lens, straight verticals, eye level."
+  },
+  {
+    "key": "interior-valley-room",
+    "assetId": "ast_int_valley",
+    "refs": ["b82de8e0-923d-446f-96b4-2bf30bfa5580"],
+    "out": "public/images/interiors/elysian-valley-room.jpg",
+    "prompt": "Photorealistic architectural interior photograph of a quiet rear-facing guest room in the hotel shown in the reference image, same materials: cream travertine, dark bronze window frames, warm oak. A large picture window with a deep stone window seat fills the centre of the frame, looking out to forested mountains and a green valley in soft morning light. Queen bed with ivory and taupe linen on the left, writing desk with brass lamp on the right, oak floor, textured plaster walls, warm 3000K lamps. Serene, minimal, luxurious resort hotel. No people, no text, no logos, no watermark. 24mm lens, straight verticals, eye level."
+  },
+  {
+    "key": "interior-sky-suite",
+    "assetId": "ast_int_sky",
+    "refs": ["b82de8e0-923d-446f-96b4-2bf30bfa5580"],
+    "out": "public/images/interiors/elysian-sky-suite.jpg",
+    "prompt": "Photorealistic architectural interior photograph of the top-floor Sky Suite in the hotel shown in the reference image, under the deep timber-soffit roof overhang seen on its top floor. Wide living space with a timber slatted ceiling; a full-width wall of sliding glass doors in the centre of the frame opens onto a rooftop terrace with large planters of olive trees and a frameless glass railing, rolling hills and a golden-hour sky beyond. Low modular sofa, travertine table, sculptural lounge chair, oak floor, warm 3000K cove lighting. Calm, expansive, luxurious. No people, no text, no logos, no watermark. 20mm lens, straight verticals, eye level."
+  },
+  {
+    "key": "view-south-day",
+    "assetId": "ast_view_south_day",
+    "refs": ["b82de8e0-923d-446f-96b4-2bf30bfa5580"],
+    "out": "public/images/views/elysian-view-south-day.jpg",
+    "prompt": "Photorealistic view looking straight out from a third-floor balcony of the hotel in the reference image, toward the front of the hotel: the circular cobblestone forecourt below with its central planted roundabout and large boulder, manicured hedges, white hydrangeas, olive trees and palms, and rolling green hills on the horizon under a warm golden-hour sky with soft clouds. A frameless glass balcony railing with a thin bronze top rail runs across the bottom of the frame. Same landscaping and colours as the reference. No people, no cars, no text, no watermark. 24mm lens, eye level, straight horizon."
+  },
+  {
+    "key": "view-north-day",
+    "assetId": "ast_view_north_day",
+    "refs": ["b82de8e0-923d-446f-96b4-2bf30bfa5580"],
+    "out": "public/images/views/elysian-view-north-day.jpg",
+    "prompt": "Photorealistic view through a large bronze-framed picture window at the rear of the hotel in the reference image, looking north over a quiet green valley toward forested mountains like those on the right of the reference: terraced olive groves and vineyards, cypress trees, a small stone farmhouse and a winding country lane, soft clear morning light with gentle haze between the ridges. The thin dark bronze window frame edges are just visible at the left and right edges of the frame. No people, no text, no watermark. 28mm lens, eye level, straight horizon."
+  },
+  {
+    "key": "view-east-day",
+    "assetId": "ast_view_east_day",
+    "refs": ["b82de8e0-923d-446f-96b4-2bf30bfa5580"],
+    "out": "public/images/views/elysian-view-east-day.jpg",
+    "prompt": "Photorealistic view from an upper-floor east-facing corner window of the hotel in the reference image: the hotel's lush gardens, olive trees and palms in the foreground below, the low restaurant pavilion roof edge at the lower left, and layered blue-green mountains and rolling hills receding to the horizon, early morning sunrise light with soft mist in the valleys. A slim dark bronze window mullion is visible at one edge. Same landscape character and colours as the reference. No people, no text, no watermark. 24mm lens, eye level, straight horizon."
+  },
+  {
+    "key": "view-west-day",
+    "assetId": "ast_view_west_day",
+    "refs": ["b82de8e0-923d-446f-96b4-2bf30bfa5580"],
+    "out": "public/images/views/elysian-view-west-day.jpg",
+    "prompt": "Photorealistic view from an upper-floor west-facing corner window of the hotel in the reference image: tall palm trees and a grove of olive trees in the foreground gardens, a garden path with low lights, gentle hills on the horizon, and a warm amber sunset sky with soft clouds, the sun low near the horizon. A slim dark bronze window mullion is visible at one edge. Same landscape character and colours as the reference. No people, no text, no watermark. 24mm lens, eye level, straight horizon."
+  }
+]

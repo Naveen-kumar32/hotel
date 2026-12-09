@@ -1,0 +1,7 @@
+.calib { height: 100%; display: grid; grid-template-columns: 1fr 340px; outline: none; }
+.calib__poly { fill: rgba(150, 112, 62, 0.18); stroke: #ff3df0; stroke-width: 1.5; }
+.calib__pt { fill: #fff; stroke: #ff3df0; stroke-width: 2; cursor: grab; vector-effect: non-scaling-stroke; }
+.calib__pt.is-sel { fill: #ff3df0; }
+.calib__panel { display: grid; grid-template-rows: auto auto auto 1fr; gap: 0.75rem; padding: 1rem; border-left: 1px solid var(--rule); background: var(--paper-2); min-height: 0; }
+.calib__sel { font-family: var(--f-mono); font-size: 0.75rem; }
+.calib pre { overflow: auto; font-size: 0.6875rem; background: var(--paper); padding: 0.75rem; border: 1px solid var(--rule); }

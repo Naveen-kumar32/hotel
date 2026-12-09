@@ -1,0 +1,30 @@
+[
+  {
+    "key": "view-south-night",
+    "assetId": "ast_view_south_night",
+    "refs": ["$job:view-south-day"],
+    "out": "public/images/views/elysian-view-south-night.jpg",
+    "prompt": "The exact same view and composition as the reference image, transformed to night shortly after dusk: deep blue sky with a few stars, the gardens lit by warm uplights in the olive trees and palms, warm path lights around the cobblestone forecourt, the planted roundabout softly lit, distant hills as dark silhouettes. Keep every element, the camera position and the glass balcony railing identical. Photorealistic, no people, no text, no watermark."
+  },
+  {
+    "key": "view-north-night",
+    "assetId": "ast_view_north_night",
+    "refs": ["$job:view-north-day"],
+    "out": "public/images/views/elysian-view-north-night.jpg",
+    "prompt": "The exact same view and composition as the reference image, transformed to a clear moonlit night: dark blue sky with stars, moonlight on the mountain ridges, the valley in deep shadow with a few warm windows glowing in the stone farmhouse and distant village lights. Keep every element, the camera position and the window frame edges identical. Photorealistic, no people, no text, no watermark."
+  },
+  {
+    "key": "view-east-night",
+    "assetId": "ast_view_east_night",
+    "refs": ["$job:view-east-day"],
+    "out": "public/images/views/elysian-view-east-night.jpg",
+    "prompt": "The exact same view and composition as the reference image, transformed to blue hour after sunset: deep indigo sky, layered mountains as soft dark silhouettes, the hotel gardens below lit with warm uplights in the olive trees and palms, the pavilion roof edge catching warm light. Keep every element, the camera position and the window mullion identical. Photorealistic, no people, no text, no watermark."
+  },
+  {
+    "key": "view-west-night",
+    "assetId": "ast_view_west_night",
+    "refs": ["$job:view-west-day"],
+    "out": "public/images/views/elysian-view-west-night.jpg",
+    "prompt": "The exact same view and composition as the reference image, transformed to the last minutes of twilight after the sun has set: a deep orange glow on the horizon fading to dark blue overhead, palm and olive trees as dark silhouettes with warm garden uplights, low path lights glowing. Keep every element, the camera position and the window mullion identical. Photorealistic, no people, no text, no watermark."
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "key": "pano-corner-bathroom",
+    "assetId": "ast_pano_corner_bathroom",
+    "model": "gpt_image_2_6",
+    "size": "3840x1920",
+    "resolution": "4k",
+    "quality": "high",
+    "refs": [
+      "d543be9d-00cc-4443-9f20-31823f02c62c",
+      "19a0a91a-8be4-4387-b157-cbafdf729163"
+    ],
+    "out": "public/images/tours/elysian-corner-bathroom-360.jpg",
+    "prompt": "A seamless 360-degree equirectangular panorama taken from the centre of the en-suite bathroom of the corner suite in the first reference image, styled like the bathroom in the second reference: a freestanding stone bathtub beneath a tall window with palms and hills beyond, a double floating oak vanity with two travertine basins and backlit mirrors, a walk-in rain shower behind clear glass, brushed brass fittings, travertine floor and walls, white towels, and one open doorway leading back to the bedroom. Seamless 360-degree equirectangular panorama (360 degrees horizontally, 180 vertically) from standing eye height, horizon straight across the vertical centre, left and right edges joining seamlessly. Same materials, furniture style and warm light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark."
+  },
+  {
+    "key": "pano-sky-bedroom",
+    "assetId": "ast_pano_sky_bedroom",
+    "model": "gpt_image_2_6",
+    "size": "3840x1920",
+    "resolution": "4k",
+    "quality": "high",
+    "refs": [
+      "3e508025-38a2-4411-a65d-1f9fdd3b14c9"
+    ],
+    "out": "public/images/tours/elysian-sky-bedroom-360.jpg",
+    "prompt": "A seamless 360-degree equirectangular panorama taken from the centre of the bedroom of the top-floor Sky Suite in the reference image, under the same timber slatted ceiling with warm cove light: a king bed with ivory linen and a tall upholstered headboard against a solid wall, floor-to-ceiling glass on one side looking over rolling hills and olive trees at golden hour, a lounge chair and side table by the glass, an oak walk-in wardrobe, bedside lamps, one doorway to the living room and one doorway to the bathroom. Seamless 360-degree equirectangular panorama (360 degrees horizontally, 180 vertically) from standing eye height, horizon straight across the vertical centre, left and right edges joining seamlessly. Same materials, furniture style and warm light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark."
+  },
+  {
+    "key": "pano-sky-bathroom",
+    "assetId": "ast_pano_sky_bathroom",
+    "model": "gpt_image_2_6",
+    "size": "3840x1920",
+    "resolution": "4k",
+    "quality": "high",
+    "refs": [
+      "3e508025-38a2-4411-a65d-1f9fdd3b14c9",
+      "19a0a91a-8be4-4387-b157-cbafdf729163"
+    ],
+    "out": "public/images/tours/elysian-sky-bathroom-360.jpg",
+    "prompt": "A seamless 360-degree equirectangular panorama taken from the centre of the spa bathroom of the top-floor Sky Suite in the first reference image, styled like the bathroom in the second reference: a large stone soaking tub set before floor-to-ceiling glass facing the hills, a timber slatted ceiling, a long double vanity in oak and travertine, a walk-in shower with a stone bench, brushed brass fittings, folded white towels, and one doorway back to the bedroom. Seamless 360-degree equirectangular panorama (360 degrees horizontally, 180 vertically) from standing eye height, horizon straight across the vertical centre, left and right edges joining seamlessly. Same materials, furniture style and warm light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark."
+  }
+]

@@ -1,0 +1,14 @@
+.scenes {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.scenes__layer {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  will-change: transform, clip-path, opacity;
+}

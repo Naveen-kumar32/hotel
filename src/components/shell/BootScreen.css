@@ -1,0 +1,22 @@
+.boot {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  color: var(--ink-2);
+  text-align: center;
+  padding: 2rem;
+}
+.boot__line {
+  width: 140px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ink), transparent);
+  animation: boot-sweep 1.4s var(--ease-io) infinite;
+}
+@keyframes boot-sweep { from { transform: scaleX(0.2); opacity: 0.3; } to { transform: scaleX(1); opacity: 1; } }
+.boot--error { gap: 0.9rem; }
+.boot__msg { font-family: var(--f-display); font-size: var(--fs-lg); color: var(--ink); max-width: 36rem; }
+.boot__details { max-width: 40rem; font-size: var(--fs-sm); color: var(--danger); text-align: left; list-style: disc; padding-left: 1.2rem; }
+.boot__retry { margin-top: 0.5rem; padding: 0.7rem 1.4rem; border: 1px solid var(--ink); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.boot__retry:hover { background: var(--ink); color: var(--paper); }

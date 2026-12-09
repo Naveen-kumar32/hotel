@@ -1,0 +1,48 @@
+.hotspot { cursor: pointer; }
+
+.hotspot polygon {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.5;
+  transition: fill 0.35s var(--ease), stroke 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+
+/* The facade reveals its floor lines while the pointer is over it */
+.hotspots--facade .hotspot polygon { stroke: rgba(255, 255, 255, 0); }
+.stage:hover .hotspots--facade .hotspot.is-idle polygon { stroke: rgba(255, 255, 255, 0.45); stroke-dasharray: 4 5; }
+
+.hotspot.is-hover polygon,
+.hotspot.is-active polygon {
+  fill: rgba(196, 160, 106, 0.24);
+  stroke: #fff;
+  stroke-dasharray: none;
+}
+.hotspot.is-active polygon { fill: rgba(196, 160, 106, 0.32); stroke-width: 2; }
+
+/* Plan variant (ink on paper) */
+.hotspots--plan .hotspot polygon { fill: transparent; stroke: transparent; }
+.hotspots--plan .hotspot.is-idle:hover polygon,
+.hotspots--plan .hotspot.is-hover polygon { fill: rgba(150, 112, 62, 0.12); stroke: var(--brass); }
+.hotspots--plan .hotspot.is-active polygon { fill: rgba(150, 112, 62, 0.22); stroke: var(--brass); stroke-width: 2.5; }
+.hotspots--plan .hotspot.is-dim polygon { fill: rgba(242, 238, 230, 0.55); }
+.hotspots--plan .hotspot.is-muted { pointer-events: none; }
+.hotspots--plan .hotspot.is-muted polygon { fill: rgba(242, 238, 230, 0.6); }
+
+.hotspot__label {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  fill: var(--ink);
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 5px;
+}
+.hotspot.is-active .hotspot__label { fill: var(--brass-text); }
+
+.spotlight {
+  fill: rgba(18, 16, 13, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease);
+}
+.spotlight.is-on { opacity: 1; }

@@ -1,0 +1,3369 @@
+{
+  "schemaVersion": 1,
+  "revision": 15,
+  "updatedAt": "2026-12-07",
+  "status": "published",
+  "sample": true,
+  "project": {
+    "id": "prj_elysian",
+    "slug": "elysian",
+    "name": "Elysian",
+    "fullName": "Elysian Hotel & Resort",
+    "tagline": "A resort hotel among olive groves and gardens, at the foot of the hills.",
+    "intro": "Choose a floor on the facade to step inside. Every room is mapped to its place in the building, with the view it actually faces.",
+    "contact": {
+      "email": "stay@elysian.example",
+      "phone": "+00 000 000 0000"
+    },
+    "disclaimer": "Elysian is a fictional project. Images are AI-generated or illustrative; plans, areas and views are sample data.",
+    "subtitle": "Hotel & Resort"
+  },
+  "assets": {
+    "ast_exterior": {
+      "src": "architecture/hotel-exterior.jpg",
+      "w": 2688,
+      "h": 1152,
+      "status": "final",
+      "alt": "Elysian Hotel & Resort, south facade at golden hour, with its two balconied wings, glass atrium and porte-coch\u00e8re",
+      "bg": "#c9b8a0",
+      "generated": {
+        "model": "gpt_image_2_6",
+        "jobId": "232206f3-c5f5-4326-8bd6-9c7866c1c831"
+      },
+      "master": "architecture/hotel-exterior.png",
+      "variants": [
+        {
+          "src": "architecture/hotel-exterior-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "architecture/hotel-exterior.jpg",
+          "w": 2688
+        }
+      ]
+    },
+    "ast_plate_guest": {
+      "src": "floors/elysian-plate-guest.svg",
+      "w": 1600,
+      "h": 760,
+      "status": "final",
+      "alt": "Guest floor plan, levels 1 to 4, fourteen rooms and suites"
+    },
+    "ast_plate_sky": {
+      "src": "floors/elysian-plate-sky.svg",
+      "w": 1600,
+      "h": 760,
+      "status": "final",
+      "alt": "Sky level plan, two Sky Suites and roof terraces"
+    },
+    "ast_plate_ground": {
+      "src": "floors/elysian-plate-ground.svg",
+      "w": 1600,
+      "h": 760,
+      "status": "final",
+      "alt": "Ground floor plan: arrival lobby, restaurant, lounge and spa"
+    },
+    "ast_int_deluxe": {
+      "src": "interiors/elysian-deluxe-balcony-room.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Deluxe Balcony Room with glass doors to the balcony",
+      "status": "final",
+      "window": [
+        0.255,
+        0.19,
+        0.735,
+        0.77
+      ],
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "1d5a2706-bf20-442c-82a9-2473aafdc0ea"
+      },
+      "variants": [
+        {
+          "src": "interiors/elysian-deluxe-balcony-room-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "interiors/elysian-deluxe-balcony-room.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_int_corner": {
+      "src": "interiors/elysian-corner-suite.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Corner Suite living room with wraparound glazing",
+      "status": "final",
+      "window": [
+        0.145,
+        0.16,
+        0.835,
+        0.68
+      ],
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "18dae423-41a6-4d7d-947e-0e2a6940368a"
+      },
+      "variants": [
+        {
+          "src": "interiors/elysian-corner-suite-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "interiors/elysian-corner-suite.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_int_valley": {
+      "src": "interiors/elysian-valley-room.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Valley Room with a picture window to the mountains",
+      "status": "final",
+      "window": [
+        0.33,
+        0.22,
+        0.69,
+        0.65
+      ],
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "4a09c2de-ba68-4cd2-864f-6ac0b0ad0522"
+      },
+      "variants": [
+        {
+          "src": "interiors/elysian-valley-room-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "interiors/elysian-valley-room.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_int_sky": {
+      "src": "interiors/elysian-sky-suite.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Sky Suite living space opening onto the roof terrace",
+      "status": "final",
+      "window": [
+        0.03,
+        0.27,
+        0.965,
+        0.73
+      ],
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "f2126aa6-ad82-435d-9a72-77a22cb105f4"
+      },
+      "variants": [
+        {
+          "src": "interiors/elysian-sky-suite-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "interiors/elysian-sky-suite.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_am_spa": {
+      "src": "amenities/elysian-spa.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Spa pool facing the gardens",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "868e3ffc-ac04-4ce4-a05c-78998817ddfe"
+      },
+      "variants": [
+        {
+          "src": "amenities/elysian-spa-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "amenities/elysian-spa.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_am_gym": {
+      "src": "amenities/elysian-fitness-studio.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Fitness studio",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "5386fc71-093e-40db-8e75-a6e31c9a0d6a"
+      },
+      "variants": [
+        {
+          "src": "amenities/elysian-fitness-studio-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "amenities/elysian-fitness-studio.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_am_lounge": {
+      "src": "amenities/elysian-lounge-bar.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Lounge and bar",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "fac8e577-9250-49fb-b77f-b21997e7e469"
+      },
+      "variants": [
+        {
+          "src": "amenities/elysian-lounge-bar-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "amenities/elysian-lounge-bar.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_am_dining": {
+      "src": "amenities/elysian-private-dining.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Private dining room",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "67f73ae7-4c20-4f87-af45-170fc21ef2d0"
+      },
+      "variants": [
+        {
+          "src": "amenities/elysian-private-dining-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "amenities/elysian-private-dining.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_am_gardens": {
+      "src": "amenities/elysian-garden-terrace.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Garden terrace at dusk",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "cb4faf97-80f3-48d9-8cd4-a428ba089622"
+      },
+      "variants": [
+        {
+          "src": "amenities/elysian-garden-terrace-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "amenities/elysian-garden-terrace.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_view_south_day": {
+      "src": "views/elysian-view-south-day.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Illustrative daytime view to the south",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "98df83ac-d086-4df3-86bb-d1f8ea5722f0"
+      },
+      "variants": [
+        {
+          "src": "views/elysian-view-south-day-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "views/elysian-view-south-day.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_view_south_night": {
+      "src": "views/elysian-view-south-night.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Illustrative night view to the south",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "f77280a5-1ac7-48a9-944e-9e4aa751f28e"
+      },
+      "variants": [
+        {
+          "src": "views/elysian-view-south-night-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "views/elysian-view-south-night.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_view_north_day": {
+      "src": "views/elysian-view-north-day.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Illustrative daytime view to the north",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "73d5410b-8bc3-4695-936d-6a30f5ad47ab"
+      },
+      "variants": [
+        {
+          "src": "views/elysian-view-north-day-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "views/elysian-view-north-day.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_view_north_night": {
+      "src": "views/elysian-view-north-night.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Illustrative night view to the north",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "8f695387-8ad1-4f8e-91a3-8d9ffe91e83f"
+      },
+      "variants": [
+        {
+          "src": "views/elysian-view-north-night-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "views/elysian-view-north-night.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_view_east_day": {
+      "src": "views/elysian-view-east-day.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Illustrative daytime view to the east",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "b424001b-6c19-4c03-b07e-f2edd04e2848"
+      },
+      "variants": [
+        {
+          "src": "views/elysian-view-east-day-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "views/elysian-view-east-day.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_view_east_night": {
+      "src": "views/elysian-view-east-night.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Illustrative night view to the east",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "43a5fb76-d927-47e9-814d-2a08d35c6d55"
+      },
+      "variants": [
+        {
+          "src": "views/elysian-view-east-night-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "views/elysian-view-east-night.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_view_west_day": {
+      "src": "views/elysian-view-west-day.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Illustrative daytime view to the west",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "ce1ea4ec-74b0-4c27-91da-c541afb77c70"
+      },
+      "variants": [
+        {
+          "src": "views/elysian-view-west-day-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "views/elysian-view-west-day.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_view_west_night": {
+      "src": "views/elysian-view-west-night.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Illustrative night view to the west",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "02655feb-0f70-4af0-9166-722b0b5bab55"
+      },
+      "variants": [
+        {
+          "src": "views/elysian-view-west-night-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "views/elysian-view-west-night.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_am_lobby": {
+      "src": "amenities/elysian-lobby.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Arrival lobby beneath the glass atrium and chandelier",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "d257ff38-3ec2-40cb-86cb-ebb255b3f2b4"
+      },
+      "variants": [
+        {
+          "src": "amenities/elysian-lobby-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "amenities/elysian-lobby.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_am_restaurant": {
+      "src": "amenities/elysian-restaurant.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Olive Restaurant dining room opening onto the garden terrace",
+      "status": "final",
+      "generated": {
+        "model": "nano_banana_pro",
+        "jobId": "f659b735-28f2-40a7-834b-744639fc87da"
+      },
+      "variants": [
+        {
+          "src": "amenities/elysian-restaurant-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "amenities/elysian-restaurant.jpg",
+          "w": 2752
+        }
+      ]
+    },
+    "ast_pano_deluxe_bedroom": {
+      "src": "tours/elysian-deluxe-bedroom-360.jpg",
+      "w": 3840,
+      "h": 1920,
+      "alt": "360\u00b0 panorama: bedroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "variants": [
+        {
+          "src": "tours/elysian-deluxe-bedroom-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-deluxe-bedroom-360.jpg",
+          "w": 3840
+        }
+      ],
+      "generated": {
+        "model": "gpt_image_2_6",
+        "jobId": "3add12f6-5b07-4474-97ab-b96fe26164ca"
+      }
+    },
+    "ast_pano_deluxe_balcony": {
+      "src": "tours/elysian-deluxe-balcony-360.jpg",
+      "w": 3840,
+      "h": 1920,
+      "alt": "360\u00b0 panorama: balcony",
+      "status": "final",
+      "projection": "equirectangular",
+      "variants": [
+        {
+          "src": "tours/elysian-deluxe-balcony-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-deluxe-balcony-360.jpg",
+          "w": 3840
+        }
+      ],
+      "generated": {
+        "model": "gpt_image_2_6",
+        "jobId": "b08bdf7d-8168-4e48-8015-cb92ea8b4a5d"
+      }
+    },
+    "ast_pano_deluxe_bathroom": {
+      "src": "tours/elysian-deluxe-bathroom-360.jpg",
+      "w": 3840,
+      "h": 1920,
+      "alt": "360\u00b0 panorama: bathroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "variants": [
+        {
+          "src": "tours/elysian-deluxe-bathroom-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-deluxe-bathroom-360.jpg",
+          "w": 3840
+        }
+      ],
+      "generated": {
+        "model": "gpt_image_2_6",
+        "jobId": "19a0a91a-8be4-4387-b157-cbafdf729163"
+      }
+    },
+    "ast_pano_corner_living": {
+      "src": "tours/elysian-corner-living-360.jpg",
+      "w": 3840,
+      "h": 1920,
+      "alt": "360\u00b0 panorama: living room",
+      "status": "final",
+      "projection": "equirectangular",
+      "variants": [
+        {
+          "src": "tours/elysian-corner-living-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-corner-living-360.jpg",
+          "w": 3840
+        }
+      ],
+      "generated": {
+        "model": "gpt_image_2_6",
+        "jobId": "d543be9d-00cc-4443-9f20-31823f02c62c"
+      }
+    },
+    "ast_pano_corner_bedroom": {
+      "src": "tours/elysian-corner-bedroom-360.jpg",
+      "w": 3840,
+      "h": 1920,
+      "alt": "360\u00b0 panorama: bedroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "variants": [
+        {
+          "src": "tours/elysian-corner-bedroom-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-corner-bedroom-360.jpg",
+          "w": 3840
+        }
+      ],
+      "generated": {
+        "model": "gpt_image_2_6",
+        "jobId": "0b99d5a4-fae4-4553-802d-6b9471131f1d"
+      }
+    },
+    "ast_pano_valley_bedroom": {
+      "src": "tours/elysian-valley-bedroom-360.jpg",
+      "w": 3840,
+      "h": 1920,
+      "alt": "360\u00b0 panorama: bedroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "variants": [
+        {
+          "src": "tours/elysian-valley-bedroom-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-valley-bedroom-360.jpg",
+          "w": 3840
+        }
+      ],
+      "generated": {
+        "model": "gpt_image_2_6",
+        "jobId": "28e99cca-9a47-405d-a883-343e82589447"
+      }
+    },
+    "ast_pano_valley_bathroom": {
+      "src": "tours/elysian-valley-bathroom-v2-360.jpg",
+      "w": 3840,
+      "h": 1920,
+      "alt": "360\u00b0 panorama: bathroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "variants": [
+        {
+          "src": "tours/elysian-valley-bathroom-v2-360-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "tours/elysian-valley-bathroom-v2-360.jpg",
+          "w": 3840
+        }
+      ],
+      "generated": {
+        "model": "gpt_image_2_6",
+        "jobId": "4086b9b9-e63e-4856-861f-b98ddacd23ba"
+      }
+    },
+    "ast_pano_sky_living": {
+      "src": "tours/elysian-sky-living-360.jpg",
+      "w": 3840,
+      "h": 1920,
+      "alt": "360\u00b0 panorama: living room",
+      "status": "final",
+      "projection": "equirectangular",
+      "variants": [
+        {
+          "src": "tours/elysian-sky-living-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-sky-living-360.jpg",
+          "w": 3840
+        }
+      ],
+      "generated": {
+        "model": "gpt_image_2_6",
+        "jobId": "3e508025-38a2-4411-a65d-1f9fdd3b14c9"
+      }
+    },
+    "ast_pano_sky_terrace": {
+      "src": "tours/elysian-sky-terrace-360.jpg",
+      "w": 3840,
+      "h": 1920,
+      "alt": "360\u00b0 panorama: roof terrace",
+      "status": "final",
+      "projection": "equirectangular",
+      "variants": [
+        {
+          "src": "tours/elysian-sky-terrace-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-sky-terrace-360.jpg",
+          "w": 3840
+        }
+      ],
+      "generated": {
+        "model": "gpt_image_2_6",
+        "jobId": "5c58a05d-2b92-41ff-b123-d843e5119c51"
+      }
+    },
+    "ast_pano_corner_bathroom": {
+      "src": "tours/elysian-corner-bathroom-360.jpg",
+      "w": 3840,
+      "h": 1920,
+      "alt": "360\u00b0 view: bathroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "variants": [
+        {
+          "src": "tours/elysian-corner-bathroom-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-corner-bathroom-360.jpg",
+          "w": 3840
+        }
+      ],
+      "generated": {
+        "model": "gpt_image_2_6",
+        "jobId": "ecaf066a-2350-49d4-9c19-264e7dcae795"
+      }
+    },
+    "ast_pano_sky_bedroom": {
+      "src": "tours/elysian-sky-bedroom-360.jpg",
+      "w": 3840,
+      "h": 1920,
+      "alt": "360\u00b0 view: bedroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "variants": [
+        {
+          "src": "tours/elysian-sky-bedroom-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-sky-bedroom-360.jpg",
+          "w": 3840
+        }
+      ],
+      "generated": {
+        "model": "gpt_image_2_6",
+        "jobId": "5f1052b4-2c6f-4124-8e5f-e2b88a871716"
+      }
+    },
+    "ast_pano_sky_bathroom": {
+      "src": "tours/elysian-sky-bathroom-360.jpg",
+      "w": 3840,
+      "h": 1920,
+      "alt": "360\u00b0 view: bathroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "variants": [
+        {
+          "src": "tours/elysian-sky-bathroom-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-sky-bathroom-360.jpg",
+          "w": 3840
+        }
+      ],
+      "generated": {
+        "model": "gpt_image_2_6",
+        "jobId": "8e380d38-82a1-4360-b8f4-43871f9d4264"
+      }
+    }
+  },
+  "building": {
+    "id": "bld_main",
+    "name": "Main building",
+    "facadeBearing": 180,
+    "elevation": {
+      "asset": "ast_exterior",
+      "frame": [
+        2688,
+        1152
+      ],
+      "safeArea": [
+        0.07,
+        0.03,
+        0.96,
+        0.8
+      ],
+      "focal": [
+        0.5,
+        0.45
+      ]
+    },
+    "floors": [
+      {
+        "id": "flr_5",
+        "slug": "5",
+        "level": 5,
+        "label": "Level 5",
+        "name": "Sky Level",
+        "kind": "guest",
+        "plate": "plt_sky",
+        "tagline": "Two Sky Suites beneath the timber roof, with private roof terraces.",
+        "hotspot": [
+          [
+            [
+              0.1283,
+              0.1545
+            ],
+            [
+              0.3999,
+              0.1545
+            ],
+            [
+              0.3999,
+              0.224
+            ],
+            [
+              0.1283,
+              0.224
+            ]
+          ],
+          [
+            [
+              0.6287,
+              0.1545
+            ],
+            [
+              0.8352,
+              0.1545
+            ],
+            [
+              0.8352,
+              0.224
+            ],
+            [
+              0.6287,
+              0.224
+            ]
+          ]
+        ],
+        "unitIds": [
+          "unt_501",
+          "unt_502"
+        ]
+      },
+      {
+        "id": "flr_4",
+        "slug": "4",
+        "level": 4,
+        "label": "Level 4",
+        "name": "Guest Floor",
+        "kind": "guest",
+        "plate": "plt_guest",
+        "tagline": "The highest guest floor: the longest views over the hills.",
+        "hotspot": [
+          [
+            [
+              0.08,
+              0.2708
+            ],
+            [
+              0.1283,
+              0.2708
+            ],
+            [
+              0.1283,
+              0.224
+            ],
+            [
+              0.3999,
+              0.224
+            ],
+            [
+              0.3999,
+              0.3325
+            ],
+            [
+              0.08,
+              0.3325
+            ]
+          ],
+          [
+            [
+              0.6287,
+              0.224
+            ],
+            [
+              0.8352,
+              0.224
+            ],
+            [
+              0.8352,
+              0.2708
+            ],
+            [
+              0.8817,
+              0.2708
+            ],
+            [
+              0.8817,
+              0.3325
+            ],
+            [
+              0.6287,
+              0.3325
+            ]
+          ]
+        ],
+        "unitIds": [
+          "unt_410",
+          "unt_411",
+          "unt_412",
+          "unt_413",
+          "unt_414",
+          "unt_401",
+          "unt_402",
+          "unt_403",
+          "unt_404",
+          "unt_405",
+          "unt_406",
+          "unt_407",
+          "unt_408",
+          "unt_409"
+        ]
+      },
+      {
+        "id": "flr_3",
+        "slug": "3",
+        "level": 3,
+        "label": "Level 3",
+        "name": "Guest Floor",
+        "kind": "guest",
+        "plate": "plt_guest",
+        "tagline": "Balcony rooms above the olive trees, valley rooms to the north.",
+        "hotspot": [
+          [
+            [
+              0.08,
+              0.3325
+            ],
+            [
+              0.3999,
+              0.3325
+            ],
+            [
+              0.3999,
+              0.4253
+            ],
+            [
+              0.08,
+              0.4253
+            ]
+          ],
+          [
+            [
+              0.6287,
+              0.3325
+            ],
+            [
+              0.8817,
+              0.3325
+            ],
+            [
+              0.8817,
+              0.4253
+            ],
+            [
+              0.6287,
+              0.4253
+            ]
+          ]
+        ],
+        "unitIds": [
+          "unt_310",
+          "unt_311",
+          "unt_312",
+          "unt_313",
+          "unt_314",
+          "unt_301",
+          "unt_302",
+          "unt_303",
+          "unt_304",
+          "unt_305",
+          "unt_306",
+          "unt_307",
+          "unt_308",
+          "unt_309"
+        ]
+      },
+      {
+        "id": "flr_2",
+        "slug": "2",
+        "level": 2,
+        "label": "Level 2",
+        "name": "Guest Floor",
+        "kind": "guest",
+        "plate": "plt_guest",
+        "tagline": "Balcony rooms level with the tree canopy.",
+        "hotspot": [
+          [
+            [
+              0.08,
+              0.4253
+            ],
+            [
+              0.3999,
+              0.4253
+            ],
+            [
+              0.3999,
+              0.5165
+            ],
+            [
+              0.08,
+              0.5165
+            ]
+          ],
+          [
+            [
+              0.6287,
+              0.4253
+            ],
+            [
+              0.8817,
+              0.4253
+            ],
+            [
+              0.8817,
+              0.5165
+            ],
+            [
+              0.6287,
+              0.5165
+            ]
+          ]
+        ],
+        "unitIds": [
+          "unt_210",
+          "unt_211",
+          "unt_212",
+          "unt_213",
+          "unt_214",
+          "unt_201",
+          "unt_202",
+          "unt_203",
+          "unt_204",
+          "unt_205",
+          "unt_206",
+          "unt_207",
+          "unt_208",
+          "unt_209"
+        ]
+      },
+      {
+        "id": "flr_1",
+        "slug": "1",
+        "level": 1,
+        "label": "Level 1",
+        "name": "Guest Floor",
+        "kind": "guest",
+        "plate": "plt_guest",
+        "tagline": "Garden-level balconies just above the forecourt; the centre rooms sit behind the entrance canopy.",
+        "hotspot": [
+          [
+            [
+              0.08,
+              0.5165
+            ],
+            [
+              0.8817,
+              0.5165
+            ],
+            [
+              0.8817,
+              0.6076
+            ],
+            [
+              0.08,
+              0.6076
+            ]
+          ]
+        ],
+        "unitIds": [
+          "unt_110",
+          "unt_111",
+          "unt_112",
+          "unt_113",
+          "unt_114",
+          "unt_101",
+          "unt_102",
+          "unt_103",
+          "unt_104",
+          "unt_105",
+          "unt_106",
+          "unt_107",
+          "unt_108",
+          "unt_109"
+        ]
+      },
+      {
+        "id": "flr_0",
+        "slug": "ground",
+        "level": 0,
+        "label": "Ground",
+        "name": "Arrival & Amenities",
+        "kind": "public",
+        "plate": "plt_ground",
+        "tagline": "Lobby, restaurant, lounge and spa around the glass atrium.",
+        "hotspot": [
+          [
+            [
+              0.08,
+              0.6076
+            ],
+            [
+              0.9487,
+              0.6076
+            ],
+            [
+              0.9487,
+              0.7813
+            ],
+            [
+              0.08,
+              0.7813
+            ]
+          ]
+        ],
+        "unitIds": []
+      }
+    ]
+  },
+  "plates": {
+    "plt_guest": {
+      "name": "Guest floor",
+      "asset": "ast_plate_guest",
+      "frame": [
+        1600,
+        760
+      ],
+      "slots": {
+        "10": {
+          "type": "valley-room",
+          "points": [
+            [
+              0.6563,
+              0.2632
+            ],
+            [
+              0.75,
+              0.2632
+            ],
+            [
+              0.75,
+              0.4605
+            ],
+            [
+              0.6563,
+              0.4605
+            ]
+          ],
+          "labelAt": [
+            0.7031,
+            0.3461
+          ],
+          "bearings": [
+            0
+          ]
+        },
+        "11": {
+          "type": "valley-room",
+          "points": [
+            [
+              0.5625,
+              0.2632
+            ],
+            [
+              0.6563,
+              0.2632
+            ],
+            [
+              0.6563,
+              0.4605
+            ],
+            [
+              0.5625,
+              0.4605
+            ]
+          ],
+          "labelAt": [
+            0.6094,
+            0.3461
+          ],
+          "bearings": [
+            0
+          ]
+        },
+        "12": {
+          "type": "valley-room",
+          "points": [
+            [
+              0.3438,
+              0.2632
+            ],
+            [
+              0.4375,
+              0.2632
+            ],
+            [
+              0.4375,
+              0.4605
+            ],
+            [
+              0.3438,
+              0.4605
+            ]
+          ],
+          "labelAt": [
+            0.3906,
+            0.3461
+          ],
+          "bearings": [
+            0
+          ]
+        },
+        "13": {
+          "type": "valley-room",
+          "points": [
+            [
+              0.25,
+              0.2632
+            ],
+            [
+              0.3438,
+              0.2632
+            ],
+            [
+              0.3438,
+              0.4605
+            ],
+            [
+              0.25,
+              0.4605
+            ]
+          ],
+          "labelAt": [
+            0.2969,
+            0.3461
+          ],
+          "bearings": [
+            0
+          ]
+        },
+        "14": {
+          "type": "valley-room",
+          "points": [
+            [
+              0.1563,
+              0.2632
+            ],
+            [
+              0.25,
+              0.2632
+            ],
+            [
+              0.25,
+              0.4605
+            ],
+            [
+              0.1563,
+              0.4605
+            ]
+          ],
+          "labelAt": [
+            0.2031,
+            0.3461
+          ],
+          "bearings": [
+            0
+          ]
+        },
+        "01": {
+          "type": "corner-suite",
+          "points": [
+            [
+              0.05,
+              0.2632
+            ],
+            [
+              0.1563,
+              0.2632
+            ],
+            [
+              0.1563,
+              0.7105
+            ],
+            [
+              0.05,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.1031,
+            0.4511
+          ],
+          "bearings": [
+            180,
+            270
+          ]
+        },
+        "02": {
+          "type": "deluxe-balcony",
+          "points": [
+            [
+              0.1563,
+              0.5132
+            ],
+            [
+              0.25,
+              0.5132
+            ],
+            [
+              0.25,
+              0.7105
+            ],
+            [
+              0.1563,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.2031,
+            0.5961
+          ],
+          "bearings": [
+            180
+          ]
+        },
+        "03": {
+          "type": "deluxe-balcony",
+          "points": [
+            [
+              0.25,
+              0.5132
+            ],
+            [
+              0.3438,
+              0.5132
+            ],
+            [
+              0.3438,
+              0.7105
+            ],
+            [
+              0.25,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.2969,
+            0.5961
+          ],
+          "bearings": [
+            180
+          ]
+        },
+        "04": {
+          "type": "deluxe-balcony",
+          "points": [
+            [
+              0.3438,
+              0.5132
+            ],
+            [
+              0.4375,
+              0.5132
+            ],
+            [
+              0.4375,
+              0.7105
+            ],
+            [
+              0.3438,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.3906,
+            0.5961
+          ],
+          "bearings": [
+            180
+          ]
+        },
+        "05": {
+          "type": "deluxe-balcony",
+          "points": [
+            [
+              0.5625,
+              0.5132
+            ],
+            [
+              0.6563,
+              0.5132
+            ],
+            [
+              0.6563,
+              0.7105
+            ],
+            [
+              0.5625,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.6094,
+            0.5961
+          ],
+          "bearings": [
+            180
+          ]
+        },
+        "06": {
+          "type": "deluxe-balcony",
+          "points": [
+            [
+              0.6563,
+              0.5132
+            ],
+            [
+              0.75,
+              0.5132
+            ],
+            [
+              0.75,
+              0.7105
+            ],
+            [
+              0.6563,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.7031,
+            0.5961
+          ],
+          "bearings": [
+            180
+          ]
+        },
+        "07": {
+          "type": "deluxe-balcony",
+          "points": [
+            [
+              0.75,
+              0.5132
+            ],
+            [
+              0.8438,
+              0.5132
+            ],
+            [
+              0.8438,
+              0.7105
+            ],
+            [
+              0.75,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.7969,
+            0.5961
+          ],
+          "bearings": [
+            180
+          ]
+        },
+        "08": {
+          "type": "corner-suite",
+          "points": [
+            [
+              0.8438,
+              0.2632
+            ],
+            [
+              0.95,
+              0.2632
+            ],
+            [
+              0.95,
+              0.7105
+            ],
+            [
+              0.8438,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.8969,
+            0.4511
+          ],
+          "bearings": [
+            180,
+            90
+          ],
+          "mirror": true
+        },
+        "09": {
+          "type": "valley-room",
+          "points": [
+            [
+              0.75,
+              0.2632
+            ],
+            [
+              0.8438,
+              0.2632
+            ],
+            [
+              0.8438,
+              0.4605
+            ],
+            [
+              0.75,
+              0.4605
+            ]
+          ],
+          "labelAt": [
+            0.7969,
+            0.3461
+          ],
+          "bearings": [
+            0
+          ]
+        }
+      }
+    },
+    "plt_sky": {
+      "name": "Sky level",
+      "asset": "ast_plate_sky",
+      "frame": [
+        1600,
+        760
+      ],
+      "slots": {
+        "S1": {
+          "type": "sky-suite",
+          "points": [
+            [
+              0.1563,
+              0.2632
+            ],
+            [
+              0.4375,
+              0.2632
+            ],
+            [
+              0.4375,
+              0.7105
+            ],
+            [
+              0.1563,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.2969,
+            0.4511
+          ],
+          "bearings": [
+            180,
+            270,
+            0
+          ]
+        },
+        "S2": {
+          "type": "sky-suite",
+          "points": [
+            [
+              0.5625,
+              0.2632
+            ],
+            [
+              0.8438,
+              0.2632
+            ],
+            [
+              0.8438,
+              0.7105
+            ],
+            [
+              0.5625,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.7031,
+            0.4511
+          ],
+          "bearings": [
+            180,
+            90,
+            0
+          ],
+          "mirror": true
+        }
+      }
+    },
+    "plt_ground": {
+      "name": "Ground floor",
+      "asset": "ast_plate_ground",
+      "frame": [
+        1600,
+        760
+      ],
+      "slots": {
+        "gym": {
+          "type": "space",
+          "points": [
+            [
+              0.05,
+              0.2632
+            ],
+            [
+              0.1563,
+              0.2632
+            ],
+            [
+              0.1563,
+              0.7105
+            ],
+            [
+              0.05,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.1031,
+            0.4511
+          ],
+          "label": "Fitness Studio",
+          "amenity": "am_gym"
+        },
+        "lounge": {
+          "type": "space",
+          "points": [
+            [
+              0.1563,
+              0.5132
+            ],
+            [
+              0.4375,
+              0.5132
+            ],
+            [
+              0.4375,
+              0.7105
+            ],
+            [
+              0.1563,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.2969,
+            0.5961
+          ],
+          "label": "Lounge & Bar",
+          "amenity": "am_lounge"
+        },
+        "spa": {
+          "type": "space",
+          "points": [
+            [
+              0.1563,
+              0.2632
+            ],
+            [
+              0.4375,
+              0.2632
+            ],
+            [
+              0.4375,
+              0.4605
+            ],
+            [
+              0.1563,
+              0.4605
+            ]
+          ],
+          "labelAt": [
+            0.2969,
+            0.3461
+          ],
+          "label": "Spa & Wellness",
+          "amenity": "am_spa"
+        },
+        "lobby": {
+          "type": "space",
+          "points": [
+            [
+              0.4375,
+              0.2632
+            ],
+            [
+              0.5625,
+              0.2632
+            ],
+            [
+              0.5625,
+              0.7105
+            ],
+            [
+              0.4375,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.5,
+            0.4511
+          ],
+          "label": "Arrival Lobby",
+          "amenity": "am_lobby"
+        },
+        "restaurant": {
+          "type": "space",
+          "points": [
+            [
+              0.5625,
+              0.5132
+            ],
+            [
+              0.95,
+              0.5132
+            ],
+            [
+              0.95,
+              0.7105
+            ],
+            [
+              0.5625,
+              0.7105
+            ]
+          ],
+          "labelAt": [
+            0.7563,
+            0.5961
+          ],
+          "label": "Olive Restaurant",
+          "amenity": "am_restaurant"
+        },
+        "dining": {
+          "type": "space",
+          "points": [
+            [
+              0.5625,
+              0.2632
+            ],
+            [
+              0.8438,
+              0.2632
+            ],
+            [
+              0.8438,
+              0.4605
+            ],
+            [
+              0.5625,
+              0.4605
+            ]
+          ],
+          "labelAt": [
+            0.7031,
+            0.3461
+          ],
+          "label": "Private Dining",
+          "amenity": "am_dining"
+        },
+        "terrace": {
+          "type": "space",
+          "points": [
+            [
+              0.8438,
+              0.2632
+            ],
+            [
+              0.95,
+              0.2632
+            ],
+            [
+              0.95,
+              0.4605
+            ],
+            [
+              0.8438,
+              0.4605
+            ]
+          ],
+          "labelAt": [
+            0.8969,
+            0.3461
+          ],
+          "label": "Garden Terrace",
+          "amenity": "am_gardens"
+        }
+      }
+    }
+  },
+  "roomTypes": {
+    "deluxe-balcony": {
+      "name": "Deluxe Balcony Room",
+      "category": "room",
+      "areaM2": 42,
+      "outdoorM2": 6,
+      "beds": "1 king",
+      "guests": 2,
+      "bathrooms": 1,
+      "interiors": [
+        "ast_int_deluxe"
+      ],
+      "summary": "South-facing, with full-height glass doors onto a private balcony above the gardens.",
+      "features": [
+        "Private balcony",
+        "Walk-in rain shower",
+        "Oak floors, travertine bath",
+        "Golden-hour light"
+      ],
+      "tour": {
+        "start": "bedroom",
+        "spots": {
+          "bedroom": {
+            "label": "Bedroom",
+            "pano": "ast_pano_deluxe_bedroom",
+            "yaw": 0,
+            "links": [
+              {
+                "to": "balcony",
+                "yaw": 0,
+                "pitch": -14,
+                "label": "Balcony"
+              },
+              {
+                "to": "bathroom",
+                "yaw": 164,
+                "pitch": -10,
+                "label": "Bathroom"
+              }
+            ],
+            "pos": [
+              0.62,
+              0.6
+            ],
+            "bearing": 180
+          },
+          "balcony": {
+            "label": "Balcony",
+            "pano": "ast_pano_deluxe_balcony",
+            "yaw": 0,
+            "links": [
+              {
+                "to": "bedroom",
+                "yaw": -127,
+                "pitch": -10,
+                "label": "Bedroom"
+              }
+            ],
+            "pos": [
+              0.3,
+              1.13
+            ],
+            "bearing": 180
+          },
+          "bathroom": {
+            "label": "Bathroom",
+            "pano": "ast_pano_deluxe_bathroom",
+            "yaw": -20,
+            "links": [
+              {
+                "to": "bedroom",
+                "yaw": -152,
+                "pitch": -10,
+                "label": "Bedroom"
+              }
+            ],
+            "pos": [
+              0.23,
+              0.2
+            ],
+            "bearing": 302
+          }
+        }
+      }
+    },
+    "corner-suite": {
+      "name": "Corner Suite",
+      "category": "suite",
+      "areaM2": 78,
+      "outdoorM2": 9,
+      "beds": "1 king + sofa bed",
+      "guests": 3,
+      "bathrooms": 1.5,
+      "interiors": [
+        "ast_int_corner"
+      ],
+      "summary": "Dual-aspect suite at the end of each wing, with wraparound glazing and a separate living room.",
+      "features": [
+        "Two glass walls",
+        "Separate living room",
+        "Soaking tub",
+        "Guest powder room"
+      ],
+      "tour": {
+        "start": "living",
+        "spots": {
+          "living": {
+            "label": "Living room",
+            "pano": "ast_pano_corner_living",
+            "yaw": 0,
+            "links": [
+              {
+                "to": "bedroom",
+                "yaw": 166,
+                "pitch": -10,
+                "label": "Bedroom"
+              }
+            ],
+            "pos": [
+              0.45,
+              0.78
+            ],
+            "bearing": 225
+          },
+          "bedroom": {
+            "label": "Bedroom",
+            "pano": "ast_pano_corner_bedroom",
+            "yaw": 0,
+            "links": [
+              {
+                "to": "living",
+                "yaw": 157,
+                "pitch": -10,
+                "label": "Living room"
+              },
+              {
+                "to": "bathroom",
+                "yaw": 70,
+                "pitch": -10,
+                "label": "Dressing & bathroom"
+              }
+            ],
+            "pos": [
+              0.4,
+              0.42
+            ],
+            "bearing": 23
+          },
+          "bathroom": {
+            "label": "Bathroom",
+            "pano": "ast_pano_corner_bathroom",
+            "yaw": -30,
+            "pos": [
+              0.8,
+              0.15
+            ],
+            "bearing": 60,
+            "links": [
+              {
+                "to": "bedroom",
+                "yaw": -149,
+                "pitch": -10,
+                "label": "Bedroom"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "valley-room": {
+      "name": "Valley Room",
+      "category": "room",
+      "areaM2": 38,
+      "outdoorM2": 0,
+      "beds": "1 king or 2 twin",
+      "guests": 2,
+      "bathrooms": 1,
+      "interiors": [
+        "ast_int_valley"
+      ],
+      "summary": "Quiet north-facing room with a stone window seat framing the mountain valley.",
+      "features": [
+        "Picture window seat",
+        "Quiet side of the hotel",
+        "Writing desk",
+        "Morning light"
+      ],
+      "tour": {
+        "start": "bedroom",
+        "spots": {
+          "bedroom": {
+            "label": "Bedroom",
+            "pano": "ast_pano_valley_bedroom",
+            "yaw": 0,
+            "links": [
+              {
+                "to": "bathroom",
+                "yaw": -157,
+                "pitch": -10,
+                "label": "Bathroom"
+              }
+            ],
+            "pos": [
+              0.6,
+              0.42
+            ],
+            "bearing": 0
+          },
+          "bathroom": {
+            "label": "Bathroom",
+            "pano": "ast_pano_valley_bathroom",
+            "yaw": -75,
+            "links": [
+              {
+                "to": "bedroom",
+                "yaw": -146,
+                "pitch": -10,
+                "label": "Bedroom"
+              }
+            ],
+            "pos": [
+              0.22,
+              0.83
+            ],
+            "bearing": 189
+          }
+        }
+      }
+    },
+    "sky-suite": {
+      "name": "Sky Suite",
+      "category": "suite",
+      "areaM2": 165,
+      "outdoorM2": 70,
+      "beds": "1 king + 1 queen",
+      "guests": 4,
+      "bathrooms": 2,
+      "interiors": [
+        "ast_int_sky"
+      ],
+      "summary": "Full-depth suite beneath the timber roof, with a private roof terrace and views on three sides.",
+      "features": [
+        "Private roof terrace",
+        "Views on three sides",
+        "Dining for six",
+        "Timber-lined ceiling"
+      ],
+      "tour": {
+        "start": "living",
+        "spots": {
+          "living": {
+            "label": "Living room",
+            "pano": "ast_pano_sky_living",
+            "yaw": 0,
+            "links": [
+              {
+                "to": "terrace",
+                "yaw": 0,
+                "pitch": -12,
+                "label": "Roof terrace"
+              },
+              {
+                "to": "bedroom",
+                "yaw": 165,
+                "pitch": -10,
+                "label": "Bedroom"
+              }
+            ],
+            "pos": [
+              0.5,
+              0.68
+            ],
+            "bearing": 180
+          },
+          "bedroom": {
+            "label": "Bedroom",
+            "pano": "ast_pano_sky_bedroom",
+            "yaw": -124,
+            "pos": [
+              0.32,
+              0.2
+            ],
+            "bearing": 246,
+            "links": [
+              {
+                "to": "living",
+                "yaw": -66,
+                "pitch": -10,
+                "label": "Living room"
+              },
+              {
+                "to": "bathroom",
+                "yaw": 158,
+                "pitch": -10,
+                "label": "Bathroom"
+              }
+            ]
+          },
+          "bathroom": {
+            "label": "Bathroom",
+            "pano": "ast_pano_sky_bathroom",
+            "yaw": 0,
+            "pos": [
+              0.72,
+              0.2
+            ],
+            "bearing": 40,
+            "links": [
+              {
+                "to": "bedroom",
+                "yaw": -147,
+                "pitch": -10,
+                "label": "Bedroom"
+              }
+            ]
+          },
+          "terrace": {
+            "label": "Roof terrace",
+            "pano": "ast_pano_sky_terrace",
+            "yaw": 0,
+            "links": [
+              {
+                "to": "living",
+                "yaw": -157,
+                "pitch": -10,
+                "label": "Living room"
+              }
+            ],
+            "pos": [
+              0.5,
+              1.13
+            ],
+            "bearing": 180
+          }
+        }
+      }
+    }
+  },
+  "units": {
+    "unt_501": {
+      "floor": "flr_5",
+      "slot": "S1",
+      "code": "501",
+      "slug": "501",
+      "type": "sky-suite",
+      "name": "Sky Suite 501",
+      "views": "auto",
+      "facade": [
+        [
+          0.1283,
+          0.1545
+        ],
+        [
+          0.3999,
+          0.1545
+        ],
+        [
+          0.3999,
+          0.224
+        ],
+        [
+          0.1283,
+          0.224
+        ]
+      ]
+    },
+    "unt_502": {
+      "floor": "flr_5",
+      "slot": "S2",
+      "code": "502",
+      "slug": "502",
+      "type": "sky-suite",
+      "name": "Sky Suite 502",
+      "views": "auto",
+      "facade": [
+        [
+          0.6287,
+          0.1545
+        ],
+        [
+          0.8352,
+          0.1545
+        ],
+        [
+          0.8352,
+          0.224
+        ],
+        [
+          0.6287,
+          0.224
+        ]
+      ]
+    },
+    "unt_410": {
+      "floor": "flr_4",
+      "slot": "10",
+      "code": "410",
+      "slug": "410",
+      "type": "valley-room",
+      "name": "Valley Room 410",
+      "views": "auto"
+    },
+    "unt_411": {
+      "floor": "flr_4",
+      "slot": "11",
+      "code": "411",
+      "slug": "411",
+      "type": "valley-room",
+      "name": "Valley Room 411",
+      "views": "auto"
+    },
+    "unt_412": {
+      "floor": "flr_4",
+      "slot": "12",
+      "code": "412",
+      "slug": "412",
+      "type": "valley-room",
+      "name": "Valley Room 412",
+      "views": "auto"
+    },
+    "unt_413": {
+      "floor": "flr_4",
+      "slot": "13",
+      "code": "413",
+      "slug": "413",
+      "type": "valley-room",
+      "name": "Valley Room 413",
+      "views": "auto"
+    },
+    "unt_414": {
+      "floor": "flr_4",
+      "slot": "14",
+      "code": "414",
+      "slug": "414",
+      "type": "valley-room",
+      "name": "Valley Room 414",
+      "views": "auto"
+    },
+    "unt_401": {
+      "floor": "flr_4",
+      "slot": "01",
+      "code": "401",
+      "slug": "401",
+      "type": "corner-suite",
+      "name": "Corner Suite 401",
+      "views": "auto",
+      "facade": [
+        [
+          0.08,
+          0.224
+        ],
+        [
+          0.1693,
+          0.224
+        ],
+        [
+          0.1693,
+          0.3325
+        ],
+        [
+          0.08,
+          0.3325
+        ]
+      ]
+    },
+    "unt_402": {
+      "floor": "flr_4",
+      "slot": "02",
+      "code": "402",
+      "slug": "402",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 402",
+      "views": "auto",
+      "facade": [
+        [
+          0.1842,
+          0.224
+        ],
+        [
+          0.2511,
+          0.224
+        ],
+        [
+          0.2511,
+          0.3325
+        ],
+        [
+          0.1842,
+          0.3325
+        ]
+      ]
+    },
+    "unt_403": {
+      "floor": "flr_4",
+      "slot": "03",
+      "code": "403",
+      "slug": "403",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 403",
+      "views": "auto",
+      "facade": [
+        [
+          0.2604,
+          0.224
+        ],
+        [
+          0.3255,
+          0.224
+        ],
+        [
+          0.3255,
+          0.3325
+        ],
+        [
+          0.2604,
+          0.3325
+        ]
+      ]
+    },
+    "unt_404": {
+      "floor": "flr_4",
+      "slot": "04",
+      "code": "404",
+      "slug": "404",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 404",
+      "views": "auto",
+      "facade": [
+        [
+          0.333,
+          0.224
+        ],
+        [
+          0.3981,
+          0.224
+        ],
+        [
+          0.3981,
+          0.3325
+        ],
+        [
+          0.333,
+          0.3325
+        ]
+      ]
+    },
+    "unt_405": {
+      "floor": "flr_4",
+      "slot": "05",
+      "code": "405",
+      "slug": "405",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 405",
+      "views": "auto",
+      "facade": [
+        [
+          0.6306,
+          0.224
+        ],
+        [
+          0.692,
+          0.224
+        ],
+        [
+          0.692,
+          0.3325
+        ],
+        [
+          0.6306,
+          0.3325
+        ]
+      ]
+    },
+    "unt_406": {
+      "floor": "flr_4",
+      "slot": "06",
+      "code": "406",
+      "slug": "406",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 406",
+      "views": "auto",
+      "facade": [
+        [
+          0.7031,
+          0.224
+        ],
+        [
+          0.7626,
+          0.224
+        ],
+        [
+          0.7626,
+          0.3325
+        ],
+        [
+          0.7031,
+          0.3325
+        ]
+      ]
+    },
+    "unt_407": {
+      "floor": "flr_4",
+      "slot": "07",
+      "code": "407",
+      "slug": "407",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 407",
+      "views": "auto",
+      "facade": [
+        [
+          0.7719,
+          0.224
+        ],
+        [
+          0.8278,
+          0.224
+        ],
+        [
+          0.8278,
+          0.3325
+        ],
+        [
+          0.7719,
+          0.3325
+        ]
+      ]
+    },
+    "unt_408": {
+      "floor": "flr_4",
+      "slot": "08",
+      "code": "408",
+      "slug": "408",
+      "type": "corner-suite",
+      "name": "Corner Suite 408",
+      "views": "auto",
+      "facade": [
+        [
+          0.8426,
+          0.224
+        ],
+        [
+          0.8817,
+          0.224
+        ],
+        [
+          0.8817,
+          0.3325
+        ],
+        [
+          0.8426,
+          0.3325
+        ]
+      ]
+    },
+    "unt_409": {
+      "floor": "flr_4",
+      "slot": "09",
+      "code": "409",
+      "slug": "409",
+      "type": "valley-room",
+      "name": "Valley Room 409",
+      "views": "auto"
+    },
+    "unt_310": {
+      "floor": "flr_3",
+      "slot": "10",
+      "code": "310",
+      "slug": "310",
+      "type": "valley-room",
+      "name": "Valley Room 310",
+      "views": "auto"
+    },
+    "unt_311": {
+      "floor": "flr_3",
+      "slot": "11",
+      "code": "311",
+      "slug": "311",
+      "type": "valley-room",
+      "name": "Valley Room 311",
+      "views": "auto"
+    },
+    "unt_312": {
+      "floor": "flr_3",
+      "slot": "12",
+      "code": "312",
+      "slug": "312",
+      "type": "valley-room",
+      "name": "Valley Room 312",
+      "views": "auto"
+    },
+    "unt_313": {
+      "floor": "flr_3",
+      "slot": "13",
+      "code": "313",
+      "slug": "313",
+      "type": "valley-room",
+      "name": "Valley Room 313",
+      "views": "auto"
+    },
+    "unt_314": {
+      "floor": "flr_3",
+      "slot": "14",
+      "code": "314",
+      "slug": "314",
+      "type": "valley-room",
+      "name": "Valley Room 314",
+      "views": "auto"
+    },
+    "unt_301": {
+      "floor": "flr_3",
+      "slot": "01",
+      "code": "301",
+      "slug": "301",
+      "type": "corner-suite",
+      "name": "Corner Suite 301",
+      "views": "auto",
+      "facade": [
+        [
+          0.08,
+          0.3325
+        ],
+        [
+          0.1693,
+          0.3325
+        ],
+        [
+          0.1693,
+          0.4253
+        ],
+        [
+          0.08,
+          0.4253
+        ]
+      ]
+    },
+    "unt_302": {
+      "floor": "flr_3",
+      "slot": "02",
+      "code": "302",
+      "slug": "302",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 302",
+      "views": "auto",
+      "facade": [
+        [
+          0.1842,
+          0.3325
+        ],
+        [
+          0.2511,
+          0.3325
+        ],
+        [
+          0.2511,
+          0.4253
+        ],
+        [
+          0.1842,
+          0.4253
+        ]
+      ]
+    },
+    "unt_303": {
+      "floor": "flr_3",
+      "slot": "03",
+      "code": "303",
+      "slug": "303",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 303",
+      "views": "auto",
+      "facade": [
+        [
+          0.2604,
+          0.3325
+        ],
+        [
+          0.3255,
+          0.3325
+        ],
+        [
+          0.3255,
+          0.4253
+        ],
+        [
+          0.2604,
+          0.4253
+        ]
+      ]
+    },
+    "unt_304": {
+      "floor": "flr_3",
+      "slot": "04",
+      "code": "304",
+      "slug": "304",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 304",
+      "views": "auto",
+      "facade": [
+        [
+          0.333,
+          0.3325
+        ],
+        [
+          0.3981,
+          0.3325
+        ],
+        [
+          0.3981,
+          0.4253
+        ],
+        [
+          0.333,
+          0.4253
+        ]
+      ]
+    },
+    "unt_305": {
+      "floor": "flr_3",
+      "slot": "05",
+      "code": "305",
+      "slug": "305",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 305",
+      "views": "auto",
+      "facade": [
+        [
+          0.6306,
+          0.3325
+        ],
+        [
+          0.692,
+          0.3325
+        ],
+        [
+          0.692,
+          0.4253
+        ],
+        [
+          0.6306,
+          0.4253
+        ]
+      ]
+    },
+    "unt_306": {
+      "floor": "flr_3",
+      "slot": "06",
+      "code": "306",
+      "slug": "306",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 306",
+      "views": "auto",
+      "facade": [
+        [
+          0.7031,
+          0.3325
+        ],
+        [
+          0.7626,
+          0.3325
+        ],
+        [
+          0.7626,
+          0.4253
+        ],
+        [
+          0.7031,
+          0.4253
+        ]
+      ]
+    },
+    "unt_307": {
+      "floor": "flr_3",
+      "slot": "07",
+      "code": "307",
+      "slug": "307",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 307",
+      "views": "auto",
+      "facade": [
+        [
+          0.7719,
+          0.3325
+        ],
+        [
+          0.8278,
+          0.3325
+        ],
+        [
+          0.8278,
+          0.4253
+        ],
+        [
+          0.7719,
+          0.4253
+        ]
+      ]
+    },
+    "unt_308": {
+      "floor": "flr_3",
+      "slot": "08",
+      "code": "308",
+      "slug": "308",
+      "type": "corner-suite",
+      "name": "Corner Suite 308",
+      "views": "auto",
+      "facade": [
+        [
+          0.8426,
+          0.3325
+        ],
+        [
+          0.8817,
+          0.3325
+        ],
+        [
+          0.8817,
+          0.4253
+        ],
+        [
+          0.8426,
+          0.4253
+        ]
+      ]
+    },
+    "unt_309": {
+      "floor": "flr_3",
+      "slot": "09",
+      "code": "309",
+      "slug": "309",
+      "type": "valley-room",
+      "name": "Valley Room 309",
+      "views": "auto"
+    },
+    "unt_210": {
+      "floor": "flr_2",
+      "slot": "10",
+      "code": "210",
+      "slug": "210",
+      "type": "valley-room",
+      "name": "Valley Room 210",
+      "views": "auto"
+    },
+    "unt_211": {
+      "floor": "flr_2",
+      "slot": "11",
+      "code": "211",
+      "slug": "211",
+      "type": "valley-room",
+      "name": "Valley Room 211",
+      "views": "auto"
+    },
+    "unt_212": {
+      "floor": "flr_2",
+      "slot": "12",
+      "code": "212",
+      "slug": "212",
+      "type": "valley-room",
+      "name": "Valley Room 212",
+      "views": "auto"
+    },
+    "unt_213": {
+      "floor": "flr_2",
+      "slot": "13",
+      "code": "213",
+      "slug": "213",
+      "type": "valley-room",
+      "name": "Valley Room 213",
+      "views": "auto"
+    },
+    "unt_214": {
+      "floor": "flr_2",
+      "slot": "14",
+      "code": "214",
+      "slug": "214",
+      "type": "valley-room",
+      "name": "Valley Room 214",
+      "views": "auto"
+    },
+    "unt_201": {
+      "floor": "flr_2",
+      "slot": "01",
+      "code": "201",
+      "slug": "201",
+      "type": "corner-suite",
+      "name": "Corner Suite 201",
+      "views": "auto",
+      "facade": [
+        [
+          0.08,
+          0.4253
+        ],
+        [
+          0.1693,
+          0.4253
+        ],
+        [
+          0.1693,
+          0.5165
+        ],
+        [
+          0.08,
+          0.5165
+        ]
+      ]
+    },
+    "unt_202": {
+      "floor": "flr_2",
+      "slot": "02",
+      "code": "202",
+      "slug": "202",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 202",
+      "views": "auto",
+      "facade": [
+        [
+          0.1842,
+          0.4253
+        ],
+        [
+          0.2511,
+          0.4253
+        ],
+        [
+          0.2511,
+          0.5165
+        ],
+        [
+          0.1842,
+          0.5165
+        ]
+      ]
+    },
+    "unt_203": {
+      "floor": "flr_2",
+      "slot": "03",
+      "code": "203",
+      "slug": "203",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 203",
+      "views": "auto",
+      "facade": [
+        [
+          0.2604,
+          0.4253
+        ],
+        [
+          0.3255,
+          0.4253
+        ],
+        [
+          0.3255,
+          0.5165
+        ],
+        [
+          0.2604,
+          0.5165
+        ]
+      ]
+    },
+    "unt_204": {
+      "floor": "flr_2",
+      "slot": "04",
+      "code": "204",
+      "slug": "204",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 204",
+      "views": "auto",
+      "facade": [
+        [
+          0.333,
+          0.4253
+        ],
+        [
+          0.3981,
+          0.4253
+        ],
+        [
+          0.3981,
+          0.5165
+        ],
+        [
+          0.333,
+          0.5165
+        ]
+      ]
+    },
+    "unt_205": {
+      "floor": "flr_2",
+      "slot": "05",
+      "code": "205",
+      "slug": "205",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 205",
+      "views": "auto",
+      "facade": [
+        [
+          0.6306,
+          0.4253
+        ],
+        [
+          0.692,
+          0.4253
+        ],
+        [
+          0.692,
+          0.5165
+        ],
+        [
+          0.6306,
+          0.5165
+        ]
+      ]
+    },
+    "unt_206": {
+      "floor": "flr_2",
+      "slot": "06",
+      "code": "206",
+      "slug": "206",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 206",
+      "views": "auto",
+      "facade": [
+        [
+          0.7031,
+          0.4253
+        ],
+        [
+          0.7626,
+          0.4253
+        ],
+        [
+          0.7626,
+          0.5165
+        ],
+        [
+          0.7031,
+          0.5165
+        ]
+      ]
+    },
+    "unt_207": {
+      "floor": "flr_2",
+      "slot": "07",
+      "code": "207",
+      "slug": "207",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 207",
+      "views": "auto",
+      "facade": [
+        [
+          0.7719,
+          0.4253
+        ],
+        [
+          0.8278,
+          0.4253
+        ],
+        [
+          0.8278,
+          0.5165
+        ],
+        [
+          0.7719,
+          0.5165
+        ]
+      ]
+    },
+    "unt_208": {
+      "floor": "flr_2",
+      "slot": "08",
+      "code": "208",
+      "slug": "208",
+      "type": "corner-suite",
+      "name": "Corner Suite 208",
+      "views": "auto",
+      "facade": [
+        [
+          0.8426,
+          0.4253
+        ],
+        [
+          0.8817,
+          0.4253
+        ],
+        [
+          0.8817,
+          0.5165
+        ],
+        [
+          0.8426,
+          0.5165
+        ]
+      ]
+    },
+    "unt_209": {
+      "floor": "flr_2",
+      "slot": "09",
+      "code": "209",
+      "slug": "209",
+      "type": "valley-room",
+      "name": "Valley Room 209",
+      "views": "auto"
+    },
+    "unt_110": {
+      "floor": "flr_1",
+      "slot": "10",
+      "code": "110",
+      "slug": "110",
+      "type": "valley-room",
+      "name": "Valley Room 110",
+      "views": "auto"
+    },
+    "unt_111": {
+      "floor": "flr_1",
+      "slot": "11",
+      "code": "111",
+      "slug": "111",
+      "type": "valley-room",
+      "name": "Valley Room 111",
+      "views": "auto"
+    },
+    "unt_112": {
+      "floor": "flr_1",
+      "slot": "12",
+      "code": "112",
+      "slug": "112",
+      "type": "valley-room",
+      "name": "Valley Room 112",
+      "views": "auto"
+    },
+    "unt_113": {
+      "floor": "flr_1",
+      "slot": "13",
+      "code": "113",
+      "slug": "113",
+      "type": "valley-room",
+      "name": "Valley Room 113",
+      "views": "auto"
+    },
+    "unt_114": {
+      "floor": "flr_1",
+      "slot": "14",
+      "code": "114",
+      "slug": "114",
+      "type": "valley-room",
+      "name": "Valley Room 114",
+      "views": "auto"
+    },
+    "unt_101": {
+      "floor": "flr_1",
+      "slot": "01",
+      "code": "101",
+      "slug": "101",
+      "type": "corner-suite",
+      "name": "Corner Suite 101",
+      "views": "auto",
+      "facade": [
+        [
+          0.08,
+          0.5165
+        ],
+        [
+          0.1693,
+          0.5165
+        ],
+        [
+          0.1693,
+          0.6076
+        ],
+        [
+          0.08,
+          0.6076
+        ]
+      ]
+    },
+    "unt_102": {
+      "floor": "flr_1",
+      "slot": "02",
+      "code": "102",
+      "slug": "102",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 102",
+      "views": "auto",
+      "facade": [
+        [
+          0.1842,
+          0.5165
+        ],
+        [
+          0.2511,
+          0.5165
+        ],
+        [
+          0.2511,
+          0.6076
+        ],
+        [
+          0.1842,
+          0.6076
+        ]
+      ]
+    },
+    "unt_103": {
+      "floor": "flr_1",
+      "slot": "03",
+      "code": "103",
+      "slug": "103",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 103",
+      "views": "auto",
+      "facade": [
+        [
+          0.2604,
+          0.5165
+        ],
+        [
+          0.3255,
+          0.5165
+        ],
+        [
+          0.3255,
+          0.6076
+        ],
+        [
+          0.2604,
+          0.6076
+        ]
+      ]
+    },
+    "unt_104": {
+      "floor": "flr_1",
+      "slot": "04",
+      "code": "104",
+      "slug": "104",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 104",
+      "views": "auto",
+      "facade": [
+        [
+          0.333,
+          0.5165
+        ],
+        [
+          0.3981,
+          0.5165
+        ],
+        [
+          0.3981,
+          0.6076
+        ],
+        [
+          0.333,
+          0.6076
+        ]
+      ]
+    },
+    "unt_105": {
+      "floor": "flr_1",
+      "slot": "05",
+      "code": "105",
+      "slug": "105",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 105",
+      "views": "auto",
+      "facade": [
+        [
+          0.6306,
+          0.5165
+        ],
+        [
+          0.692,
+          0.5165
+        ],
+        [
+          0.692,
+          0.6076
+        ],
+        [
+          0.6306,
+          0.6076
+        ]
+      ]
+    },
+    "unt_106": {
+      "floor": "flr_1",
+      "slot": "06",
+      "code": "106",
+      "slug": "106",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 106",
+      "views": "auto",
+      "facade": [
+        [
+          0.7031,
+          0.5165
+        ],
+        [
+          0.7626,
+          0.5165
+        ],
+        [
+          0.7626,
+          0.6076
+        ],
+        [
+          0.7031,
+          0.6076
+        ]
+      ]
+    },
+    "unt_107": {
+      "floor": "flr_1",
+      "slot": "07",
+      "code": "107",
+      "slug": "107",
+      "type": "deluxe-balcony",
+      "name": "Deluxe Balcony Room 107",
+      "views": "auto",
+      "facade": [
+        [
+          0.7719,
+          0.5165
+        ],
+        [
+          0.8278,
+          0.5165
+        ],
+        [
+          0.8278,
+          0.6076
+        ],
+        [
+          0.7719,
+          0.6076
+        ]
+      ]
+    },
+    "unt_108": {
+      "floor": "flr_1",
+      "slot": "08",
+      "code": "108",
+      "slug": "108",
+      "type": "corner-suite",
+      "name": "Corner Suite 108",
+      "views": "auto",
+      "facade": [
+        [
+          0.8426,
+          0.5165
+        ],
+        [
+          0.8817,
+          0.5165
+        ],
+        [
+          0.8817,
+          0.6076
+        ],
+        [
+          0.8426,
+          0.6076
+        ]
+      ]
+    },
+    "unt_109": {
+      "floor": "flr_1",
+      "slot": "09",
+      "code": "109",
+      "slug": "109",
+      "type": "valley-room",
+      "name": "Valley Room 109",
+      "views": "auto"
+    }
+  },
+  "viewSets": {
+    "vs_south": {
+      "label": "Gardens & forecourt",
+      "direction": "South",
+      "bearingRange": [
+        135,
+        225
+      ],
+      "variants": {
+        "day": [
+          "ast_view_south_day"
+        ],
+        "night": [
+          "ast_view_south_night"
+        ]
+      }
+    },
+    "vs_north": {
+      "label": "Mountain valley",
+      "direction": "North",
+      "bearingRange": [
+        315,
+        45
+      ],
+      "variants": {
+        "day": [
+          "ast_view_north_day"
+        ],
+        "night": [
+          "ast_view_north_night"
+        ]
+      }
+    },
+    "vs_east": {
+      "label": "Hills at sunrise",
+      "direction": "East",
+      "bearingRange": [
+        45,
+        135
+      ],
+      "variants": {
+        "day": [
+          "ast_view_east_day"
+        ],
+        "night": [
+          "ast_view_east_night"
+        ]
+      }
+    },
+    "vs_west": {
+      "label": "Olive grove & sunset",
+      "direction": "West",
+      "bearingRange": [
+        225,
+        315
+      ],
+      "variants": {
+        "day": [
+          "ast_view_west_day"
+        ],
+        "night": [
+          "ast_view_west_night"
+        ]
+      }
+    }
+  },
+  "amenities": {
+    "am_lobby": {
+      "name": "Arrival Lobby",
+      "summary": "A double-height glass atrium with a crystal chandelier, opening onto the forecourt.",
+      "asset": "ast_am_lobby"
+    },
+    "am_restaurant": {
+      "name": "Olive Restaurant",
+      "summary": "All-day dining under the east pavilion, with tables spilling onto the garden terrace.",
+      "asset": "ast_am_restaurant"
+    },
+    "am_lounge": {
+      "name": "Lounge & Bar",
+      "summary": "Low sofas, a long stone bar and the evening light through the front glazing.",
+      "asset": "ast_am_lounge"
+    },
+    "am_spa": {
+      "name": "Spa & Wellness",
+      "summary": "A heated pool, treatment rooms and a relaxation room facing the north gardens.",
+      "asset": "ast_am_spa"
+    },
+    "am_gym": {
+      "name": "Fitness Studio",
+      "summary": "Open early to late, with garden views on two sides.",
+      "asset": "ast_am_gym"
+    },
+    "am_dining": {
+      "name": "Private Dining",
+      "summary": "A twelve-seat room for celebrations, served from the main kitchen.",
+      "asset": "ast_am_dining"
+    },
+    "am_gardens": {
+      "name": "Garden Terrace",
+      "summary": "Shaded tables among olive trees at the east end of the hotel.",
+      "asset": "ast_am_gardens"
+    }
+  }
+}

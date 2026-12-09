@@ -1,19 +1,25 @@
 /**
- * Generates art-directed SVG placeholder images so development can continue
- * before the final AI-generated photography is ready.
+ * Elysian asset generator.
  *
- *   npm run placeholders
+ *   npm run placeholders            (add -- --force to overwrite)
  *
- * Output files use the `.placeholder.svg` suffix. Real assets (.jpg / .webp)
- * are swapped in through src/config/assets.js — no component changes needed.
+ * 1. Floor-plate drawings (final assets): public/images/floors/elysian-plate-*.svg
+ *    Drawn from scripts/elysian-geometry.mjs, so the room polygons in
+ *    project.json line up exactly with the drawing.
+ * 2. Placeholders for images that will be generated later (rendered as
+ *    illustrations and clearly marked "PLACEHOLDER"):
+ *    - window views per orientation, day + night  → public/images/views/
+ *    - room interiors per room type               → public/images/interiors/
+ * Existing files are skipped unless --force is passed.
  */
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PLAN, PLATE_Y, GUEST_SLOTS, SKY_SLOTS, GROUND_SLOTS } from './elysian-geometry.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'images');
+const force = process.argv.includes('--force');
 
-// Deterministic PRNG so placeholders are stable between runs.
 function rng(seed) {
   let a = seed >>> 0;
   return () => {
@@ -24,210 +30,334 @@ function rng(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
 const f = (n) => Math.round(n * 10) / 10;
-const WARM = ['#ffcf86', '#f3ae5c', '#ffdca6', '#f7bd72'];
+const pts = (arr) => arr.map(([x, y]) => `${f(x)},${f(y)}`).join(' ');
 
 function write(rel, svg) {
   const file = resolve(root, rel);
+  if (existsSync(file) && !force) return console.log('  · skip', rel);
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, svg.replace(/\n\s*/g, '\n'));
+  writeFileSync(file, svg.replace(/\n\s+/g, '\n'));
   console.log('  ✓', rel, `(${(svg.length / 1024).toFixed(0)} KB)`);
 }
 
-/* ------------------------------------------------------------------ */
-/* Tower facade                                                        */
-/* ------------------------------------------------------------------ */
-function tower(r, { x, top, base, w, side, floorH, cols, sideCols, litChance, glass, crown = true }) {
+const PLACEHOLDER_MARK = (W, H) => `
+  <g font-family="Helvetica Neue, Arial, sans-serif" font-size="22" letter-spacing="5" fill="#fff" opacity="0.6">
+    <rect x="${W - 330}" y="${H - 74}" width="290" height="40" fill="#000" opacity="0.35"/>
+    <text x="${W - 185}" y="${H - 47}" text-anchor="middle">PLACEHOLDER</text>
+  </g>`;
+
+/* ================================================================== */
+/* 1. FLOOR PLATES                                                     */
+/* ================================================================== */
+const INK = '#26231f';
+const PAPER = '#f4f0e9';
+const FONT = 'Helvetica Neue, Arial, sans-serif';
+
+function bed(x, y, w, h) {
+  return `<g fill="none" stroke="${INK}" stroke-width="1.2"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>
+    <rect x="${x + 6}" y="${y + 5}" width="${w / 2 - 9}" height="14" rx="3"/><rect x="${x + w / 2 + 3}" y="${y + 5}" width="${w / 2 - 9}" height="14" rx="3"/>
+    <line x1="${x}" x2="${x + w}" y1="${y + 30}" y2="${y + 30}"/></g>`;
+}
+function sofa(x, y, w) {
+  return `<g fill="none" stroke="${INK}" stroke-width="1.2"><path d="M${x} ${y}h${w}v26h-${w}z"/><path d="M${x + 8} ${y + 8}h${w - 16}"/>
+    <rect x="${x + w / 2 - 22}" y="${y - 40}" width="44" height="26" rx="3"/></g>`;
+}
+function bath(x, y, w, h) {
+  return `<g fill="none" stroke="${INK}" stroke-width="1.1"><rect x="${x}" y="${y}" width="${w}" height="${h}"/>
+    <rect x="${x + 6}" y="${y + 6}" width="${w * 0.45}" height="${h - 12}" rx="8"/><circle cx="${x + w - 16}" cy="${y + h / 2}" r="8"/></g>`;
+}
+function table(cx, cy, r, chairs = 4) {
+  let s = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${INK}" stroke-width="1.1"/>`;
+  for (let i = 0; i < chairs; i++) {
+    const a = (i / chairs) * Math.PI * 2;
+    s += `<rect x="${f(cx + Math.cos(a) * (r + 12) - 6)}" y="${f(cy + Math.sin(a) * (r + 12) - 6)}" width="12" height="12" fill="none" stroke="${INK}" stroke-width="1"/>`;
+  }
+  return s;
+}
+function door(x, y, dir) {
+  // Quarter-circle swing from the corridor wall (dir -1: opens downward into a front room)
+  const sweep = dir < 0 ? 0 : 1;
+  return `<path d="M${x} ${y} l0 ${-26 * dir} a26 26 0 0 ${sweep} 26 ${26 * dir}" fill="none" stroke="${INK}" stroke-width="1"/>`;
+}
+const hatch = (id, op = 0.18, gap = 9) =>
+  `<pattern id="${id}" width="${gap}" height="${gap}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="${gap}" stroke="${INK}" stroke-opacity="${op}" stroke-width="1.2"/></pattern>`;
+
+const xml = (s) => String(s).replace(/&(?!amp;|lt;|gt;)/g, '&amp;').replace(/</g, '&lt;');
+function label(x, y, text, size = 12, weight = 500, op = 0.85, extra = '') {
+  text = xml(text);
+  return `<text x="${x}" y="${y}" font-family="${FONT}" font-size="${size}" font-weight="${weight}" letter-spacing="2.2" fill="${INK}" fill-opacity="${op}" text-anchor="middle" ${extra}>${text}</text>`;
+}
+
+/*
+ * Room layouts are drawn to match the generated photos and 360° panoramas of each
+ * room type (furniture positions were read off the panoramas' compass angles).
+ * Coordinates are fractions of the room box; `mirror` flips end-of-wing suites.
+ */
+function roomFurniture(slot) {
+  const [[X0, Y0], , [X1, Y1]] = slot.poly;
+  const W = X1 - X0;
+  const H = Y1 - Y0;
+  const m = !!slot.mirror;
+  // fraction → absolute (mirrored horizontally when needed)
+  const fx = (f) => X0 + W * (m ? 1 - f : f);
+  const fy = (f) => Y0 + H * f;
+  const R = (a, b, c, d) => { const xa = fx(a), xb = fx(c); return [Math.min(xa, xb), fy(b), Math.abs(xb - xa), fy(d) - fy(b)]; };
+  const box = (a, b, c, d, extra = '') => { const [x, y, w, h] = R(a, b, c, d); return `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="none" stroke="${INK}" stroke-width="1.1" ${extra}/>`; };
+  const wall = (a, b, c, d) => `<line x1="${f(fx(a))}" y1="${f(fy(b))}" x2="${f(fx(c))}" y2="${f(fy(d))}" stroke="${INK}" stroke-width="2"/>`;
+  const circle = (a, b, r, fill = 'none') => `<circle cx="${f(fx(a))}" cy="${f(fy(b))}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="1"/>`;
+  // Bed with its headboard on the given side ('w' | 'n' | 'e'); pillows at the headboard
+  const bedH = (a, b, c, d, head) => {
+    const [x, y, w, h] = R(a, b, c, d);
+    const west = (head === 'w') !== m; // a mirrored room puts a west headboard on the east
+    let pil = '';
+    if (head === 'n') pil = `<rect x="${f(x + 5)}" y="${f(y + 5)}" width="${f(w / 2 - 8)}" height="12" rx="3"/><rect x="${f(x + w / 2 + 3)}" y="${f(y + 5)}" width="${f(w / 2 - 8)}" height="12" rx="3"/><line x1="${f(x)}" x2="${f(x + w)}" y1="${f(y + 24)}" y2="${f(y + 24)}"/>`;
+    else {
+      const px = west ? x + 5 : x + w - 17;
+      pil = `<rect x="${f(px)}" y="${f(y + 5)}" width="12" height="${f(h / 2 - 8)}" rx="3"/><rect x="${f(px)}" y="${f(y + h / 2 + 3)}" width="12" height="${f(h / 2 - 8)}" rx="3"/><line x1="${f(west ? x + 22 : x + w - 22)}" x2="${f(west ? x + 22 : x + w - 22)}" y1="${f(y)}" y2="${f(y + h)}"/>`;
+    }
+    return `<g fill="none" stroke="${INK}" stroke-width="1.2"><rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="3"/>${pil}</g>`;
+  };
+  const tub = (a, b, c, d) => { const [x, y, w, h] = R(a, b, c, d); return `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${f(Math.min(w, h) / 2.4)}" fill="none" stroke="${INK}" stroke-width="1.1"/>`; };
+  const shower = (a, b, c, d) => { const [x, y, w, h] = R(a, b, c, d); return `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="none" stroke="${INK}" stroke-width="1"/><line x1="${f(x)}" y1="${f(y)}" x2="${f(x + w)}" y2="${f(y + h)}" stroke="${INK}" stroke-width="0.6"/><line x1="${f(x + w)}" y1="${f(y)}" x2="${f(x)}" y2="${f(y + h)}" stroke="${INK}" stroke-width="0.6"/>`; };
+  const doorArc = (a, b, dir) => { const x = fx(a), y = fy(b), r = 22, sx = m ? -1 : 1; return `<path d="M${f(x)} ${f(y)} l${f(sx * r)} 0 a${r} ${r} 0 0 ${(dir > 0) !== m ? 1 : 0} ${f(-sx * r)} ${f(dir * r)}" fill="none" stroke="${INK}" stroke-width="0.9"/>`; };
   const out = [];
-  const lit = [];
-  const floors = Math.floor((base - top) / floorH);
-  const colW = w / cols;
-  const sColW = side / sideCols;
-  const skew = side * 0.32; // perspective drop of the side face
-
-  // Faces
-  out.push(`<rect x="${x}" y="${top}" width="${w}" height="${base - top}" fill="url(#${glass})"/>`);
-  out.push(`<polygon points="${x + w},${top} ${x + w + side},${top + skew} ${x + w + side},${base} ${x + w},${base}" fill="url(#sideGlass)"/>`);
-  out.push(`<rect x="${x}" y="${top}" width="${w}" height="${base - top}" fill="url(#sheen)" opacity="0.55"/>`);
-
-  for (let i = 0; i < floors; i++) {
-    const y = top + i * floorH;
-    const depth = i / floors;
-    // Residential floors are livelier in the middle of the tower
-    const chance = litChance * (0.55 + Math.sin(depth * Math.PI) * 0.75);
-    for (let c = 0; c < cols; c++) {
-      if (r() < chance) {
-        const col = WARM[Math.floor(r() * WARM.length)];
-        const span = Math.min(cols - c, 1 + Math.floor(r() * 3));
-        lit.push(`<rect x="${f(x + c * colW + 1)}" y="${f(y + 3)}" width="${f(colW * span - 2)}" height="${f(floorH - 5)}" fill="${col}" opacity="${f(0.35 + r() * 0.45)}"/>`);
-        c += span - 1;
-      }
+  switch (slot.type) {
+    case 'deluxe-balcony':
+      // Facing the balcony (south): bed on the west wall; NW bathroom (vanity W, shower NE, tub SW, door SE); entry + wardrobe NE; armchair SE
+      out.push(wall(0.46, 0, 0.46, 0.38), wall(0, 0.38, 0.3, 0.38));
+      out.push(box(0.03, 0.04, 0.1, 0.2), tub(0.04, 0.22, 0.24, 0.35), shower(0.29, 0.04, 0.44, 0.19));
+      out.push(doorArc(0.3, 0.38, 1));
+      out.push(box(0.84, 0.1, 0.96, 0.46));
+      out.push(bedH(0.03, 0.44, 0.56, 0.84, 'w'));
+      out.push(circle(0.82, 0.83, 9), circle(0.93, 0.7, 4));
+      out.push(doorArc(0.62, 0, 1));
+      out.push(label(fx(0.5), fy(0.97), 'DELUXE', 9, 600, 0.55));
+      break;
+    case 'valley-room':
+      // Facing the window (north): window seat N, bed on the west wall, desk + wardrobe E, interior bathroom SW by the corridor
+      out.push(box(0.3, 0.03, 0.7, 0.12));
+      out.push(bedH(0.03, 0.2, 0.55, 0.6, 'w'));
+      out.push(box(0.86, 0.14, 0.97, 0.48), circle(0.78, 0.31, 6));
+      out.push(box(0.86, 0.52, 0.97, 0.8));
+      out.push(wall(0, 0.66, 0.28, 0.66), wall(0.44, 0.66, 0.44, 1));
+      out.push(doorArc(0.28, 0.66, -1));
+      out.push(shower(0.03, 0.7, 0.18, 0.96), box(0.34, 0.72, 0.42, 0.94));
+      out.push(doorArc(0.62, 1, -1));
+      out.push(label(fx(0.66), fy(0.62), 'VALLEY', 9, 600, 0.55));
+      break;
+    case 'corner-suite':
+      // Bedroom NW (headboard N), en-suite in the NE corner on the exterior wall (tub under the window), living south with the glazed corner
+      out.push(bedH(0.08, 0.03, 0.5, 0.26, 'n'));
+      out.push(wall(0.6, 0, 0.6, 0.14), wall(0.6, 0.26, 0.6, 0.3), wall(0.6, 0.3, 1, 0.3));
+      out.push(doorArc(0.6, 0.14, 1));
+      out.push(tub(0.66, 0.03, 0.95, 0.1), box(0.88, 0.13, 0.97, 0.27), shower(0.66, 0.16, 0.8, 0.27));
+      out.push(box(0.86, 0.33, 0.97, 0.55));
+      out.push(wall(0, 0.6, 0.55, 0.6), wall(0.72, 0.6, 1, 0.6));
+      out.push(box(0.06, 0.66, 0.16, 0.86), box(0.26, 0.78, 0.6, 0.86), box(0.3, 0.68, 0.56, 0.74));
+      out.push(circle(0.5, 0.45, 13), box(0.86, 0.66, 0.97, 0.94));
+      out.push(label(fx(0.5), fy(0.97), 'CORNER SUITE', 9, 600, 0.55));
+      break;
+    case 'sky-suite': {
+      // Bedroom NW (headboard W, wardrobe N, glazed wall to the living room), spa bathroom NE (glass N), living south to the terrace,
+      // dining by the west glass, kitchen bar NE of the living
+      const [gx0, gy, gx1] = [fx(0), fy(0.42), fx(0.42)];
+      out.push(`<line x1="${f(gx0)}" y1="${f(gy)}" x2="${f(gx1)}" y2="${f(gy)}" stroke="${INK}" stroke-width="1" stroke-dasharray="10 4"/>`);
+      out.push(`<line x1="${f(gx0)}" y1="${f(gy + 4)}" x2="${f(gx1)}" y2="${f(gy + 4)}" stroke="${INK}" stroke-width="1" stroke-dasharray="10 4"/>`);
+      out.push(wall(0.42, 0, 0.42, 0.26), wall(0.42, 0.38, 0.42, 0.42), wall(0.42, 0.42, 0.62, 0.42), wall(0.62, 0.3, 0.62, 0.42));
+      out.push(doorArc(0.42, 0.26, 1));
+      out.push(bedH(0.03, 0.12, 0.27, 0.34, 'w'), box(0.08, 0.03, 0.36, 0.08), circle(0.33, 0.3, 9));
+      out.push(tub(0.48, 0.04, 0.7, 0.14), shower(0.82, 0.05, 0.97, 0.22), box(0.46, 0.2, 0.6, 0.27));
+      out.push(box(0.66, 0.46, 0.96, 0.53), box(0.72, 0.56, 0.9, 0.62));
+      out.push(table(fx(0.15), fy(0.66), 22, 6));
+      out.push(box(0.34, 0.8, 0.7, 0.88), box(0.42, 0.68, 0.62, 0.75));
+      out.push(label(fx(0.52), fy(0.95), 'SKY SUITE', 11, 600, 0.55));
+      break;
     }
-    for (let c = 0; c < sideCols; c++) {
-      if (r() < chance * 0.6) {
-        const sx = x + w + c * sColW;
-        const dy = skew * ((c + 0.5) / sideCols);
-        lit.push(`<rect x="${f(sx + 1)}" y="${f(y + 3 + dy)}" width="${f(sColW - 2)}" height="${f(floorH - 5)}" fill="${WARM[1]}" opacity="${f(0.2 + r() * 0.3)}"/>`);
-      }
+    case 'space': {
+      const [x0, y0, x1, y1] = [X0, Y0, X1, Y1];
+      const w = W, h = H;
+      const front = y0 >= PLATE_Y.corrBot;
+      if (slot.id === 'restaurant') for (let i = 0; i < 6; i++) out.push(table(x0 + 60 + i * 95, y0 + 70, 18, 4));
+      if (slot.id === 'dining') out.push(`<rect x="${x0 + 90}" y="${y0 + 55}" width="${w - 180}" height="40" fill="none" stroke="${INK}" stroke-width="1.1"/>`);
+      if (slot.id === 'lounge') out.push(sofa(x0 + 40, y0 + 80, 140) + sofa(x0 + 260, y0 + 80, 140));
+      if (slot.id === 'spa') out.push(`<rect x="${x0 + 60}" y="${y0 + 30}" width="${w - 200}" height="90" rx="6" fill="#bcd3d6" fill-opacity="0.45" stroke="${INK}" stroke-width="1.1"/>`);
+      if (slot.id === 'gym') for (let i = 0; i < 4; i++) out.push(`<rect x="${x0 + 40}" y="${y0 + 40 + i * 70}" width="90" height="26" rx="4" fill="none" stroke="${INK}" stroke-width="1"/>`);
+      if (slot.id === 'lobby') out.push(`<circle cx="${x0 + w / 2}" cy="${y0 + 240}" r="34" fill="none" stroke="${INK}" stroke-width="1.1"/>`);
+      if (slot.id === 'terrace') for (let i = 0; i < 3; i++) out.push(`<circle cx="${x0 + 50 + i * 40}" cy="${y0 + 80}" r="14" fill="#9fb08f" fill-opacity="0.5" stroke="${INK}" stroke-width="0.8"/>`);
+      const ly = slot.id === 'lobby' ? y0 + 300 : y1 - 16;
+      out.push(label(x0 + w / 2, front ? ly : ly, slot.label.toUpperCase(), 11, 600, 0.6));
+      break;
     }
-    // Slab edge / terrace lip — catches the last light
-    const lip = i % 2 === 0 ? 9 : 4;
-    out.push(`<rect x="${x - lip}" y="${f(y)}" width="${w + lip + 2}" height="2" fill="#8392ad" opacity="0.55"/>`);
-  }
-  out.push(`<g filter="url(#glow)">${lit.join('')}</g>`);
-  // Mullions
-  for (let c = 1; c < cols; c++) {
-    out.push(`<rect x="${f(x + c * colW - 0.4)}" y="${top}" width="0.8" height="${base - top}" fill="#03060c" opacity="0.5"/>`);
-  }
-  // Edge highlight
-  out.push(`<rect x="${x + w - 1}" y="${top}" width="1.4" height="${base - top}" fill="#9fb0cc" opacity="0.35"/>`);
-
-  if (crown) {
-    // Sculpted crown: glowing fins rising above the roof
-    out.push(`<rect x="${x - 6}" y="${top - 4}" width="${w + 12}" height="4" fill="#6a7896"/>`);
-    for (let k = 0; k < 7; k++) {
-      const fx = x + 8 + k * ((w - 16) / 6);
-      const h = 34 + Math.sin((k / 6) * Math.PI) * 38;
-      out.push(`<rect x="${f(fx - 1.2)}" y="${f(top - 4 - h)}" width="2.4" height="${f(h)}" fill="url(#fin)"/>`);
-    }
-    out.push(`<ellipse cx="${x + w / 2}" cy="${top - 6}" rx="${w * 0.7}" ry="22" fill="url(#crownGlow)"/>`);
   }
   return out.join('');
 }
 
-function skyline(r, y, color, maxH, density, litOpacity) {
+function plate({ title, subtitle, slots, kind }) {
+  const { w: W, h: H } = PLAN;
+  const Y = PLATE_Y;
   const out = [];
-  let x = -20;
-  while (x < 1940) {
-    const bw = 18 + r() * 60;
-    const bh = 6 + r() * maxH;
-    out.push(`<rect x="${f(x)}" y="${f(y - bh)}" width="${f(bw)}" height="${f(bh)}" fill="${color}"/>`);
-    for (let i = 0; i < bh / 9; i++) {
-      if (r() < density) {
-        out.push(`<rect x="${f(x + 2 + r() * (bw - 6))}" y="${f(y - bh + 3 + i * 9)}" width="2" height="2" fill="${WARM[0]}" opacity="${f(litOpacity * (0.4 + r() * 0.6))}"/>`);
-      }
-    }
-    x += bw + r() * 26;
+  const railY = kind === 'sky' ? Y.front + 90 : Y.balcony;
+
+  // Terraces & balconies
+  if (kind === 'guest' || kind === 'sky') {
+    const depth = kind === 'sky' ? 90 : Y.balcony - Y.front;
+    out.push(`<rect x="250" y="${Y.front}" width="450" height="${depth}" fill="url(#hatch)"/><rect x="900" y="${Y.front}" width="450" height="${depth}" fill="url(#hatch)"/>`);
+    out.push(`<line x1="250" x2="700" y1="${railY}" y2="${railY}" stroke="${INK}" stroke-width="1.4"/><line x1="900" x2="1350" y1="${railY}" y2="${railY}" stroke="${INK}" stroke-width="1.4"/>`);
   }
-  return out.join('');
-}
+  if (kind === 'sky') {
+    out.push(`<rect x="80" y="${Y.rear}" width="170" height="${Y.front - Y.rear}" fill="url(#hatch)"/><rect x="1350" y="${Y.rear}" width="170" height="${Y.front - Y.rear}" fill="url(#hatch)"/>`);
+    for (const x of [120, 210, 1390, 1480]) for (const y of [Y.rear + 50, Y.front - 50]) out.push(`<circle cx="${x}" cy="${y}" r="20" fill="#9fb08f" fill-opacity="0.55" stroke="${INK}" stroke-width="0.8"/>`);
+    for (const x of [165, 1435]) out.push(label(x, Y.rear + 165, 'ROOF', 10, 600, 0.55) + label(x, Y.rear + 181, 'TERRACE', 10, 600, 0.55));
+  }
+  if (kind === 'ground') {
+    out.push(`<rect x="560" y="${Y.front}" width="480" height="140" fill="none" stroke="${INK}" stroke-width="1.2" stroke-dasharray="8 6"/>`);
+    out.push(label(800, Y.front + 80, 'PORTE-COCHÈRE', 10, 600, 0.5));
+  }
 
-/* ------------------------------------------------------------------ */
-/* HERO — waterfront tower at blue hour                                */
-/* ------------------------------------------------------------------ */
-function hero() {
-  const r = rng(7);
-  const W = 1920;
-  const H = 1080;
-  const horizon = 812;
+  // Corridor
+  if (kind !== 'sky') out.push(`<rect x="250" y="${Y.corrTop}" width="1100" height="${Y.corrBot - Y.corrTop}" fill="${INK}" fill-opacity="0.05"/>`);
 
-  const stars = Array.from({ length: 90 }, () =>
-    `<circle cx="${f(r() * W)}" cy="${f(r() * 420)}" r="${f(0.4 + r() * 0.9)}" fill="#dfe6f5" opacity="${f(0.1 + r() * 0.45)}"/>`
-  ).join('');
+  // Atrium: lifts + stair at the rear, void at the front
+  out.push(`<rect x="700" y="${Y.corrBot}" width="200" height="${Y.front - Y.corrBot}" fill="url(#hatchLight)"/>`);
+  if (kind !== 'ground') out.push(label(800, Y.corrBot + 80, 'ATRIUM VOID', 10, 600, 0.5));
+  for (let i = 0; i < 3; i++) {
+    const x = 716 + i * 58;
+    out.push(`<rect x="${x}" y="${Y.rear + 18}" width="48" height="48" fill="none" stroke="${INK}" stroke-width="1.2"/><path d="M${x} ${Y.rear + 18}L${x + 48} ${Y.rear + 66}M${x + 48} ${Y.rear + 18}L${x} ${Y.rear + 66}" stroke="${INK}" stroke-width="0.8"/>`);
+  }
+  for (let i = 0; i < 7; i++) out.push(`<line x1="712" x2="888" y1="${Y.rear + 84 + i * 8}" y2="${Y.rear + 84 + i * 8}" stroke="${INK}" stroke-width="0.8"/>`);
+  out.push(label(800, Y.rear + 150, 'LIFTS · STAIR', 9, 600, 0.5));
 
-  const scene = [
-    `<path d="M0 ${horizon} L0 ${horizon - 26} C 220 ${horizon - 48}, 420 ${horizon - 30}, 640 ${horizon - 22} S 980 ${horizon - 10}, 1200 ${horizon - 6} L ${W} ${horizon - 14} L ${W} ${horizon} Z" fill="#0b1324"/>`,
-    skyline(r, horizon, '#0c1527', 46, 0.18, 0.55),
-    // Secondary tower (further back, lower contrast)
-    `<g opacity="0.72">${tower(r, { x: 1530, top: 450, base: horizon, w: 96, side: 28, floorH: 14, cols: 5, sideCols: 2, litChance: 0.12, glass: 'glassFar', crown: false })}</g>`,
-    // Signature tower
-    tower(r, { x: 1200, top: 178, base: horizon, w: 188, side: 58, floorH: 15, cols: 8, sideCols: 2, litChance: 0.16, glass: 'glass' }),
-    // Podium + lobby glow
-    `<rect x="1060" y="${horizon - 44}" width="470" height="44" fill="#0a1120"/>`,
-    `<rect x="1080" y="${horizon - 30}" width="430" height="16" fill="url(#lobby)"/>`,
-    `<rect x="1040" y="${horizon - 46}" width="510" height="2" fill="#5a6784" opacity="0.6"/>`,
-  ].join('');
+  // Rooms
+  for (const s of slots) {
+    out.push(`<polygon points="${pts(s.poly)}" fill="none" stroke="${INK}" stroke-width="2.4"/>`);
+    out.push(roomFurniture(s));
 
-  const promenade = Array.from({ length: 46 }, (_, i) =>
-    `<circle cx="${f(820 + i * 22 + r() * 6)}" cy="${horizon - 2}" r="1.6" fill="${WARM[0]}" opacity="${f(0.5 + r() * 0.5)}"/>`
-  ).join('');
+  }
 
-  const ripples = Array.from({ length: 160 }, () => {
-    const y = horizon + 6 + Math.pow(r(), 1.6) * (H - horizon);
-    const w = 20 + r() * 220;
-    return `<rect x="${f(r() * W)}" y="${f(y)}" width="${f(w)}" height="${f(0.6 + r())}" fill="#9db0d0" opacity="${f(0.03 + r() * 0.08)}"/>`;
-  }).join('');
+  // Exterior walls with glazing marks
+  for (const [a, b] of [[80, 700], [900, 1520]]) {
+    const x0 = kind === 'sky' && a === 80 ? 250 : a;
+    const x1 = kind === 'sky' && b === 1520 ? 1350 : b;
+    out.push(`<rect x="${x0}" y="${Y.rear}" width="${x1 - x0}" height="${Y.front - Y.rear}" fill="none" stroke="${INK}" stroke-width="7"/>`);
+    for (let x = x0 + 30; x < x1 - 20; x += 50) out.push(`<line x1="${x}" x2="${x + 30}" y1="${Y.front}" y2="${Y.front}" stroke="${PAPER}" stroke-width="3"/><line x1="${x}" x2="${x + 30}" y1="${Y.rear}" y2="${Y.rear}" stroke="${PAPER}" stroke-width="3"/>`);
+    if (kind === 'guest') {
+      const endX = x0 === 80 ? 80 : x1; // west end of the west wing, east end of the east wing
+      if (endX === 80 || endX === 1520) for (let y = Y.rear + 24; y < Y.front - 20; y += 50) out.push(`<line x1="${endX}" x2="${endX}" y1="${y}" y2="${y + 30}" stroke="${PAPER}" stroke-width="3"/>`);
+    }
+  }
+  out.push(`<rect x="700" y="${Y.rear}" width="200" height="${Y.front - Y.rear}" fill="none" stroke="${INK}" stroke-width="3"/>`);
 
-  const shimmer = Array.from({ length: 70 }, () => {
-    const y = horizon + 8 + r() * 230;
-    const cx = 1290 + (r() - 0.5) * (120 + (y - horizon) * 0.9);
-    const w = 6 + r() * 40;
-    return `<rect x="${f(cx - w / 2)}" y="${f(y)}" width="${f(w)}" height="1.4" fill="${WARM[1]}" opacity="${f(0.15 + r() * 0.4)}"/>`;
-  }).join('');
+  // Orientation, north arrow, scale bar, title block
+  out.push(label(800, kind === 'ground' ? Y.front + 175 : railY + 40, 'SOUTH · GARDENS &amp; FORECOURT', 11, 600, 0.55));
+  out.push(label(800, Y.rear - 34, 'NORTH · MOUNTAIN VALLEY', 11, 600, 0.55));
+  out.push(label(44, Y.rear + 170, 'WEST', 11, 600, 0.55, `transform="rotate(-90 44 ${Y.rear + 170})"`));
+  out.push(label(1556, Y.rear + 170, 'EAST', 11, 600, 0.55, `transform="rotate(90 1556 ${Y.rear + 170})"`));
+  out.push(`<g transform="translate(1500 84)"><circle r="26" fill="none" stroke="${INK}" stroke-width="1"/><path d="M0 -20 L7 8 L0 3 L-7 8 Z" fill="${INK}"/>${label(0, 46, 'N', 11, 600, 0.8)}</g>`);
+  out.push(`<g transform="translate(80 ${H - 44})" font-family="${FONT}" font-size="10" fill="${INK}" fill-opacity="0.7">
+    <rect width="50" height="6" fill="${INK}"/><rect x="50" width="50" height="6" fill="none" stroke="${INK}"/><rect x="100" width="100" height="6" fill="${INK}"/>
+    <text y="22">0</text><text x="96" y="22">5</text><text x="188" y="22">10 m</text></g>`);
+  out.push(`<g font-family="${FONT}" fill="${INK}"><text x="${W - 80}" y="${H - 50}" font-size="13" font-weight="600" letter-spacing="3" text-anchor="end">${title}</text>
+    <text x="${W - 80}" y="${H - 30}" font-size="10" letter-spacing="2" fill-opacity="0.6" text-anchor="end">${subtitle}</text></g>`);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#03050b"/><stop offset="0.38" stop-color="#0a1429"/>
-      <stop offset="0.66" stop-color="#16294c"/><stop offset="0.84" stop-color="#2c4369"/>
-      <stop offset="0.95" stop-color="#5d6b88"/><stop offset="1" stop-color="#a48b7c"/>
-    </linearGradient>
-    <radialGradient id="dusk" cx="0.66" cy="0.76" r="0.5">
-      <stop offset="0" stop-color="#c89a72" stop-opacity="0.35"/><stop offset="1" stop-color="#c89a72" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2a3c5e"/><stop offset="0.5" stop-color="#16233b"/><stop offset="1" stop-color="#0c1424"/>
-    </linearGradient>
-    <linearGradient id="glassFar" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#26385a"/><stop offset="1" stop-color="#111b2e"/>
-    </linearGradient>
-    <linearGradient id="sideGlass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#121c30"/><stop offset="1" stop-color="#070b14"/>
-    </linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8aa0c4" stop-opacity="0"/><stop offset="0.42" stop-color="#8aa0c4" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#8aa0c4" stop-opacity="0.22"/><stop offset="0.6" stop-color="#8aa0c4" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="fin" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="crownGlow"><stop offset="0" stop-color="#ffcf8a" stop-opacity="0.4"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
-    <linearGradient id="lobby" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#f6bb6c" stop-opacity="0"/><stop offset="0.2" stop-color="#ffd598" stop-opacity="0.85"/>
-      <stop offset="0.8" stop-color="#ffd598" stop-opacity="0.85"/><stop offset="1" stop-color="#f6bb6c" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#14223c"/><stop offset="0.4" stop-color="#0a1222"/><stop offset="1" stop-color="#02040a"/>
-    </linearGradient>
-    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#b9c3d6" stop-opacity="0"/><stop offset="0.5" stop-color="#b9c3d6" stop-opacity="0.1"/><stop offset="1" stop-color="#b9c3d6" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="reflFade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.6" stop-color="#fff" stop-opacity="0.08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-    <mask id="reflMask"><rect x="0" y="${horizon}" width="${W}" height="${H - horizon}" fill="url(#reflFade)"/></mask>
-    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.5 5"/></filter>
-    <radialGradient id="vignette" cx="0.55" cy="0.5" r="0.75">
-      <stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/>
-    </radialGradient>
-    <g id="scene">${scene}</g>
-  </defs>
-  <rect width="${W}" height="${horizon}" fill="url(#sky)"/>
-  <rect width="${W}" height="${horizon}" fill="url(#dusk)"/>
-  ${stars}
-  <use href="#scene"/>
-  ${promenade}
-  <rect y="${horizon}" width="${W}" height="${H - horizon}" fill="url(#water)"/>
-  <g mask="url(#reflMask)" filter="url(#soft)"><use href="#scene" transform="translate(0 ${horizon * 2}) scale(1 -1)"/></g>
-  ${shimmer}
-  ${ripples}
-  <rect y="${horizon - 50}" width="${W}" height="90" fill="url(#mist)"/>
-  <rect width="${W}" height="${H}" fill="url(#vignette)"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+  <defs>${hatch('hatch')}${hatch('hatchLight', 0.1, 7)}
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="${INK}" stroke-opacity="0.045" stroke-width="1"/></pattern></defs>
+  <rect width="${W}" height="${H}" fill="${PAPER}"/><rect width="${W}" height="${H}" fill="url(#grid)"/>
+  ${out.join('\n')}
 </svg>`;
 }
 
+/* ================================================================== */
+/* 2. WINDOW VIEWS (placeholders)                                       */
+/* ================================================================== */
+const SKY = {
+  south: { day: ['#6f95c4', '#bcd0e0', '#f2d3a2', '#f6c27f'], night: ['#060b18', '#121c36', '#2a3354', '#4b4462'] },
+  north: { day: ['#5d8fc9', '#9cc0de', '#d6e6ee', '#e9efe9'], night: ['#03060f', '#0b1428', '#18233f', '#25304b'] },
+  east: { day: ['#7aa2cf', '#c4d5e2', '#f3dcc1', '#fbcf9a'], night: ['#050915', '#101a33', '#25304f', '#3a3a58'] },
+  west: { day: ['#4f6fa8', '#c58f78', '#f0a35e', '#f7c46c'], night: ['#060914', '#1a1a33', '#5a3340', '#c05f34'] },
+};
 
-/* ------------------------------------------------------------------ */
-/* INTERIORS — one-point perspective rooms with a panoramic window     */
-/* ------------------------------------------------------------------ */
+function ridge(r, y, amp, color, step = 40) {
+  let d = `M0 1080 L0 ${y}`;
+  for (let x = 0; x <= 1960; x += step) d += ` L${x} ${f(y + Math.sin(x / (180 + amp * 3)) * amp + (r() - 0.5) * amp * 0.6)}`;
+  return `<path d="${d} L1960 1080 Z" fill="${color}"/>`;
+}
+function tree(x, y, s, color, kind = 'olive') {
+  if (kind === 'palm') {
+    let p = `<path d="M${f(x)} ${f(y)} q ${6 * s} ${-90 * s} ${2 * s} ${-180 * s}" stroke="${color}" stroke-width="${5 * s}" fill="none"/>`;
+    for (let i = 0; i < 7; i++) {
+      const a = -Math.PI + (i / 6) * Math.PI;
+      p += `<path d="M${f(x + 2 * s)} ${f(y - 180 * s)} q ${f(Math.cos(a) * 40 * s)} ${f(-30 * s)} ${f(Math.cos(a) * 80 * s)} ${f(Math.abs(Math.sin(a)) * 30 * s + 10 * s)}" stroke="${color}" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`;
+    }
+    return p;
+  }
+  if (kind === 'cypress') return `<ellipse cx="${f(x)}" cy="${f(y - 60 * s)}" rx="${f(10 * s)}" ry="${f(60 * s)}" fill="${color}"/>`;
+  return `<rect x="${f(x - 2 * s)}" y="${f(y - 40 * s)}" width="${f(4 * s)}" height="${f(40 * s)}" fill="${color}"/><ellipse cx="${f(x)}" cy="${f(y - 55 * s)}" rx="${f(34 * s)}" ry="${f(24 * s)}" fill="${color}"/>`;
+}
+
+function outdoorView(orient, time, seed) {
+  const r = rng(seed);
+  const W = 1920, H = 1080;
+  const night = time === 'night';
+  const [c0, c1, c2, c3] = SKY[orient][time];
+  const hill = night ? ['#141a26', '#0f141d', '#0b0f16'] : orient === 'north' ? ['#7f9fae', '#5f8170', '#466b4b'] : ['#9aa6a4', '#7e9474', '#5c7b4f'];
+  const ground = night ? '#0c100f' : '#5a7447';
+  const foliage = night ? '#0d1410' : '#40573a';
+  const out = [];
+
+  out.push(`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset="0.45" stop-color="${c1}"/><stop offset="0.8" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd08a" stop-opacity="0.9"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient></defs>`);
+  out.push(`<rect width="${W}" height="${H}" fill="url(#sky)"/>`);
+
+  if (night) for (let i = 0; i < 120; i++) out.push(`<circle cx="${f(r() * W)}" cy="${f(r() * 480)}" r="${f(0.6 + r() * 1.3)}" fill="#fff" opacity="${f(0.2 + r() * 0.6)}"/>`);
+  const mx = orient === 'east' ? 1500 : 420;
+  if (night && orient !== 'west') out.push(`<circle cx="${mx}" cy="170" r="34" fill="#f4efdc" opacity="0.9"/><circle cx="${mx}" cy="170" r="90" fill="#f4efdc" opacity="0.06"/>`);
+  const sx = orient === 'east' ? 460 : 1380;
+  if (!night && (orient === 'east' || orient === 'west')) out.push(`<circle cx="${sx}" cy="520" r="200" fill="url(#glow)"/><circle cx="${sx}" cy="545" r="42" fill="#fff3d6"/>`);
+  if (!night) for (let i = 0; i < 6; i++) out.push(`<ellipse cx="${f(r() * W)}" cy="${f(80 + r() * 260)}" rx="${f(120 + r() * 220)}" ry="${f(14 + r() * 22)}" fill="#fff" opacity="${f(0.12 + r() * 0.2)}"/>`);
+
+  const horizon = orient === 'north' ? 520 : 600;
+  out.push(ridge(r, horizon - (orient === 'north' ? 180 : 90), orient === 'north' ? 70 : 34, hill[0]));
+  out.push(ridge(r, horizon - (orient === 'north' ? 90 : 40), orient === 'north' ? 50 : 26, hill[1]));
+  out.push(ridge(r, horizon, 18, hill[2]));
+  out.push(`<rect y="${horizon + 30}" width="${W}" height="${H - horizon}" fill="${ground}"/>`);
+
+  if (orient === 'south') {
+    out.push(`<ellipse cx="960" cy="930" rx="760" ry="190" fill="${night ? '#1d1f22' : '#a39d92'}"/>`);
+    for (let i = 0; i < 14; i++) out.push(`<ellipse cx="960" cy="930" rx="${f(760 - i * 50)}" ry="${f(190 - i * 12.5)}" fill="none" stroke="${night ? '#2a2c30' : '#8f897e'}" stroke-width="1.5"/>`);
+    out.push(`<ellipse cx="960" cy="925" rx="300" ry="70" fill="${night ? '#14201a' : '#4f6b3d'}"/><ellipse cx="960" cy="925" rx="300" ry="70" fill="none" stroke="${night ? '#ffcf86' : '#ddd5c4'}" stroke-width="4" opacity="${night ? 0.8 : 1}"/>`);
+    out.push(`<ellipse cx="980" cy="900" rx="70" ry="34" fill="${night ? '#3a3a38' : '#bab3a6'}"/>`);
+    for (let i = 0; i < 22; i++) out.push(`<circle cx="${f(700 + r() * 520)}" cy="${f(900 + r() * 50)}" r="${f(6 + r() * 6)}" fill="${night ? '#3a4a3a' : '#f1f0ea'}"/>`);
+    for (let i = 0; i < 8; i++) out.push(tree(60 + i * 260 + r() * 40, horizon + 140, 1.2 + r() * 0.4, foliage, i % 3 === 1 ? 'palm' : 'olive'));
+  }
+  if (orient === 'north') {
+    for (let row = 0; row < 7; row++) for (let i = 0; i < 26; i++) out.push(`<circle cx="${f(i * 78 + (row % 2) * 39 + r() * 10)}" cy="${f(horizon + 60 + row * 52)}" r="${f(8 + row * 2)}" fill="${foliage}" opacity="0.9"/>`);
+    for (let i = 0; i < 8; i++) out.push(tree(240 + i * 210 + r() * 40, horizon + 120 + r() * 40, 0.9 + r() * 0.5, night ? '#070b09' : '#2c4430', 'cypress'));
+    out.push(`<rect x="1240" y="${horizon + 44}" width="110" height="56" fill="${night ? '#2b2620' : '#d8c9ad'}"/><polygon points="1230,${horizon + 46} 1295,${horizon + 12} 1360,${horizon + 46}" fill="${night ? '#3a2a22' : '#a25d3e'}"/>`);
+    if (night) out.push(`<rect x="1262" y="${horizon + 62}" width="14" height="16" fill="#ffc977"/><rect x="1312" y="${horizon + 62}" width="14" height="16" fill="#ffc977"/>`);
+    out.push(`<path d="M0 ${horizon + 300} C 500 ${horizon + 220}, 900 ${horizon + 330}, 1920 ${horizon + 210}" stroke="${night ? '#1c1d1c' : '#cdbf9f'}" stroke-width="16" fill="none"/>`);
+  }
+  if (orient === 'east' || orient === 'west') {
+    for (let i = 0; i < 9; i++) out.push(tree(80 + i * 220 + r() * 60, 1000 + r() * 40, 1.6 + r() * 0.8, foliage, orient === 'west' && i % 3 === 0 ? 'palm' : 'olive'));
+    if (orient === 'east') out.push(`<polygon points="0,880 520,860 560,900 0,930" fill="${night ? '#1a1611' : '#7b6c58'}"/>`);
+  }
+  if (night) for (let i = 0; i < 26; i++) out.push(`<circle cx="${f(r() * W)}" cy="${f(horizon + 60 + r() * 400)}" r="${f(10 + r() * 20)}" fill="url(#glow)" opacity="${f(0.4 + r() * 0.5)}"/>`);
+
+  if (orient === 'south') out.push(`<rect y="980" width="${W}" height="100" fill="#cfe0e4" opacity="0.12"/><rect y="976" width="${W}" height="7" fill="#5a4630"/>`);
+  else out.push(`<rect x="0" width="34" height="${H}" fill="#2b241c"/><rect x="${W - 34}" width="34" height="${H}" fill="#2b241c"/>`);
+
+  out.push(PLACEHOLDER_MARK(W, H));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice">${out.join('')}</svg>`;
+}
+
+/* ================================================================== */
+/* 3. INTERIORS (placeholders) — one-point perspective rooms           */
+/* ================================================================== */
 const VP = { x: 960, y: 500 };
 const toVP = (x, y, k) => [VP.x + (x - VP.x) * (1 - k), VP.y + (y - VP.y) * (1 - k)];
-const pts = (arr) => arr.map(([x, y]) => `${f(x)},${f(y)}`).join(' ');
 
-/** Furniture block resting on the floor: front face x0..x1, bottom yb, height h, depth k (0–1 toward VP). */
-function box(x0, x1, yb, h, k, { front = '#15110d', top = '#3a2f25', side = '#0e0b09', rim = '#e9b77a', rimO = 0.55 } = {}) {
+function box(x0, x1, yb, h, k, { front = '#3d342b', top = '#cbbca6', side = '#2a231c', rim = '#f3d9ae', rimO = 0.5 } = {}) {
   const yt = yb - h;
   const [bx0, by0] = toVP(x0, yt, k);
   const [bx1] = toVP(x1, yt, k);
@@ -240,185 +370,66 @@ function box(x0, x1, yb, h, k, { front = '#15110d', top = '#3a2f25', side = '#0e
   out.push(`<rect x="${f(x0)}" y="${f(yt)}" width="${f(x1 - x0)}" height="1.6" fill="${rim}" opacity="${rimO}"/>`);
   return out.join('');
 }
+const lamp = (x, y) => `<circle cx="${x}" cy="${y}" r="160" fill="url(#warm)" opacity="0.7"/><ellipse cx="${x}" cy="${y}" rx="30" ry="12" fill="#fbe3b8"/>`;
 
-const glow = (cx, cy, r, o = 0.5, c = '#ffc77e') =>
-  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#warmGlow)" opacity="${o}"/>`;
+/** The window rectangle each interior placeholder uses (also stored in project.json). */
+export const INTERIOR_WINDOW = { 'sky-suite': [420, 180, 1500, 740], default: [420, 230, 1500, 740] };
 
-function pendant(x, len, w = 34) {
-  return `<rect x="${x - 0.6}" y="0" width="1.2" height="${len}" fill="#3a3028"/>` +
-    `<ellipse cx="${x}" cy="${len + 6}" rx="${w / 2}" ry="7" fill="#f4c27c"/>` + glow(x, len + 20, 130, 0.55);
-}
-
-function plant(x, yb, s = 1, r) {
-  const out = [`<polygon points="${pts([[x - 26 * s, yb - 70 * s], [x + 26 * s, yb - 70 * s], [x + 20 * s, yb], [x - 20 * s, yb]])}" fill="#1b1612"/>`];
-  for (let i = 0; i < 14; i++) {
-    const a = -Math.PI / 2 + (r() - 0.5) * 2.2;
-    const L = (90 + r() * 120) * s;
-    const ex = x + Math.cos(a) * L;
-    const ey = yb - 70 * s + Math.sin(a) * L;
-    out.push(`<path d="M${f(x)} ${f(yb - 70 * s)} Q ${f((x + ex) / 2 + (r() - 0.5) * 40)} ${f(ey + 30)} ${f(ex)} ${f(ey)}" stroke="#16211a" stroke-width="${f(7 * s)}" fill="none" stroke-linecap="round"/>`);
-  }
-  return out.join('');
-}
-
-function windowView(r, { x0, x1, y0, y1, horizonY, night = false }) {
-  const out = [];
-  out.push(`<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${horizonY - y0}" fill="url(#${night ? 'skyNight' : 'skyDusk'})"/>`);
-  out.push(`<rect x="${x0}" y="${horizonY}" width="${x1 - x0}" height="${y1 - horizonY}" fill="url(#sea)"/>`);
-  out.push(`<path d="M${x0} ${horizonY} C ${x0 + 160} ${horizonY - 26}, ${x0 + 320} ${horizonY - 18}, ${x0 + 460} ${horizonY - 6} L ${x0 + 460} ${horizonY} Z" fill="#0f1626" opacity="0.9"/>`);
-  for (let i = 0; i < 40; i++) {
-    const y = horizonY + 4 + r() * (y1 - horizonY - 6);
-    out.push(`<rect x="${f(x0 + r() * (x1 - x0))}" y="${f(y)}" width="${f(10 + r() * 90)}" height="1" fill="#e9c193" opacity="${f(0.05 + r() * 0.15)}"/>`);
-  }
-  // Distant lights along the far shore
-  for (let i = 0; i < 26; i++) out.push(`<circle cx="${f(x0 + 500 + r() * (x1 - x0 - 520))}" cy="${f(horizonY - 2 - r() * 4)}" r="1.3" fill="#ffd598" opacity="${f(0.4 + r() * 0.5)}"/>`);
-  return out.join('');
-}
-
-function room(seed, variant, { night = false, tall = false } = {}) {
+function interior(type, seed) {
   const r = rng(seed);
   const W = 1920, H = 1080;
-  const bw = { x0: 400, x1: 1520, y0: tall ? 120 : 230, y1: 720 };
-  const horizonY = tall ? 520 : 560;
-  const isGarden = variant === 'garden';
-  const items = [];
-
-  const furniture = {
-    living() {
-      items.push(`<polygon points="${pts([[560, 960], [1380, 960], [1200, 800], [720, 800]])}" fill="#2a221b" opacity="0.8"/>`);
-      items.push(box(560, 1240, 900, 70, 0.1, { front: '#1c1712', top: '#4a3d31' }));
-      items.push(box(560, 1240, 850, 70, 0.04, { front: '#14100c', top: '#3b3128' }));
-      items.push(box(1330, 1560, 930, 95, 0.12, { front: '#18130f', top: '#463a2f' }));
-      items.push(box(800, 1040, 1010, 34, 0.08, { front: '#0f0c0a', top: '#5a4a3b', rimO: 0.7 }));
-      items.push(`<rect x="300" y="610" width="2" height="360" fill="#2a2018"/>` + `<ellipse cx="301" cy="608" rx="38" ry="14" fill="#f2bd74"/>` + glow(301, 640, 260, 0.6));
-      items.push(plant(1700, 1040, 1.3, r));
-    },
-    bedroom() {
-      items.push(box(470, 1450, 960, 110, 0.32, { front: '#1d1813', top: '#c9bba6', rimO: 0.3 }));
-      items.push(box(500, 1420, 900, 40, 0.16, { front: '#d9cdb8', top: '#ece2d1', rim: '#fff', rimO: 0.2 }));
-      items.push(box(250, 420, 980, 90, 0.06) + glow(335, 860, 200, 0.55));
-      items.push(box(1500, 1670, 980, 90, 0.06) + glow(1585, 860, 200, 0.55));
-      items.push(pendant(335, 250, 28) + pendant(1585, 250, 28));
-    },
-    kitchen() {
-      items.push(box(520, 1400, 1000, 150, 0.2, { front: '#191512', top: '#d8d0c3', rim: '#fff', rimO: 0.35 }));
-      for (let i = 0; i < 4; i++) items.push(box(600 + i * 200, 680 + i * 200, 1075, 120, 0.02, { front: '#0e0b09', top: '#2b231c' }));
-      items.push(pendant(760, 300) + pendant(960, 300) + pendant(1160, 300));
-    },
-    dining() {
-      items.push(box(480, 1440, 930, 26, 0.3, { front: '#2a2018', top: '#6a5440', rimO: 0.7 }));
-      for (let i = 0; i < 6; i++) items.push(box(520 + i * 150, 600 + i * 150, 1010, 110, 0.04, { front: '#110d0a', top: '#2f261e' }));
-      for (let i = 0; i < 5; i++) items.push(pendant(620 + i * 170, 260 + (i % 2) * 30, 26));
-    },
-    lounge() {
-      items.push(`<polygon points="${pts([[420, 1000], [1500, 1000], [1300, 790], [620, 790]])}" fill="#2b231c" opacity="0.7"/>`);
-      items.push(box(300, 560, 960, 90, 0.1) + box(1360, 1620, 960, 90, 0.1));
-      items.push(box(700, 1220, 880, 80, 0.12, { front: '#1a1511', top: '#4a3d31' }));
-      items.push(box(840, 1080, 1000, 30, 0.08, { front: '#0f0c0a', top: '#5e4c3c', rimO: 0.7 }));
-      items.push(`<rect x="160" y="300" width="80" height="560" fill="#2a1f17"/>` + glow(200, 560, 300, 0.45));
-      items.push(plant(1760, 1060, 1.4, r));
-    },
-    gym() {
-      items.push(`<polygon points="${pts([[0, 1080], [1920, 1080], [1500, 720], [420, 720]])}" fill="#141210" opacity="0.6"/>`);
-      for (let i = 0; i < 3; i++) {
-        const x = 520 + i * 320;
-        items.push(box(x, x + 220, 960, 46, 0.25, { front: '#121212', top: '#2f2f2f', rim: '#cfd6e2', rimO: 0.35 }));
-        items.push(`<rect x="${x + 180}" y="760" width="8" height="160" fill="#202020"/><rect x="${x + 150}" y="756" width="70" height="8" fill="#333"/>`);
-      }
-      items.push(`<rect x="140" y="420" width="10" height="520" fill="#1d1d1d"/><rect x="1770" y="420" width="10" height="520" fill="#1d1d1d"/>`);
-      for (let i = 0; i < 6; i++) items.push(`<rect x="150" y="${470 + i * 70}" width="1620" height="2" fill="#000" opacity="0"/>`);
-    },
-    spa() {
-      items.push(`<polygon points="${pts([[340, 1080], [1580, 1080], [1300, 790], [620, 790]])}" fill="url(#pool)"/>`);
-      items.push(`<polygon points="${pts([[340, 1080], [1580, 1080], [1300, 790], [620, 790]])}" fill="none" stroke="#e8d9c2" stroke-width="3" opacity="0.5"/>`);
-      for (let i = 0; i < 18; i++) {
-        const y = 800 + r() * 270;
-        items.push(`<rect x="${f(600 + r() * 700)}" y="${f(y)}" width="${f(30 + r() * 120)}" height="1.4" fill="#cfe6ee" opacity="${f(0.1 + r() * 0.25)}"/>`);
-      }
-      items.push(glow(480, 720, 280, 0.35) + glow(1440, 720, 280, 0.35));
-    },
-    garden() {
-      items.push(`<polygon points="${pts([[0, 1080], [1920, 1080], [1500, 720], [420, 720]])}" fill="#1b1814"/>`);
-      items.push(`<polygon points="${pts([[760, 1080], [1160, 1080], [1010, 720], [910, 720]])}" fill="#3a332b" opacity="0.8"/>`);
-      for (let i = 0; i < 5; i++) {
-        items.push(plant(120 + i * 70, 1000 - i * 60, 1.6 - i * 0.2, r));
-        items.push(plant(1800 - i * 70, 1000 - i * 60, 1.6 - i * 0.2, r));
-      }
-      for (let i = 0; i < 8; i++) {
-        const x = 520 + i * 110;
-        items.push(`<rect x="${x}" y="760" width="3" height="${40 + (i % 3) * 10}" fill="#2a241d"/>` + glow(x + 1, 762, 50, 0.5));
-      }
-    },
-  };
-  furniture[variant]();
-
-  const backWall = isGarden
-    ? `<rect x="0" y="0" width="${W}" height="${horizonY}" fill="url(#${night ? 'skyNight' : 'skyDusk'})"/><rect x="0" y="${horizonY}" width="${W}" height="${720 - horizonY}" fill="url(#sea)"/>`
-    : windowView(r, { x0: bw.x0 + 20, x1: bw.x1 - 20, y0: bw.y0 + 18, y1: bw.y1 - 4, horizonY, night });
-
-  const mullions = isGarden
-    ? `<rect x="400" y="${horizonY + 60}" width="1120" height="3" fill="#cdbfa9" opacity="0.4"/>`
-    : Array.from({ length: 7 }, (_, i) => `<rect x="${f(bw.x0 + 20 + (i + 1) * ((bw.x1 - bw.x0 - 40) / 8) - 2)}" y="${bw.y0 + 18}" width="4" height="${bw.y1 - bw.y0 - 22}" fill="#0b0907"/>`).join('') +
-      `<rect x="${bw.x0}" y="${bw.y0}" width="${bw.x1 - bw.x0}" height="18" fill="#0b0907"/><rect x="${bw.x0}" y="${bw.y1 - 4}" width="${bw.x1 - bw.x0}" height="6" fill="#0b0907"/>`;
-
-  const shell = isGarden ? '' : `
-    <polygon points="0,0 ${W},0 ${bw.x1},${bw.y0} ${bw.x0},${bw.y0}" fill="url(#ceiling)"/>
-    <rect x="${bw.x0}" y="${bw.y0 - 3}" width="${bw.x1 - bw.x0}" height="3" fill="#ffcf8a" opacity="0.8"/>
-    <polygon points="0,0 ${bw.x0},${bw.y0} ${bw.x0},${bw.y1} 0,${H}" fill="url(#wallL)"/>
-    <polygon points="${W},0 ${bw.x1},${bw.y0} ${bw.x1},${bw.y1} ${W},${H}" fill="url(#wallR)"/>
-    ${Array.from({ length: 5 }, (_, i) => { const x = 80 + i * 70; const [vx, vy] = toVP(x, 0, 0); return ''; }).join('')}
-    ${[0.25, 0.5, 0.75].map((k) => { const [x, y] = toVP(0, 0, k * 0.0); return ''; }).join('')}
-    ${Array.from({ length: 6 }, (_, i) => `<circle cx="${f(560 + i * 160)}" cy="${f(bw.y0 - 60 - (i % 2) * 20)}" r="4" fill="#ffe1ad"/>`).join('')}
-    ${glow(200, 300, 340, 0.25)}${glow(1720, 300, 340, 0.25)}`;
-
-  // Floor with window reflection and converging joints
-  const joints = Array.from({ length: 14 }, (_, i) => {
-    const xb = -400 + i * 210;
-    const [xt, yt] = [bw.x0 + (xb + 400) * ((bw.x1 - bw.x0) / 2730), bw.y1];
-    return `<line x1="${f(xb)}" y1="${H}" x2="${f(xt)}" y2="${yt}" stroke="#000" stroke-opacity="0.25" stroke-width="1"/>`;
-  }).join('');
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1630"/><stop offset="0.55" stop-color="#2a3a5e"/><stop offset="0.85" stop-color="#8c7a80"/><stop offset="1" stop-color="#e0a170"/></linearGradient>
-    <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050912"/><stop offset="0.7" stop-color="#16243f"/><stop offset="1" stop-color="#4b5470"/></linearGradient>
-    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5878"/><stop offset="0.3" stop-color="#1e2a44"/><stop offset="1" stop-color="#0b1020"/></linearGradient>
-    <linearGradient id="ceiling" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a08"/><stop offset="1" stop-color="#2a221b"/></linearGradient>
-    <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e0b09"/><stop offset="1" stop-color="#3a2f25"/></linearGradient>
-    <linearGradient id="wallR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0e0b09"/><stop offset="1" stop-color="#3a2f25"/></linearGradient>
-    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3c2f"/><stop offset="1" stop-color="#140f0b"/></linearGradient>
-    <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb0cf" stop-opacity="0.35"/><stop offset="1" stop-color="#9fb0cf" stop-opacity="0"/></linearGradient>
-    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8696"/><stop offset="1" stop-color="#0d3440"/></linearGradient>
-    <radialGradient id="warmGlow"><stop offset="0" stop-color="#ffc77e" stop-opacity="0.7"/><stop offset="0.4" stop-color="#ffb35e" stop-opacity="0.18"/><stop offset="1" stop-color="#ffb35e" stop-opacity="0"/></radialGradient>
-    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.65"/></radialGradient>
-  </defs>
-  <rect width="${W}" height="${H}" fill="#0c0a08"/>
-  ${backWall}
-  ${mullions}
-  ${shell}
-  ${isGarden ? '' : `<polygon points="${bw.x0},${bw.y1} ${bw.x1},${bw.y1} ${W},${H} 0,${H}" fill="url(#floor)"/>
-  <polygon points="${bw.x0 + 40},${bw.y1} ${bw.x1 - 40},${bw.y1} ${bw.x1 + 120},${H - 120} ${bw.x0 - 120},${H - 120}" fill="url(#refl)"/>
-  ${joints}`}
-  ${items.join('')}
-  <rect width="${W}" height="${H}" fill="url(#vig)"/>
-</svg>`;
+  const [x0, y0, x1, y1] = INTERIOR_WINDOW[type] || INTERIOR_WINDOW.default;
+  const scenery = type === 'valley-room' ? 'north' : type === 'corner-suite' ? 'west' : 'south';
+  const [c0, c1, c2] = SKY[scenery].day;
+  const out = [];
+  out.push(`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset="0.6" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+    <linearGradient id="wallL" x1="0" x2="1"><stop offset="0" stop-color="#b9ab95"/><stop offset="1" stop-color="#e4d9c6"/></linearGradient>
+    <linearGradient id="wallR" x1="1" x2="0"><stop offset="0" stop-color="#b9ab95"/><stop offset="1" stop-color="#e4d9c6"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b48d63"/><stop offset="1" stop-color="#7a5a3c"/></linearGradient>
+    <linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ccb8"/><stop offset="1" stop-color="#efe7da"/></linearGradient>
+    <radialGradient id="warm"><stop offset="0" stop-color="#ffd59a" stop-opacity="0.8"/><stop offset="1" stop-color="#ffd59a" stop-opacity="0"/></radialGradient></defs>`);
+  out.push(`<rect width="${W}" height="${H}" fill="#e9dfcf"/>`);
+  out.push(`<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="url(#sky)"/>`);
+  const hy = y0 + (y1 - y0) * 0.62;
+  out.push(`<path d="M${x0} ${hy} C ${x0 + 300} ${hy - 70}, ${x0 + 600} ${hy - 20}, ${x1} ${hy - 50} L${x1} ${y1} L${x0} ${y1} Z" fill="${scenery === 'north' ? '#6a8a74' : '#8a9a80'}"/>`);
+  out.push(`<path d="M${x0} ${hy + 40} C ${x0 + 400} ${hy + 10}, ${x0 + 700} ${hy + 60}, ${x1} ${hy + 20} L${x1} ${y1} L${x0} ${y1} Z" fill="#5d7a4c"/>`);
+  for (let i = 0; i < 10; i++) out.push(tree(x0 + 60 + r() * (x1 - x0 - 120), y1 - 10, 0.8 + r() * 0.5, '#3f5a37', scenery === 'west' && i % 3 === 0 ? 'palm' : 'olive'));
+  for (let i = 1; i < 6; i++) out.push(`<rect x="${f(x0 + i * ((x1 - x0) / 6) - 3)}" y="${y0}" width="6" height="${y1 - y0}" fill="#3b3128"/>`);
+  out.push(`<rect x="${x0 - 10}" y="${y0 - 10}" width="${x1 - x0 + 20}" height="14" fill="#3b3128"/>`);
+  if (type !== 'valley-room') out.push(`<rect x="${x0}" y="${y1 - 120}" width="${x1 - x0}" height="4" fill="#5a4630"/>`);
+  out.push(`<polygon points="0,0 ${W},0 ${x1},${y0 - 10} ${x0},${y0 - 10}" fill="url(#ceil)"/>`);
+  out.push(`<polygon points="0,0 ${x0 - 10},${y0 - 10} ${x0 - 10},${y1} 0,${H}" fill="url(#wallL)"/>`);
+  out.push(`<polygon points="${W},0 ${x1 + 10},${y0 - 10} ${x1 + 10},${y1} ${W},${H}" fill="url(#wallR)"/>`);
+  out.push(`<polygon points="${x0 - 10},${y1} ${x1 + 10},${y1} ${W},${H} 0,${H}" fill="url(#floor)"/>`);
+  for (let i = 0; i < 16; i++) out.push(`<line x1="${f(-300 + i * 160)}" y1="${H}" x2="${f(x0 + i * ((x1 - x0) / 15))}" y2="${y1}" stroke="#5c4330" stroke-opacity="0.25"/>`);
+  for (let i = 0; i < 5; i++) out.push(`<circle cx="${560 + i * 200}" cy="${y0 - 70}" r="5" fill="#fff4dc"/>`);
+  if (type === 'deluxe-balcony' || type === 'valley-room') {
+    out.push(box(1080, 1620, 960, 90, 0.3, { front: '#cdbfa8', top: '#f4efe6' }));
+    out.push(box(1110, 1590, 900, 40, 0.18, { front: '#efe8dc', top: '#fbf8f2', rim: '#fff', rimO: 0.3 }));
+    out.push(lamp(260, 640));
+    out.push(box(180, 420, 990, 110, 0.08, { front: '#8a6d52', top: '#b89a7a' }));
+  } else {
+    out.push(`<ellipse cx="960" cy="930" rx="560" ry="110" fill="#d9cdb9" opacity="0.8"/>`);
+    out.push(box(560, 1240, 900, 80, 0.1, { front: '#d2c3ad', top: '#ece3d4' }));
+    out.push(box(560, 1240, 850, 80, 0.04, { front: '#bfae95', top: '#d8cab4' }));
+    out.push(box(820, 1100, 1010, 36, 0.08, { front: '#cfc4b2', top: '#e9e2d6', rimO: 0.6 }));
+    out.push(lamp(1680, 600));
+  }
+  out.push(PLACEHOLDER_MARK(W, H));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice">${out.join('')}</svg>`;
 }
 
-console.log('Generating placeholders →', root);
-write('hero/hero-waterfront-building.placeholder.svg', hero());
+/* ================================================================== */
+const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  console.log('Elysian assets →', root);
+  write('floors/elysian-plate-guest.svg', plate({ title: 'ELYSIAN HOTEL &amp; RESORT — GUEST FLOOR', subtitle: 'LEVELS 1–4 · 14 ROOMS &amp; SUITES · ILLUSTRATIVE PLAN', slots: GUEST_SLOTS, kind: 'guest' }));
+  write('floors/elysian-plate-sky.svg', plate({ title: 'ELYSIAN HOTEL &amp; RESORT — SKY LEVEL', subtitle: 'LEVEL 5 · 2 SKY SUITES &amp; ROOF TERRACES · ILLUSTRATIVE PLAN', slots: SKY_SLOTS, kind: 'sky' }));
+  write('floors/elysian-plate-ground.svg', plate({ title: 'ELYSIAN HOTEL &amp; RESORT — GROUND FLOOR', subtitle: 'ARRIVAL, DINING &amp; WELLNESS · ILLUSTRATIVE PLAN', slots: GROUND_SLOTS, kind: 'ground' }));
 
-const rooms = [
-  ['interiors/interior-living-room.placeholder.svg', 11, 'living'],
-  ['interiors/interior-bedroom.placeholder.svg', 12, 'bedroom', { night: true }],
-  ['interiors/interior-kitchen.placeholder.svg', 13, 'kitchen'],
-  ['interiors/residence-1-bed.placeholder.svg', 21, 'lounge', { night: true }],
-  ['interiors/residence-2-bed.placeholder.svg', 22, 'living'],
-  ['interiors/residence-3-bed.placeholder.svg', 23, 'dining'],
-  ['interiors/residence-penthouse.placeholder.svg', 24, 'living', { tall: true }],
-  ['amenities/wellness-spa.placeholder.svg', 31, 'spa', { night: true }],
-  ['amenities/private-gym.placeholder.svg', 32, 'gym', { night: true }],
-  ['amenities/residents-lounge.placeholder.svg', 33, 'lounge'],
-  ['amenities/landscaped-gardens.placeholder.svg', 34, 'garden'],
-  ['amenities/private-dining.placeholder.svg', 35, 'dining', { night: true }],
-];
-for (const [file, seed, variant, opts] of rooms) write(file, room(seed, variant, opts));
+  let seed = 100;
+  for (const o of ['south', 'north', 'east', 'west']) for (const t of ['day', 'night']) write(`views/elysian-view-${o}-${t}.placeholder.svg`, outdoorView(o, t, seed++));
+  for (const [type, name] of [['deluxe-balcony', 'deluxe-balcony-room'], ['corner-suite', 'corner-suite'], ['valley-room', 'valley-room'], ['sky-suite', 'sky-suite']]) {
+    write(`interiors/elysian-${name}.placeholder.svg`, interior(type, seed++));
+  }
+}

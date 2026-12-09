@@ -1,0 +1,544 @@
+[
+  {
+    "key": "interior-deluxe-balcony-room",
+    "assetId": "ast_int_deluxe",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/interiors/elysian-deluxe-balcony-room.jpg",
+    "prompt": "Photorealistic architectural interior photograph of a deluxe guest room inside the hotel shown in the reference image, using the same materials: warm cream travertine, dark bronze window frames, warm oak. Eye-level view from inside the room toward the facade: floor-to-ceiling sliding glass doors fill the centre of the frame and open onto a balcony with a frameless glass railing and two lounge chairs, softly lit gardens and trees beyond. King bed with ivory linen and a low upholstered headboard on the right, a reading chair and brass floor lamp on the left, oak floor, wool rug, recessed ceiling downlights, warm 3000K interior light mixed with late golden-hour daylight. Calm, minimal, luxurious resort hotel. No people, no text, no logos, no watermark. 24mm lens, straight verticals.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "1d5a2706-bf20-442c-82a9-2473aafdc0ea",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_191102_1d5a2706-bf20-442c-82a9-2473aafdc0ea.png",
+    "at": "2026-12-07T19:11:57.743Z",
+    "status": "done"
+  },
+  {
+    "key": "interior-corner-suite",
+    "assetId": "ast_int_corner",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/interiors/elysian-corner-suite.jpg",
+    "prompt": "Photorealistic architectural interior photograph of a corner suite living room inside the hotel shown in the reference image, using the same materials: cream travertine, dark bronze window frames, warm oak, linen. Two floor-to-ceiling glass walls meet at a corner in the centre of the frame, giving a wide wraparound view of palm trees, olive trees and low green hills in golden-hour light. Low sculptural sofa, travertine coffee table, two armchairs, dining table for four with pendant light, oak floor, soft rug, warm 3000K lamps. Calm, minimal, luxurious resort suite. No people, no text, no logos, no watermark. 20mm lens, straight verticals, eye level.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "18dae423-41a6-4d7d-947e-0e2a6940368a",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_191158_18dae423-41a6-4d7d-947e-0e2a6940368a.png",
+    "at": "2026-12-07T19:12:25.493Z",
+    "status": "done"
+  },
+  {
+    "key": "interior-valley-room",
+    "assetId": "ast_int_valley",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/interiors/elysian-valley-room.jpg",
+    "prompt": "Photorealistic architectural interior photograph of a quiet rear-facing guest room in the hotel shown in the reference image, same materials: cream travertine, dark bronze window frames, warm oak. A large picture window with a deep stone window seat fills the centre of the frame, looking out to forested mountains and a green valley in soft morning light. Queen bed with ivory and taupe linen on the left, writing desk with brass lamp on the right, oak floor, textured plaster walls, warm 3000K lamps. Serene, minimal, luxurious resort hotel. No people, no text, no logos, no watermark. 24mm lens, straight verticals, eye level.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "4a09c2de-ba68-4cd2-864f-6ac0b0ad0522",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_191228_4a09c2de-ba68-4cd2-864f-6ac0b0ad0522.png",
+    "at": "2026-12-07T19:12:54.063Z",
+    "status": "done"
+  },
+  {
+    "key": "interior-sky-suite",
+    "assetId": "ast_int_sky",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/interiors/elysian-sky-suite.jpg",
+    "prompt": "Photorealistic architectural interior photograph of the top-floor Sky Suite in the hotel shown in the reference image, under the deep timber-soffit roof overhang seen on its top floor. Wide living space with a timber slatted ceiling; a full-width wall of sliding glass doors in the centre of the frame opens onto a rooftop terrace with large planters of olive trees and a frameless glass railing, rolling hills and a golden-hour sky beyond. Low modular sofa, travertine table, sculptural lounge chair, oak floor, warm 3000K cove lighting. Calm, expansive, luxurious. No people, no text, no logos, no watermark. 20mm lens, straight verticals, eye level.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "f2126aa6-ad82-435d-9a72-77a22cb105f4",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_191255_f2126aa6-ad82-435d-9a72-77a22cb105f4.png",
+    "at": "2026-12-07T19:13:27.396Z",
+    "status": "done"
+  },
+  {
+    "key": "view-south-day",
+    "assetId": "ast_view_south_day",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/views/elysian-view-south-day.jpg",
+    "prompt": "Photorealistic view looking straight out from a third-floor balcony of the hotel in the reference image, toward the front of the hotel: the circular cobblestone forecourt below with its central planted roundabout and large boulder, manicured hedges, white hydrangeas, olive trees and palms, and rolling green hills on the horizon under a warm golden-hour sky with soft clouds. A frameless glass balcony railing with a thin bronze top rail runs across the bottom of the frame. Same landscaping and colours as the reference. No people, no cars, no text, no watermark. 24mm lens, eye level, straight horizon.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "98df83ac-d086-4df3-86bb-d1f8ea5722f0",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_191328_98df83ac-d086-4df3-86bb-d1f8ea5722f0.png",
+    "at": "2026-12-07T19:14:00.377Z",
+    "status": "done"
+  },
+  {
+    "key": "view-north-day",
+    "assetId": "ast_view_north_day",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/views/elysian-view-north-day.jpg",
+    "prompt": "Photorealistic view through a large bronze-framed picture window at the rear of the hotel in the reference image, looking north over a quiet green valley toward forested mountains like those on the right of the reference: terraced olive groves and vineyards, cypress trees, a small stone farmhouse and a winding country lane, soft clear morning light with gentle haze between the ridges. The thin dark bronze window frame edges are just visible at the left and right edges of the frame. No people, no text, no watermark. 28mm lens, eye level, straight horizon.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "73d5410b-8bc3-4695-936d-6a30f5ad47ab",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_191401_73d5410b-8bc3-4695-936d-6a30f5ad47ab.png",
+    "at": "2026-12-07T19:14:34.022Z",
+    "status": "done"
+  },
+  {
+    "key": "view-east-day",
+    "assetId": "ast_view_east_day",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/views/elysian-view-east-day.jpg",
+    "prompt": "Photorealistic view from an upper-floor east-facing corner window of the hotel in the reference image: the hotel's lush gardens, olive trees and palms in the foreground below, the low restaurant pavilion roof edge at the lower left, and layered blue-green mountains and rolling hills receding to the horizon, early morning sunrise light with soft mist in the valleys. A slim dark bronze window mullion is visible at one edge. Same landscape character and colours as the reference. No people, no text, no watermark. 24mm lens, eye level, straight horizon.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "b424001b-6c19-4c03-b07e-f2edd04e2848",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_191435_b424001b-6c19-4c03-b07e-f2edd04e2848.png",
+    "at": "2026-12-07T19:15:14.201Z",
+    "status": "done"
+  },
+  {
+    "key": "view-west-day",
+    "assetId": "ast_view_west_day",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/views/elysian-view-west-day.jpg",
+    "prompt": "Photorealistic view from an upper-floor west-facing corner window of the hotel in the reference image: tall palm trees and a grove of olive trees in the foreground gardens, a garden path with low lights, gentle hills on the horizon, and a warm amber sunset sky with soft clouds, the sun low near the horizon. A slim dark bronze window mullion is visible at one edge. Same landscape character and colours as the reference. No people, no text, no watermark. 24mm lens, eye level, straight horizon.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "ce1ea4ec-74b0-4c27-91da-c541afb77c70",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_191516_ce1ea4ec-74b0-4c27-91da-c541afb77c70.png",
+    "at": "2026-12-07T19:15:42.789Z",
+    "status": "done"
+  },
+  {
+    "key": "view-south-night",
+    "assetId": "ast_view_south_night",
+    "refs": [
+      "$job:view-south-day"
+    ],
+    "out": "public/images/views/elysian-view-south-night.jpg",
+    "prompt": "The exact same view and composition as the reference image, transformed to night shortly after dusk: deep blue sky with a few stars, the gardens lit by warm uplights in the olive trees and palms, warm path lights around the cobblestone forecourt, the planted roundabout softly lit, distant hills as dark silhouettes. Keep every element, the camera position and the glass balcony railing identical. Photorealistic, no people, no text, no watermark.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "f77280a5-1ac7-48a9-944e-9e4aa751f28e",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_191620_f77280a5-1ac7-48a9-944e-9e4aa751f28e.png",
+    "at": "2026-12-07T19:16:50.961Z",
+    "status": "done"
+  },
+  {
+    "key": "view-north-night",
+    "assetId": "ast_view_north_night",
+    "refs": [
+      "$job:view-north-day"
+    ],
+    "out": "public/images/views/elysian-view-north-night.jpg",
+    "prompt": "The exact same view and composition as the reference image, transformed to a clear moonlit night: dark blue sky with stars, moonlight on the mountain ridges, the valley in deep shadow with a few warm windows glowing in the stone farmhouse and distant village lights. Keep every element, the camera position and the window frame edges identical. Photorealistic, no people, no text, no watermark.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "8f695387-8ad1-4f8e-91a3-8d9ffe91e83f",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_191652_8f695387-8ad1-4f8e-91a3-8d9ffe91e83f.png",
+    "at": "2026-12-07T19:17:22.154Z",
+    "status": "done"
+  },
+  {
+    "key": "view-east-night",
+    "assetId": "ast_view_east_night",
+    "refs": [
+      "$job:view-east-day"
+    ],
+    "out": "public/images/views/elysian-view-east-night.jpg",
+    "prompt": "The exact same view and composition as the reference image, transformed to blue hour after sunset: deep indigo sky, layered mountains as soft dark silhouettes, the hotel gardens below lit with warm uplights in the olive trees and palms, the pavilion roof edge catching warm light. Keep every element, the camera position and the window mullion identical. Photorealistic, no people, no text, no watermark.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "43a5fb76-d927-47e9-814d-2a08d35c6d55",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_191723_43a5fb76-d927-47e9-814d-2a08d35c6d55.png",
+    "at": "2026-12-07T19:18:11.482Z",
+    "status": "done"
+  },
+  {
+    "key": "view-west-night",
+    "assetId": "ast_view_west_night",
+    "refs": [
+      "$job:view-west-day"
+    ],
+    "out": "public/images/views/elysian-view-west-night.jpg",
+    "prompt": "The exact same view and composition as the reference image, transformed to the last minutes of twilight after the sun has set: a deep orange glow on the horizon fading to dark blue overhead, palm and olive trees as dark silhouettes with warm garden uplights, low path lights glowing. Keep every element, the camera position and the window mullion identical. Photorealistic, no people, no text, no watermark.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "02655feb-0f70-4af0-9166-722b0b5bab55",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_191812_02655feb-0f70-4af0-9166-722b0b5bab55.png",
+    "at": "2026-12-07T19:18:42.318Z",
+    "status": "done"
+  },
+  {
+    "key": "amenity-lobby",
+    "assetId": "ast_am_lobby",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-lobby.jpg",
+    "prompt": "Interior of the double-height arrival lobby behind the glass atrium of the hotel in the reference image: a tall tiered crystal chandelier, a long travertine reception desk, bronze-framed glazing looking out to the circular forecourt, low lounge seating, large potted olive trees. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "d257ff38-3ec2-40cb-86cb-ebb255b3f2b4",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_191843_d257ff38-3ec2-40cb-86cb-ebb255b3f2b4.png",
+    "at": "2026-12-07T19:22:20.895Z",
+    "status": "done"
+  },
+  {
+    "key": "amenity-restaurant",
+    "assetId": "ast_am_restaurant",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-restaurant.jpg",
+    "prompt": "The hotel's all-day Olive Restaurant in the low east pavilion: tables set with linen and glassware, rattan and oak chairs, a timber slatted ceiling with pendant lights, floor-to-ceiling glass doors opening onto a garden terrace with olive trees. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "f659b735-28f2-40a7-834b-744639fc87da",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_192222_f659b735-28f2-40a7-834b-744639fc87da.png",
+    "at": "2026-12-07T19:22:51.465Z",
+    "status": "done"
+  },
+  {
+    "key": "amenity-lounge",
+    "assetId": "ast_am_lounge",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-lounge-bar.jpg",
+    "prompt": "The hotel lounge and bar on the ground floor: a long backlit onyx bar with bronze stools, deep velvet sofas and armchairs, a travertine fireplace, tall windows to the gardens, warm evening lamplight. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "fac8e577-9250-49fb-b77f-b21997e7e469",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_192252_fac8e577-9250-49fb-b77f-b21997e7e469.png",
+    "at": "2026-12-07T19:23:28.795Z",
+    "status": "done"
+  },
+  {
+    "key": "amenity-spa",
+    "assetId": "ast_am_spa",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-spa.jpg",
+    "prompt": "The hotel spa: a calm indoor heated pool lined in pale stone, timber slatted ceiling, loungers with white towels, full-height glazing to a private garden of olive trees and ferns, soft daylight reflections on the water. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "868e3ffc-ac04-4ce4-a05c-78998817ddfe",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_192330_868e3ffc-ac04-4ce4-a05c-78998817ddfe.png",
+    "at": "2026-12-07T19:24:03.336Z",
+    "status": "done"
+  },
+  {
+    "key": "amenity-gym",
+    "assetId": "ast_am_gym",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-fitness-studio.jpg",
+    "prompt": "The hotel fitness studio: premium cardio machines and a free-weights area on an oak floor, a mirrored wall, full-height windows on two sides overlooking palms and gardens, bright morning light. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "5386fc71-093e-40db-8e75-a6e31c9a0d6a",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_192404_5386fc71-093e-40db-8e75-a6e31c9a0d6a.png",
+    "at": "2026-12-07T19:24:51.819Z",
+    "status": "done"
+  },
+  {
+    "key": "amenity-dining",
+    "assetId": "ast_am_dining",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-private-dining.jpg",
+    "prompt": "An intimate private dining room for twelve: a long oak table set for dinner, upholstered chairs, a sculptural brass chandelier, a wine wall behind bronze glass, candlelight and warm evening light. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "67f73ae7-4c20-4f87-af45-170fc21ef2d0",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_192452_67f73ae7-4c20-4f87-af45-170fc21ef2d0.png",
+    "at": "2026-12-07T19:25:19.451Z",
+    "status": "done"
+  },
+  {
+    "key": "amenity-gardens",
+    "assetId": "ast_am_gardens",
+    "refs": [
+      "b82de8e0-923d-446f-96b4-2bf30bfa5580"
+    ],
+    "out": "public/images/amenities/elysian-garden-terrace.jpg",
+    "prompt": "The hotel's garden terrace at the east end: tables shaded by mature olive trees and linen umbrellas, travertine paving, lavender and rosemary planting, low path lights, rolling hills beyond, late golden-hour light. Same architecture, materials and warm golden-hour palette as the hotel in the reference image: cream travertine, dark bronze frames, warm oak, olive trees. Photorealistic high-end hospitality photography, natural light, realistic textures and reflections, 24mm lens, straight verticals, eye level. No people, no text, no logos, no watermark.",
+    "model": "nano_banana_pro",
+    "w": 2752,
+    "h": 1536,
+    "jobId": "cb4faf97-80f3-48d9-8cd4-a428ba089622",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261207_192520_cb4faf97-80f3-48d9-8cd4-a428ba089622.png",
+    "at": "2026-12-07T19:25:54.038Z",
+    "status": "done"
+  },
+  {
+    "key": "pano-deluxe-bedroom",
+    "assetId": "ast_pano_deluxe_bedroom",
+    "model": "gpt_image_2_6",
+    "prompt": "A seamless 360-degree equirectangular panorama (2:1 projection covering 360 degrees horizontally and 180 degrees vertically) photographed from the centre of the deluxe hotel guest room shown in the reference image, at standing eye height. Show the whole room all around: the floor-to-ceiling sliding glass doors to the balcony with gardens beyond, the king bed with ivory linen and upholstered headboard, the reading chair and brass floor lamp, the oak floor and wool rug, travertine and timber-slatted walls, a wardrobe and the doorway to the bathroom, and the ceiling with recessed downlights. Same materials, furniture and golden-hour light as the reference. Correct equirectangular distortion: the horizon is a straight line across the vertical centre, the ceiling stretches across the top edge and the floor across the bottom edge, and the left and right edges join seamlessly. Photorealistic architectural interior photography. No people, no text, no watermark.",
+    "refs": [
+      "1d5a2706-bf20-442c-82a9-2473aafdc0ea"
+    ],
+    "jobId": "3add12f6-5b07-4474-97ab-b96fe26164ca",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261208_054016_3add12f6-5b07-4474-97ab-b96fe26164ca.png",
+    "out": "public/images/tours/elysian-deluxe-bedroom-360.jpg",
+    "status": "done",
+    "w": 3840,
+    "h": 1920,
+    "small": "public/images/tours/elysian-deluxe-bedroom-360-1600.jpg",
+    "smallW": 1600,
+    "at": "2026-12-08T05:41:03.379Z"
+  },
+  {
+    "key": "pano-deluxe-balcony",
+    "assetId": "ast_pano_deluxe_balcony",
+    "model": "gpt_image_2_6",
+    "prompt": "A seamless 360-degree equirectangular panorama taken standing on the private balcony of the deluxe hotel room in the first reference image: frameless glass railing with a bronze top rail and two teak lounge chairs with a small table, the open sliding glass doors looking back into the bedroom with the king bed, the hotel's travertine facade and neighbouring balconies to the sides, and in front the circular cobblestone forecourt with its planted roundabout, olive trees, palms and rolling hills from the second reference image. Correct equirectangular 360-degree projection (360 degrees horizontally, 180 degrees vertically) from standing eye height: horizon straight across the vertical centre, ceiling or sky across the top edge, floor across the bottom edge, left and right edges joining seamlessly. Same materials, furniture style and warm golden-hour light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark.",
+    "refs": [
+      "3add12f6-5b07-4474-97ab-b96fe26164ca",
+      "98df83ac-d086-4df3-86bb-d1f8ea5722f0"
+    ],
+    "jobId": "b08bdf7d-8168-4e48-8015-cb92ea8b4a5d",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261208_054152_b08bdf7d-8168-4e48-8015-cb92ea8b4a5d.png",
+    "out": "public/images/tours/elysian-deluxe-balcony-360.jpg",
+    "status": "done",
+    "w": 3840,
+    "h": 1920,
+    "small": "public/images/tours/elysian-deluxe-balcony-360-1600.jpg",
+    "smallW": 1600,
+    "at": "2026-12-08T05:42:40.184Z"
+  },
+  {
+    "key": "pano-deluxe-bathroom",
+    "assetId": "ast_pano_deluxe_bathroom",
+    "model": "gpt_image_2_6",
+    "prompt": "A seamless 360-degree equirectangular panorama taken from the centre of the en-suite bathroom of the deluxe hotel room in the reference image: a walk-in rain shower behind clear glass, a freestanding stone bathtub, a floating oak vanity with a travertine basin and a large backlit mirror, brushed brass fittings, travertine floor and walls, white towels, and the open doorway back into the bedroom. Correct equirectangular 360-degree projection (360 degrees horizontally, 180 degrees vertically) from standing eye height: horizon straight across the vertical centre, ceiling or sky across the top edge, floor across the bottom edge, left and right edges joining seamlessly. Same materials, furniture style and warm golden-hour light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark.",
+    "refs": [
+      "3add12f6-5b07-4474-97ab-b96fe26164ca"
+    ],
+    "jobId": "19a0a91a-8be4-4387-b157-cbafdf729163",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261208_054240_19a0a91a-8be4-4387-b157-cbafdf729163.png",
+    "out": "public/images/tours/elysian-deluxe-bathroom-360.jpg",
+    "status": "done",
+    "w": 3840,
+    "h": 1920,
+    "small": "public/images/tours/elysian-deluxe-bathroom-360-1600.jpg",
+    "smallW": 1600,
+    "at": "2026-12-08T05:43:28.839Z"
+  },
+  {
+    "key": "pano-corner-living",
+    "assetId": "ast_pano_corner_living",
+    "model": "gpt_image_2_6",
+    "prompt": "A seamless 360-degree equirectangular panorama taken from the centre of the corner suite living room in the reference image: two floor-to-ceiling glass walls meeting at a corner with a wraparound view of palms, olive trees and hills, the low sculptural sofa, travertine coffee table and armchairs, the round dining table under its pendant, built-in travertine shelving with warm cove lighting, and a doorway leading to the bedroom. Correct equirectangular 360-degree projection (360 degrees horizontally, 180 degrees vertically) from standing eye height: horizon straight across the vertical centre, ceiling or sky across the top edge, floor across the bottom edge, left and right edges joining seamlessly. Same materials, furniture style and warm golden-hour light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark.",
+    "refs": [
+      "18dae423-41a6-4d7d-947e-0e2a6940368a"
+    ],
+    "jobId": "d543be9d-00cc-4443-9f20-31823f02c62c",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261208_054329_d543be9d-00cc-4443-9f20-31823f02c62c.png",
+    "out": "public/images/tours/elysian-corner-living-360.jpg",
+    "status": "done",
+    "w": 3840,
+    "h": 1920,
+    "small": "public/images/tours/elysian-corner-living-360-1600.jpg",
+    "smallW": 1600,
+    "at": "2026-12-08T05:44:14.868Z"
+  },
+  {
+    "key": "pano-corner-bedroom",
+    "assetId": "ast_pano_corner_bedroom",
+    "model": "gpt_image_2_6",
+    "prompt": "A seamless 360-degree equirectangular panorama taken from the centre of the bedroom of the corner suite in the reference image: a king bed with ivory linen and an oak headboard wall, floor-to-ceiling corner glazing looking over palms and hills, a lounge chair by the window, a walk-in wardrobe with oak doors, bedside lamps and a doorway back to the living room. Correct equirectangular 360-degree projection (360 degrees horizontally, 180 degrees vertically) from standing eye height: horizon straight across the vertical centre, ceiling or sky across the top edge, floor across the bottom edge, left and right edges joining seamlessly. Same materials, furniture style and warm golden-hour light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark.",
+    "refs": [
+      "18dae423-41a6-4d7d-947e-0e2a6940368a"
+    ],
+    "jobId": "0b99d5a4-fae4-4553-802d-6b9471131f1d",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261208_054415_0b99d5a4-fae4-4553-802d-6b9471131f1d.png",
+    "out": "public/images/tours/elysian-corner-bedroom-360.jpg",
+    "status": "done",
+    "w": 3840,
+    "h": 1920,
+    "small": "public/images/tours/elysian-corner-bedroom-360-1600.jpg",
+    "smallW": 1600,
+    "at": "2026-12-08T05:45:00.831Z"
+  },
+  {
+    "key": "pano-valley-bedroom",
+    "assetId": "ast_pano_valley_bedroom",
+    "model": "gpt_image_2_6",
+    "prompt": "A seamless 360-degree equirectangular panorama taken from the centre of the rear-facing hotel room in the reference image: the large picture window with a deep stone window seat framing forested mountains and a green valley in soft morning light, the queen bed with ivory and taupe linen, the oak writing desk with a brass lamp, textured plaster walls, a wardrobe and the doorway to the bathroom. Correct equirectangular 360-degree projection (360 degrees horizontally, 180 degrees vertically) from standing eye height: horizon straight across the vertical centre, ceiling or sky across the top edge, floor across the bottom edge, left and right edges joining seamlessly. Same materials, furniture style and warm golden-hour light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark.",
+    "refs": [
+      "4a09c2de-ba68-4cd2-864f-6ac0b0ad0522"
+    ],
+    "jobId": "28e99cca-9a47-405d-a883-343e82589447",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261208_054503_28e99cca-9a47-405d-a883-343e82589447.png",
+    "out": "public/images/tours/elysian-valley-bedroom-360.jpg",
+    "status": "done",
+    "w": 3840,
+    "h": 1920,
+    "small": "public/images/tours/elysian-valley-bedroom-360-1600.jpg",
+    "smallW": 1600,
+    "at": "2026-12-08T05:45:44.986Z"
+  },
+  {
+    "key": "pano-valley-bathroom",
+    "assetId": "ast_pano_valley_bathroom",
+    "model": "gpt_image_2_6",
+    "prompt": "A seamless 360-degree equirectangular panorama taken from the centre of the bathroom of the hotel room in the reference image: a walk-in shower with a travertine bench, a floating oak vanity with a stone basin and round mirror, brushed brass fittings, travertine floor and walls, a small window with a view of green mountains, folded white towels, and the doorway back to the bedroom. Correct equirectangular 360-degree projection (360 degrees horizontally, 180 degrees vertically) from standing eye height: horizon straight across the vertical centre, ceiling or sky across the top edge, floor across the bottom edge, left and right edges joining seamlessly. Same materials, furniture style and warm golden-hour light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark.",
+    "refs": [
+      "4a09c2de-ba68-4cd2-864f-6ac0b0ad0522"
+    ],
+    "jobId": "f0879f08-8186-48e3-931f-b1b248653875",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261208_054545_f0879f08-8186-48e3-931f-b1b248653875.png",
+    "out": "public/images/tours/elysian-valley-bathroom-360.jpg",
+    "status": "done",
+    "w": 3840,
+    "h": 1920,
+    "small": "public/images/tours/elysian-valley-bathroom-360-1600.jpg",
+    "smallW": 1600,
+    "at": "2026-12-08T05:46:29.528Z"
+  },
+  {
+    "key": "pano-sky-living",
+    "assetId": "ast_pano_sky_living",
+    "model": "gpt_image_2_6",
+    "prompt": "A seamless 360-degree equirectangular panorama taken from the centre of the top-floor Sky Suite living space in the reference image: the timber slatted ceiling with warm cove light, a full-width wall of sliding glass doors opening onto the roof terrace with olive trees in planters and hills beyond, the low modular sofa and travertine table, the sculptural lounge chair, a dining table for six, a kitchen bar in oak and stone, and a doorway to the bedroom. Correct equirectangular 360-degree projection (360 degrees horizontally, 180 degrees vertically) from standing eye height: horizon straight across the vertical centre, ceiling or sky across the top edge, floor across the bottom edge, left and right edges joining seamlessly. Same materials, furniture style and warm golden-hour light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark.",
+    "refs": [
+      "f2126aa6-ad82-435d-9a72-77a22cb105f4"
+    ],
+    "jobId": "3e508025-38a2-4411-a65d-1f9fdd3b14c9",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261208_054630_3e508025-38a2-4411-a65d-1f9fdd3b14c9.png",
+    "out": "public/images/tours/elysian-sky-living-360.jpg",
+    "status": "done",
+    "w": 3840,
+    "h": 1920,
+    "small": "public/images/tours/elysian-sky-living-360-1600.jpg",
+    "smallW": 1600,
+    "at": "2026-12-08T05:47:18.686Z"
+  },
+  {
+    "key": "pano-sky-terrace",
+    "assetId": "ast_pano_sky_terrace",
+    "model": "gpt_image_2_6",
+    "prompt": "A seamless 360-degree equirectangular panorama taken standing on the private roof terrace of the Sky Suite in the first reference image: large stone planters with olive trees, outdoor sofas and a dining table, travertine paving, a frameless glass railing, the deep timber roof overhang and the suite's glass doors behind, and beyond the railing the hotel gardens, the circular forecourt with palms from the second reference image and rolling hills under a golden-hour sky. Correct equirectangular 360-degree projection (360 degrees horizontally, 180 degrees vertically) from standing eye height: horizon straight across the vertical centre, ceiling or sky across the top edge, floor across the bottom edge, left and right edges joining seamlessly. Same materials, furniture style and warm golden-hour light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark.",
+    "refs": [
+      "f2126aa6-ad82-435d-9a72-77a22cb105f4",
+      "98df83ac-d086-4df3-86bb-d1f8ea5722f0"
+    ],
+    "jobId": "5c58a05d-2b92-41ff-b123-d843e5119c51",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261208_054720_5c58a05d-2b92-41ff-b123-d843e5119c51.png",
+    "out": "public/images/tours/elysian-sky-terrace-360.jpg",
+    "status": "done",
+    "w": 3840,
+    "h": 1920,
+    "small": "public/images/tours/elysian-sky-terrace-360-1600.jpg",
+    "smallW": 1600,
+    "at": "2026-12-08T05:48:11.330Z"
+  },
+  {
+    "key": "pano-corner-bathroom",
+    "assetId": "ast_pano_corner_bathroom",
+    "model": "gpt_image_2_6",
+    "prompt": "A seamless 360-degree equirectangular panorama taken from the centre of the en-suite bathroom of the corner suite in the first reference image, styled like the bathroom in the second reference: a freestanding stone bathtub beneath a tall window with palms and hills beyond, a double floating oak vanity with two travertine basins and backlit mirrors, a walk-in rain shower behind clear glass, brushed brass fittings, travertine floor and walls, white towels, and one open doorway leading back to the bedroom. Seamless 360-degree equirectangular panorama (360 degrees horizontally, 180 vertically) from standing eye height, horizon straight across the vertical centre, left and right edges joining seamlessly. Same materials, furniture style and warm light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark.",
+    "refs": [
+      "d543be9d-00cc-4443-9f20-31823f02c62c",
+      "19a0a91a-8be4-4387-b157-cbafdf729163"
+    ],
+    "jobId": "ecaf066a-2350-49d4-9c19-264e7dcae795",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261208_070807_ecaf066a-2350-49d4-9c19-264e7dcae795.png",
+    "out": "public/images/tours/elysian-corner-bathroom-360.jpg",
+    "status": "done",
+    "w": 3840,
+    "h": 1920,
+    "small": "public/images/tours/elysian-corner-bathroom-360-1600.jpg",
+    "smallW": 1600,
+    "at": "2026-12-08T07:09:00.274Z"
+  },
+  {
+    "key": "pano-sky-bedroom",
+    "assetId": "ast_pano_sky_bedroom",
+    "model": "gpt_image_2_6",
+    "prompt": "A seamless 360-degree equirectangular panorama taken from the centre of the bedroom of the top-floor Sky Suite in the reference image, under the same timber slatted ceiling with warm cove light: a king bed with ivory linen and a tall upholstered headboard against a solid wall, floor-to-ceiling glass on one side looking over rolling hills and olive trees at golden hour, a lounge chair and side table by the glass, an oak walk-in wardrobe, bedside lamps, one doorway to the living room and one doorway to the bathroom. Seamless 360-degree equirectangular panorama (360 degrees horizontally, 180 vertically) from standing eye height, horizon straight across the vertical centre, left and right edges joining seamlessly. Same materials, furniture style and warm light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark.",
+    "refs": [
+      "3e508025-38a2-4411-a65d-1f9fdd3b14c9"
+    ],
+    "jobId": "5f1052b4-2c6f-4124-8e5f-e2b88a871716",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261208_070901_5f1052b4-2c6f-4124-8e5f-e2b88a871716.png",
+    "out": "public/images/tours/elysian-sky-bedroom-360.jpg",
+    "status": "done",
+    "w": 3840,
+    "h": 1920,
+    "small": "public/images/tours/elysian-sky-bedroom-360-1600.jpg",
+    "smallW": 1600,
+    "at": "2026-12-08T07:09:52.076Z"
+  },
+  {
+    "key": "pano-sky-bathroom",
+    "assetId": "ast_pano_sky_bathroom",
+    "model": "gpt_image_2_6",
+    "prompt": "A seamless 360-degree equirectangular panorama taken from the centre of the spa bathroom of the top-floor Sky Suite in the first reference image, styled like the bathroom in the second reference: a large stone soaking tub set before floor-to-ceiling glass facing the hills, a timber slatted ceiling, a long double vanity in oak and travertine, a walk-in shower with a stone bench, brushed brass fittings, folded white towels, and one doorway back to the bedroom. Seamless 360-degree equirectangular panorama (360 degrees horizontally, 180 vertically) from standing eye height, horizon straight across the vertical centre, left and right edges joining seamlessly. Same materials, furniture style and warm light as the reference: cream travertine, dark bronze frames, warm oak, linen. Photorealistic architectural photography. No people, no text, no watermark.",
+    "refs": [
+      "3e508025-38a2-4411-a65d-1f9fdd3b14c9",
+      "19a0a91a-8be4-4387-b157-cbafdf729163"
+    ],
+    "jobId": "8e380d38-82a1-4360-b8f4-43871f9d4264",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261208_070953_8e380d38-82a1-4360-b8f4-43871f9d4264.png",
+    "out": "public/images/tours/elysian-sky-bathroom-360.jpg",
+    "status": "done",
+    "w": 3840,
+    "h": 1920,
+    "small": "public/images/tours/elysian-sky-bathroom-360-1600.jpg",
+    "smallW": 1600,
+    "at": "2026-12-08T07:10:45.121Z"
+  },
+  {
+    "key": "pano-valley-bathroom-v2",
+    "assetId": "ast_pano_valley_bathroom",
+    "model": "gpt_image_2_6",
+    "prompt": "The same hotel bathroom as the reference image, re-photographed as a seamless 360-degree equirectangular panorama from the centre of the room, but WITHOUT any exterior window: it is an interior bathroom beside the corridor, lit by warm cove lighting and backlit mirrors. A walk-in shower with a travertine bench behind clear glass, a floating oak vanity with a stone basin and a round backlit mirror, brushed brass fittings, travertine floor and walls, a niche with folded white towels and a small olive tree in a pot, and one open doorway leading back into the bedroom where the bed and a window to green mountains are visible. Horizon straight across the vertical centre, left and right edges joining seamlessly. Photorealistic architectural photography. No people, no text, no watermark.",
+    "refs": [
+      "f0879f08-8186-48e3-931f-b1b248653875"
+    ],
+    "jobId": "4086b9b9-e63e-4856-861f-b98ddacd23ba",
+    "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3EGBU6HpMZT5DHLjWBOTlhFwJMh/hf_20261208_073939_4086b9b9-e63e-4856-861f-b98ddacd23ba.png",
+    "out": "public/images/tours/elysian-valley-bathroom-v2-360.jpg",
+    "status": "done",
+    "w": 3840,
+    "h": 1920,
+    "small": "public/images/tours/elysian-valley-bathroom-v2-360-1600.jpg",
+    "smallW": 1600,
+    "at": "2026-12-08T07:40:26.849Z"
+  }
+]
