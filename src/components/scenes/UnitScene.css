@@ -145,4 +145,5 @@
 .plan-spots__spot circle { fill: var(--brass); stroke: #fff; stroke-width: 2; transition: transform 0.25s var(--ease); transform-box: fill-box; transform-origin: center; }
 .plan-spots__spot:hover circle { transform: scale(1.15); }
 .plan-spots__spot text { fill: #fff; font-family: var(--f-mono); font-weight: 600; pointer-events: none; }
-.plan-spots__spot .plan-spots__label { fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; font-weight: 500; }
+.plan-spots__spot .plan-spots__label { fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; font-weight: 500; }
+.hotspots--locate.is-behind .hotspot polygon { stroke-dasharray: 6 4; }

@@ -3,7 +3,6 @@ import { href, goUp, setQuery } from '../../lib/router';
 import { useProject } from '../../state/ProjectContext';
 import { findFloor, findUnit } from '../../lib/project';
 import Wordmark from '../ui/Wordmark';
-import { setActiveProject } from '../../lib/localStore';
 import './TopBar.css';
 
 function crumbs(p, route) {
@@ -48,13 +47,6 @@ export default function TopBar({ route }) {
       </nav>
 
       <div className="topbar__end">
-        {p.previewOf && (
-          <span className="topbar__preview t-mono">
-            Preview draft ·{' '}
-            <a href={`#/admin/builder?id=${p.previewOf.id}`}>edit</a> ·{' '}
-            <button type="button" onClick={() => { setActiveProject(null); window.location.hash = '#/'; window.location.reload(); }}>exit</button>
-          </span>
-        )}
         <button type="button" className="topbar__cta" onClick={() => setQuery({ enquire: '1' })}>
           Enquire
         </button>

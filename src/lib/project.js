@@ -110,3 +110,34 @@ export function floorSummary(p, floor) {
   const plain = rooms.length - suites;
   return [plain && `${plain} room${plain > 1 ? 's' : ''}`, suites && `${suites} suite${suites > 1 ? 's' : ''}`].filter(Boolean).join(' · ') || 'No rooms yet';
 }
+
+/**
+ * Where a room appears on the building elevation.
+ * - A room on the visible facade has its own outline (`exact`).
+ * - A room on the far side (e.g. north rooms behind a south elevation) is shown
+ *   at the visible room it sits directly behind: the facade room on the same
+ *   floor whose plan footprint overlaps it most left-to-right (`behind`).
+ *   Plans are drawn with the elevation side at the bottom, so plan x = facade x.
+ * - Otherwise the whole floor band.
+ */
+export function facadeLocation(p, floor, unit) {
+  if (!unit) return { shapes: floor.hotspot, exact: false, behind: null };
+  if (unit.facade) return { shapes: [unit.facade], exact: true, behind: null };
+  const slots = plateOf(p, floor).slots;
+  const span = (u) => {
+    const xs = (slots[u.slot]?.points || []).map((q) => q[0]);
+    return xs.length ? [Math.min(...xs), Math.max(...xs)] : null;
+  };
+  const mine = span(unit);
+  let behind = null;
+  let most = 0;
+  if (mine) {
+    for (const u of floorRooms(p, floor)) {
+      if (u.id === unit.id || !u.facade) continue;
+      const s = span(u);
+      const overlap = s ? Math.min(mine[1], s[1]) - Math.max(mine[0], s[0]) : 0;
+      if (overlap > most) [most, behind] = [overlap, u];
+    }
+  }
+  return behind ? { shapes: [behind.facade], exact: false, behind } : { shapes: floor.hotspot, exact: false, behind: null };
+}

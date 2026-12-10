@@ -6,7 +6,6 @@
  *   #/floor/3/room/302?tab=plan              room (tab: interior | plan | facade)
  *   #/floor/3/room/302/view?t=night&d=…      window view
  *   #/floor/3/room/302/tour?spot=bedroom     home tour
- *   #/admin, #/admin/builder                 project builder (behind a login)
  *   any route + ?enquire=1                   enquiry dialog
  *
  * Each history entry carries an index (history.state.idx) so we can tell Back
@@ -14,7 +13,7 @@
  */
 import { useSyncExternalStore } from 'react';
 
-const DEPTH = { building: 0, floor: 1, unit: 2, view: 3, tour: 3, admin: 0 };
+const DEPTH = { building: 0, floor: 1, unit: 2, view: 3, tour: 3 };
 export const depthOf = (route) => DEPTH[route.name] ?? 0;
 
 const seg = (s) => {
@@ -32,7 +31,6 @@ export function parse(hash) {
   const query = Object.fromEntries(new URLSearchParams(q === -1 ? '' : raw.slice(q + 1)));
   const parts = path.split('/').filter(Boolean).map(seg);
 
-  if (parts[0] === 'admin') return { name: 'admin', params: { page: parts[1] || 'login' }, query };
   if (parts[0] === 'floor' && parts[1]) {
     if (parts[2] === 'room' && parts[3]) {
       const params = { floor: parts[1], unit: parts[3] };
@@ -47,7 +45,6 @@ export function parse(hash) {
 const enc = encodeURIComponent;
 export function pathOf(route) {
   const { name, params = {} } = route;
-  if (name === 'admin') return `/admin${params.page && params.page !== 'login' ? `/${enc(params.page)}` : ''}`;
   if (name === 'floor') return `/floor/${enc(params.floor)}`;
   if (name === 'unit') return `/floor/${enc(params.floor)}/room/${enc(params.unit)}`;
   if (name === 'view') return `/floor/${enc(params.floor)}/room/${enc(params.unit)}/view`;

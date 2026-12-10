@@ -2,6 +2,7 @@
  * Elysian asset generator.
  *
  *   npm run placeholders            (add -- --force to overwrite)
+ *   node scripts/generate-placeholders.mjs --force --floors-only   (redraw the floor plans only)
  *
  * 1. Floor-plate drawings (final assets): public/images/floors/elysian-plate-*.svg
  *    Drawn from scripts/elysian-geometry.mjs, so the room polygons in
@@ -16,6 +17,7 @@ import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PLAN, PLATE_Y, GUEST_SLOTS, SKY_SLOTS, GROUND_SLOTS } from './elysian-geometry.mjs';
+import { LAYOUTS, PX_PER_M, DIRV } from './room-layouts.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'images');
 const force = process.argv.includes('--force');
@@ -89,6 +91,174 @@ function label(x, y, text, size = 12, weight = 500, op = 0.85, extra = '') {
   return `<text x="${x}" y="${y}" font-family="${FONT}" font-size="${size}" font-weight="${weight}" letter-spacing="2.2" fill="${INK}" fill-opacity="${op}" text-anchor="middle" ${extra}>${text}</text>`;
 }
 
+
+/*
+ * Draw a room from its layout (scripts/room-layouts.mjs): the same numbers the 3D
+ * rooms for the 360° panoramas are built from. Metres → plan pixels, mirrored for
+ * end-of-wing suites.
+ */
+function drawLayout(slot, L) {
+  const [[X0, Y0], , [X1]] = slot.poly;
+  const m = !!slot.mirror;
+  const k = PX_PER_M;
+  const X = (x) => (m ? X1 - x * k : X0 + x * k);
+  const Yp = (y) => Y0 + y * k;
+  const sx = m ? -1 : 1;
+  const ln = (x1, y1, x2, y2, w = 1.1, extra = '') => `<line x1="${f(X(x1))}" y1="${f(Yp(y1))}" x2="${f(X(x2))}" y2="${f(Yp(y2))}" stroke="${INK}" stroke-width="${w}" ${extra}/>`;
+  // `extra` attributes override the defaults (an SVG element may not repeat an attribute)
+  const attrs = (base, extra) => {
+    const o = { ...base };
+    for (const [, kk, v] of extra.matchAll(/([\w-]+)="([^"]*)"/g)) o[kk] = v;
+    return Object.entries(o).map(([kk, v]) => `${kk}="${v}"`).join(' ');
+  };
+  const rect = (x0, y0, x1, y1, extra = '') => { const a = X(x0), b = X(x1); return `<rect ${attrs({ x: f(Math.min(a, b)), y: f(Yp(y0)), width: f(Math.abs(b - a)), height: f((y1 - y0) * k), fill: 'none', stroke: INK, 'stroke-width': 1.1 }, extra)}/>`; };
+  const circ = (x, y, r, extra = '') => `<circle ${attrs({ cx: f(X(x)), cy: f(Yp(y)), r: f(r * k), fill: 'none', stroke: INK, 'stroke-width': 1 }, extra)}/>`;
+  const wallSide = (side) => ({ n: [0, 0, L.w, 0], s: [0, L.h, L.w, L.h], w: [0, 0, 0, L.h], e: [L.w, 0, L.w, L.h] })[side];
+  const along = (side, a) => (side === 'n' || side === 's' ? [a, side === 'n' ? 0 : L.h] : [side === 'w' ? 0 : L.w, a]);
+  const out = [];
+  const furn = [];
+  const doors = [];
+
+  for (const it of L.items) {
+    switch (it.t) {
+      case 'floor':
+        out.push(rect(it.x0, it.y0, it.x1, it.y1, `fill="${INK}" fill-opacity="0.045" stroke="none"`));
+        break;
+      case 'rug':
+        furn.push(rect(it.x0, it.y0, it.x1, it.y1, 'stroke-width="0.6" stroke-dasharray="3 3" stroke-opacity="0.5"'));
+        break;
+      case 'wall':
+        out.push(ln(it.a[0], it.a[1], it.b[0], it.b[1], 2));
+        break;
+      case 'glass': {
+        // Window: cut the wall, then the glass line (and the sliding leaf's gap)
+        const [a0, a1] = [along(it.side, it.from), along(it.side, it.to)];
+        out.push(`<line x1="${f(X(a0[0]))}" y1="${f(Yp(a0[1]))}" x2="${f(X(a1[0]))}" y2="${f(Yp(a1[1]))}" stroke="${PAPER}" stroke-width="5.5"/>`);
+        out.push(ln(a0[0], a0[1], a1[0], a1[1], 0.9));
+        const [nx, ny] = DIRV[it.side];
+        const o = 0.07;
+        out.push(ln(a0[0] - nx * o, a0[1] - ny * o, a1[0] - nx * o, a1[1] - ny * o, 0.6));
+        if (it.slider) {
+          const [s0, s1] = [along(it.side, it.slider[0]), along(it.side, it.slider[1])];
+          out.push(ln(s0[0] - nx * 0.14, s0[1] - ny * 0.14, s1[0] - nx * 0.14, s1[1] - ny * 0.14, 1.4));
+        }
+        break;
+      }
+      case 'door': {
+        const [ux, uy] = DIRV[it.along];
+        const [vx, vy] = DIRV[it.into];
+        const A = [X(it.hinge[0]), Yp(it.hinge[1])];
+        const r = it.w * k;
+        const B = [A[0] + ux * sx * r, A[1] + uy * r];
+        const C = [A[0] + vx * sx * r, A[1] + vy * r];
+        const cross = (C[0] - A[0]) * (B[1] - A[1]) - (C[1] - A[1]) * (B[0] - A[0]);
+        doors.push(`<line x1="${f(A[0])}" y1="${f(A[1])}" x2="${f(B[0])}" y2="${f(B[1])}" stroke="${PAPER}" stroke-width="${it.entry ? 9 : 5}"/>` +
+          `<path d="M${f(A[0])} ${f(A[1])} L${f(C[0])} ${f(C[1])} A${f(r)} ${f(r)} 0 0 ${cross > 0 ? 1 : 0} ${f(B[0])} ${f(B[1])}" fill="none" stroke="${INK}" stroke-width="1"/>`);
+        if (it.entry) {
+          // arrow outside the entrance, pointing in
+          const mx = (A[0] + B[0]) / 2 - vx * sx * 12, my = (A[1] + B[1]) / 2 - vy * 12;
+          const tip = [mx + vx * sx * 7, my + vy * 7], b1 = [mx - vx * sx * 3 - vy * 6, my - vy * 3 + vx * sx * 6], b2 = [mx - vx * sx * 3 + vy * 6, my - vy * 3 - vx * sx * 6];
+          doors.push(`<path d="M${f(tip[0])} ${f(tip[1])}L${f(b1[0])} ${f(b1[1])}L${f(b2[0])} ${f(b2[1])}Z" fill="${INK}"/>`);
+        }
+        break;
+      }
+      case 'opening': {
+        const vert = Math.abs(it.a[0] - it.b[0]) < 1e-6;
+        doors.push(`<line x1="${f(X(it.a[0]))}" y1="${f(Yp(it.a[1]))}" x2="${f(X(it.b[0]))}" y2="${f(Yp(it.b[1]))}" stroke="${PAPER}" stroke-width="5"/>`);
+        for (const p of [it.a, it.b]) doors.push(vert ? ln(p[0] - 0.1, p[1], p[0] + 0.1, p[1], 1.4) : ln(p[0], p[1] - 0.1, p[0], p[1] + 0.1, 1.4));
+        break;
+      }
+      case 'bed': {
+        furn.push(rect(it.x0, it.y0, it.x1, it.y1, 'rx="3"'));
+        const w = it.x1 - it.x0, h = it.y1 - it.y0;
+        if (it.head === 'n' || it.head === 's') {
+          const y = it.head === 'n' ? it.y0 + 0.12 : it.y1 - 0.62;
+          furn.push(rect(it.x0 + 0.12, y, it.x0 + w / 2 - 0.06, y + 0.5, 'rx="2"'), rect(it.x0 + w / 2 + 0.06, y, it.x1 - 0.12, y + 0.5, 'rx="2"'));
+          const fy = it.head === 'n' ? it.y0 + 0.85 : it.y1 - 0.85;
+          furn.push(ln(it.x0, fy, it.x1, fy, 0.8));
+        } else {
+          const x = it.head === 'w' ? it.x0 + 0.12 : it.x1 - 0.62;
+          furn.push(rect(x, it.y0 + 0.12, x + 0.5, it.y0 + h / 2 - 0.06, 'rx="2"'), rect(x, it.y0 + h / 2 + 0.06, x + 0.5, it.y1 - 0.12, 'rx="2"'));
+          const fx_ = it.head === 'w' ? it.x0 + 0.85 : it.x1 - 0.85;
+          furn.push(ln(fx_, it.y0, fx_, it.y1, 0.8));
+        }
+        break;
+      }
+      case 'nightstand': furn.push(rect(it.at[0] - 0.22, it.at[1] - 0.2, it.at[0] + 0.22, it.at[1] + 0.2), circ(it.at[0], it.at[1], 0.09)); break;
+      case 'wardrobe': {
+        furn.push(rect(it.x0, it.y0, it.x1, it.y1));
+        const hor = it.x1 - it.x0 >= it.y1 - it.y0;
+        furn.push(hor ? ln(it.x0 + 0.05, (it.y0 + it.y1) / 2, it.x1 - 0.05, (it.y0 + it.y1) / 2, 0.6, 'stroke-dasharray="2 2"') : ln((it.x0 + it.x1) / 2, it.y0 + 0.05, (it.x0 + it.x1) / 2, it.y1 - 0.05, 0.6, 'stroke-dasharray="2 2"'));
+        break;
+      }
+      case 'sofa': {
+        furn.push(rect(it.x0, it.y0, it.x1, it.y1, 'rx="3"'));
+        const b = { n: [it.x0, it.y1 - 0.22, it.x1, it.y1 - 0.22], s: [it.x0, it.y0 + 0.22, it.x1, it.y0 + 0.22], e: [it.x0 + 0.22, it.y0, it.x0 + 0.22, it.y1], w: [it.x1 - 0.22, it.y0, it.x1 - 0.22, it.y1] }[it.face];
+        furn.push(ln(...b, 0.9));
+        break;
+      }
+      case 'armchair': case 'chair': {
+        const s_ = it.t === 'armchair' ? 0.42 : 0.24;
+        furn.push(rect(it.at[0] - s_, it.at[1] - s_, it.at[0] + s_, it.at[1] + s_, 'rx="2"'));
+        const [fx_, fy_] = DIRV[it.face];
+        furn.push(ln(it.at[0] - fx_ * s_ * 0.6 - fy_ * s_, it.at[1] - fy_ * s_ * 0.6 - fx_ * s_, it.at[0] - fx_ * s_ * 0.6 + fy_ * s_, it.at[1] - fy_ * s_ * 0.6 + fx_ * s_, 0.8));
+        break;
+      }
+      case 'lounge_chair': furn.push(circ(it.at[0], it.at[1], 0.42), circ(it.at[0], it.at[1], 0.26, 'stroke-width="0.6"')); break;
+      case 'coffee_table': case 'side_table': furn.push(circ(it.at[0], it.at[1], it.r)); break;
+      case 'dining_table': {
+        furn.push(rect(it.x0, it.y0, it.x1, it.y1, 'rx="2"'));
+        const n = (it.chairs || 4) / 2;
+        for (let i = 0; i < n; i++) {
+          const x = it.x0 + ((i + 0.5) * (it.x1 - it.x0)) / n;
+          furn.push(rect(x - 0.2, it.y0 - 0.5, x + 0.2, it.y0 - 0.1), rect(x - 0.2, it.y1 + 0.1, x + 0.2, it.y1 + 0.5));
+        }
+        break;
+      }
+      case 'console': case 'desk': case 'bench': case 'island':
+        furn.push(rect(it.x0, it.y0, it.x1, it.y1));
+        break;
+      case 'tv_console': furn.push(rect(it.x0, it.y0, it.x1, it.y1)); break;
+      case 'kitchen_run': {
+        furn.push(rect(it.x0, it.y0, it.x1, it.y1));
+        for (const y of [it.y0 + 1.2, it.y0 + 1.75]) furn.push(circ((it.x0 + it.x1) / 2, y, 0.14));
+        furn.push(rect(it.x0 + 0.08, it.y1 - 1.1, it.x1 - 0.08, it.y1 - 0.5, 'rx="3"'));
+        break;
+      }
+      case 'stool': furn.push(circ(it.at[0], it.at[1], 0.2)); break;
+      case 'vanity': {
+        furn.push(rect(it.x0, it.y0, it.x1, it.y1));
+        const hor = it.x1 - it.x0 >= it.y1 - it.y0;
+        const n = it.basins || 1;
+        for (let i = 0; i < n; i++) {
+          const t = (i + 0.5) / n;
+          furn.push(hor ? circ(it.x0 + t * (it.x1 - it.x0), (it.y0 + it.y1) / 2, 0.17) : circ((it.x0 + it.x1) / 2, it.y0 + t * (it.y1 - it.y0), 0.17));
+        }
+        break;
+      }
+      case 'bathtub': furn.push(rect(it.x0, it.y0, it.x1, it.y1, 'rx="6"'), rect(it.x0 + 0.1, it.y0 + 0.1, it.x1 - 0.1, it.y1 - 0.1, 'rx="5" stroke-width="0.7"')); break;
+      case 'shower': {
+        furn.push(rect(it.x0, it.y0, it.x1, it.y1, 'stroke-width="0.8"'), ln(it.x0, it.y0, it.x1, it.y1, 0.5), ln(it.x1, it.y0, it.x0, it.y1, 0.5));
+        const g = { x0: [it.x0, it.y0, it.x0, it.y1], x1: [it.x1, it.y0, it.x1, it.y1], y0: [it.x0, it.y0, it.x1, it.y0], y1: [it.x0, it.y1, it.x1, it.y1] }[it.glass];
+        furn.push(ln(...g, 1.6));
+        break;
+      }
+      case 'toilet': {
+        const [fx_, fy_] = DIRV[it.face];
+        furn.push(`<ellipse cx="${f(X(it.at[0] + fx_ * 0.06))}" cy="${f(Yp(it.at[1] + fy_ * 0.06))}" rx="${f((fx_ ? 0.26 : 0.19) * k)}" ry="${f((fy_ ? 0.26 : 0.19) * k)}" fill="none" stroke="${INK}" stroke-width="0.9"/>`);
+        furn.push(rect(it.at[0] - fx_ * 0.3 - Math.abs(fy_) * 0.2 - Math.abs(fx_) * 0.06, it.at[1] - fy_ * 0.3 - Math.abs(fx_) * 0.2 - Math.abs(fy_) * 0.06, it.at[0] - fx_ * 0.3 + Math.abs(fy_) * 0.2 + Math.abs(fx_) * 0.06, it.at[1] - fy_ * 0.3 + Math.abs(fx_) * 0.2 + Math.abs(fy_) * 0.06));
+        break;
+      }
+      case 'plant': furn.push(circ(it.at[0], it.at[1], Math.max(0.22, it.size * 0.22), `fill="#9fb08f" fill-opacity="0.5" stroke-width="0.7"`)); break;
+      case 'outdoor_set': furn.push(circ(it.at[0], it.at[1], 0.4), ...[[0, -0.75], [0, 0.75], [-0.75, 0], [0.75, 0]].map(([dx, dy]) => rect(it.at[0] + dx - 0.2, it.at[1] + dy - 0.2, it.at[0] + dx + 0.2, it.at[1] + dy + 0.2))); break;
+      case 'lounger': furn.push(rect(it.x0, it.y0, it.x1, it.y1, 'rx="3"'), ln(it.x0, it.y0 + 0.6, it.x1, it.y0 + 0.6, 0.7)); break;
+      default: break;
+    }
+  }
+  // Room names (small, in the clear part of each room)
+  for (const t of L.tags || []) out.push(label(X(t.at[0]), Yp(t.at[1]), t.text, t.size || 7, 600, 0.45));
+  return out.join('') + furn.join('') + doors.join('');
+}
 /*
  * Room layouts are drawn to match the generated photos and 360° panoramas of each
  * room type (furniture positions were read off the panoramas' compass angles).
@@ -121,59 +291,38 @@ function roomFurniture(slot) {
   const tub = (a, b, c, d) => { const [x, y, w, h] = R(a, b, c, d); return `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${f(Math.min(w, h) / 2.4)}" fill="none" stroke="${INK}" stroke-width="1.1"/>`; };
   const shower = (a, b, c, d) => { const [x, y, w, h] = R(a, b, c, d); return `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="none" stroke="${INK}" stroke-width="1"/><line x1="${f(x)}" y1="${f(y)}" x2="${f(x + w)}" y2="${f(y + h)}" stroke="${INK}" stroke-width="0.6"/><line x1="${f(x + w)}" y1="${f(y)}" x2="${f(x)}" y2="${f(y + h)}" stroke="${INK}" stroke-width="0.6"/>`; };
   const doorArc = (a, b, dir) => { const x = fx(a), y = fy(b), r = 22, sx = m ? -1 : 1; return `<path d="M${f(x)} ${f(y)} l${f(sx * r)} 0 a${r} ${r} 0 0 ${(dir > 0) !== m ? 1 : 0} ${f(-sx * r)} ${f(dir * r)}" fill="none" stroke="${INK}" stroke-width="0.9"/>`; };
+  // Door in any wall: hinge at (a, b); `along` = direction of the closed leaf along the wall,
+  // `into` = side it swings to (each one of 'n' | 's' | 'e' | 'w'). Cuts the wall and draws leaf + swing.
+  const DIR = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
+  const swing = (a, b, along, into, r = 20) => {
+    const sx = m ? -1 : 1;
+    const [ux, uy] = DIR[along], [vx, vy] = DIR[into];
+    const A = [fx(a), fy(b)];
+    const B = [A[0] + ux * sx * r, A[1] + uy * r]; // closed position (the opening)
+    const C = [A[0] + vx * sx * r, A[1] + vy * r]; // open leaf
+    const cross = (C[0] - A[0]) * (B[1] - A[1]) - (C[1] - A[1]) * (B[0] - A[0]);
+    return `<line x1="${f(A[0])}" y1="${f(A[1])}" x2="${f(B[0])}" y2="${f(B[1])}" stroke="${PAPER}" stroke-width="9"/>` +
+      `<path d="M${f(A[0])} ${f(A[1])} L${f(C[0])} ${f(C[1])} A${r} ${r} 0 0 ${cross > 0 ? 1 : 0} ${f(B[0])} ${f(B[1])}" fill="none" stroke="${INK}" stroke-width="1"/>`;
+  };
+  // Doorless opening in a wall (paper gap with thin jambs)
+  const gap = (a, b, c, d) => {
+    const [x1, y1, x2, y2] = [fx(a), fy(b), fx(c), fy(d)];
+    const vert = Math.abs(x1 - x2) < 0.5;
+    const j = (x, y) => (vert ? `<line x1="${f(x - 3)}" y1="${f(y)}" x2="${f(x + 3)}" y2="${f(y)}" stroke="${INK}" stroke-width="1.4"/>` : `<line x1="${f(x)}" y1="${f(y - 3)}" x2="${f(x)}" y2="${f(y + 3)}" stroke="${INK}" stroke-width="1.4"/>`);
+    return `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${PAPER}" stroke-width="7"/>` + j(x1, y1) + j(x2, y2);
+  };
+  const tag = (a, b, text, size = 7) => label(fx(a), fy(b), text, size, 600, 0.45);
+  // Main entrance: a door plus a solid arrow outside it pointing in
+  const entry = (a, b, along, into) => {
+    const sx = m ? -1 : 1;
+    const [ux, uy] = DIR[along], [vx, vy] = DIR[into];
+    const mx = fx(a) + ux * sx * 11 - vx * sx * 12, my = fy(b) + uy * 11 - vy * 12; // centre of the opening, outside
+    const tip = [mx + vx * sx * 7, my + vy * 7], b1 = [mx - vx * sx * 3 + -vy * 6, my - vy * 3 + vx * sx * 6], b2 = [mx - vx * sx * 3 + vy * 6, my - vy * 3 - vx * sx * 6];
+    return swing(a, b, along, into, 22) + `<path d="M${f(tip[0])} ${f(tip[1])}L${f(b1[0])} ${f(b1[1])}L${f(b2[0])} ${f(b2[1])}Z" fill="${INK}"/>`;
+  };
   const out = [];
+  if (LAYOUTS[slot.type]) return drawLayout(slot, LAYOUTS[slot.type]);
   switch (slot.type) {
-    case 'deluxe-balcony':
-      // Facing the balcony (south): bed on the west wall; NW bathroom (vanity W, shower NE, tub SW, door SE); entry + wardrobe NE; armchair SE
-      out.push(wall(0.46, 0, 0.46, 0.38), wall(0, 0.38, 0.3, 0.38));
-      out.push(box(0.03, 0.04, 0.1, 0.2), tub(0.04, 0.22, 0.24, 0.35), shower(0.29, 0.04, 0.44, 0.19));
-      out.push(doorArc(0.3, 0.38, 1));
-      out.push(box(0.84, 0.1, 0.96, 0.46));
-      out.push(bedH(0.03, 0.44, 0.56, 0.84, 'w'));
-      out.push(circle(0.82, 0.83, 9), circle(0.93, 0.7, 4));
-      out.push(doorArc(0.62, 0, 1));
-      out.push(label(fx(0.5), fy(0.97), 'DELUXE', 9, 600, 0.55));
-      break;
-    case 'valley-room':
-      // Facing the window (north): window seat N, bed on the west wall, desk + wardrobe E, interior bathroom SW by the corridor
-      out.push(box(0.3, 0.03, 0.7, 0.12));
-      out.push(bedH(0.03, 0.2, 0.55, 0.6, 'w'));
-      out.push(box(0.86, 0.14, 0.97, 0.48), circle(0.78, 0.31, 6));
-      out.push(box(0.86, 0.52, 0.97, 0.8));
-      out.push(wall(0, 0.66, 0.28, 0.66), wall(0.44, 0.66, 0.44, 1));
-      out.push(doorArc(0.28, 0.66, -1));
-      out.push(shower(0.03, 0.7, 0.18, 0.96), box(0.34, 0.72, 0.42, 0.94));
-      out.push(doorArc(0.62, 1, -1));
-      out.push(label(fx(0.66), fy(0.62), 'VALLEY', 9, 600, 0.55));
-      break;
-    case 'corner-suite':
-      // Bedroom NW (headboard N), en-suite in the NE corner on the exterior wall (tub under the window), living south with the glazed corner
-      out.push(bedH(0.08, 0.03, 0.5, 0.26, 'n'));
-      out.push(wall(0.6, 0, 0.6, 0.14), wall(0.6, 0.26, 0.6, 0.3), wall(0.6, 0.3, 1, 0.3));
-      out.push(doorArc(0.6, 0.14, 1));
-      out.push(tub(0.66, 0.03, 0.95, 0.1), box(0.88, 0.13, 0.97, 0.27), shower(0.66, 0.16, 0.8, 0.27));
-      out.push(box(0.86, 0.33, 0.97, 0.55));
-      out.push(wall(0, 0.6, 0.55, 0.6), wall(0.72, 0.6, 1, 0.6));
-      out.push(box(0.06, 0.66, 0.16, 0.86), box(0.26, 0.78, 0.6, 0.86), box(0.3, 0.68, 0.56, 0.74));
-      out.push(circle(0.5, 0.45, 13), box(0.86, 0.66, 0.97, 0.94));
-      out.push(label(fx(0.5), fy(0.97), 'CORNER SUITE', 9, 600, 0.55));
-      break;
-    case 'sky-suite': {
-      // Bedroom NW (headboard W, wardrobe N, glazed wall to the living room), spa bathroom NE (glass N), living south to the terrace,
-      // dining by the west glass, kitchen bar NE of the living
-      const [gx0, gy, gx1] = [fx(0), fy(0.42), fx(0.42)];
-      out.push(`<line x1="${f(gx0)}" y1="${f(gy)}" x2="${f(gx1)}" y2="${f(gy)}" stroke="${INK}" stroke-width="1" stroke-dasharray="10 4"/>`);
-      out.push(`<line x1="${f(gx0)}" y1="${f(gy + 4)}" x2="${f(gx1)}" y2="${f(gy + 4)}" stroke="${INK}" stroke-width="1" stroke-dasharray="10 4"/>`);
-      out.push(wall(0.42, 0, 0.42, 0.26), wall(0.42, 0.38, 0.42, 0.42), wall(0.42, 0.42, 0.62, 0.42), wall(0.62, 0.3, 0.62, 0.42));
-      out.push(doorArc(0.42, 0.26, 1));
-      out.push(bedH(0.03, 0.12, 0.27, 0.34, 'w'), box(0.08, 0.03, 0.36, 0.08), circle(0.33, 0.3, 9));
-      out.push(tub(0.48, 0.04, 0.7, 0.14), shower(0.82, 0.05, 0.97, 0.22), box(0.46, 0.2, 0.6, 0.27));
-      out.push(box(0.66, 0.46, 0.96, 0.53), box(0.72, 0.56, 0.9, 0.62));
-      out.push(table(fx(0.15), fy(0.66), 22, 6));
-      out.push(box(0.34, 0.8, 0.7, 0.88), box(0.42, 0.68, 0.62, 0.75));
-      out.push(label(fx(0.52), fy(0.95), 'SKY SUITE', 11, 600, 0.55));
-      break;
-    }
     case 'space': {
       const [x0, y0, x1, y1] = [X0, Y0, X1, Y1];
       const w = W, h = H;
@@ -215,8 +364,9 @@ function plate({ title, subtitle, slots, kind }) {
     out.push(label(800, Y.front + 80, 'PORTE-COCHÈRE', 10, 600, 0.5));
   }
 
-  // Corridor
+  // Corridor (the sky level only has the lift lobby between the two suites)
   if (kind !== 'sky') out.push(`<rect x="250" y="${Y.corrTop}" width="1100" height="${Y.corrBot - Y.corrTop}" fill="${INK}" fill-opacity="0.05"/>`);
+  else out.push(`<rect x="700" y="${Y.corrTop}" width="200" height="${Y.corrBot - Y.corrTop}" fill="${INK}" fill-opacity="0.05"/>` + label(800, Y.corrTop + 24, 'LIFT LOBBY', 8, 600, 0.5));
 
   // Atrium: lifts + stair at the rear, void at the front
   out.push(`<rect x="700" y="${Y.corrBot}" width="200" height="${Y.front - Y.corrBot}" fill="url(#hatchLight)"/>`);
@@ -228,25 +378,20 @@ function plate({ title, subtitle, slots, kind }) {
   for (let i = 0; i < 7; i++) out.push(`<line x1="712" x2="888" y1="${Y.rear + 84 + i * 8}" y2="${Y.rear + 84 + i * 8}" stroke="${INK}" stroke-width="0.8"/>`);
   out.push(label(800, Y.rear + 150, 'LIFTS · STAIR', 9, 600, 0.5));
 
-  // Rooms
-  for (const s of slots) {
-    out.push(`<polygon points="${pts(s.poly)}" fill="none" stroke="${INK}" stroke-width="2.4"/>`);
-    out.push(roomFurniture(s));
-
-  }
+  // Rooms (outlines first, so doors drawn with the furniture can cut openings in them)
+  for (const s of slots) out.push(`<polygon points="${pts(s.poly)}" fill="none" stroke="${INK}" stroke-width="2.4"/>`);
 
   // Exterior walls with glazing marks
   for (const [a, b] of [[80, 700], [900, 1520]]) {
     const x0 = kind === 'sky' && a === 80 ? 250 : a;
     const x1 = kind === 'sky' && b === 1520 ? 1350 : b;
     out.push(`<rect x="${x0}" y="${Y.rear}" width="${x1 - x0}" height="${Y.front - Y.rear}" fill="none" stroke="${INK}" stroke-width="7"/>`);
-    for (let x = x0 + 30; x < x1 - 20; x += 50) out.push(`<line x1="${x}" x2="${x + 30}" y1="${Y.front}" y2="${Y.front}" stroke="${PAPER}" stroke-width="3"/><line x1="${x}" x2="${x + 30}" y1="${Y.rear}" y2="${Y.rear}" stroke="${PAPER}" stroke-width="3"/>`);
-    if (kind === 'guest') {
-      const endX = x0 === 80 ? 80 : x1; // west end of the west wing, east end of the east wing
-      if (endX === 80 || endX === 1520) for (let y = Y.rear + 24; y < Y.front - 20; y += 50) out.push(`<line x1="${endX}" x2="${endX}" y1="${y}" y2="${y + 30}" stroke="${PAPER}" stroke-width="3"/>`);
-    }
+    // Ground floor: decorative glazing. Guest + sky floors: each room draws its own windows (room-layouts.mjs)
+    if (kind === 'ground') for (let x = x0 + 30; x < x1 - 20; x += 50) out.push(`<line x1="${x}" x2="${x + 30}" y1="${Y.front}" y2="${Y.front}" stroke="${PAPER}" stroke-width="3"/><line x1="${x}" x2="${x + 30}" y1="${Y.rear}" y2="${Y.rear}" stroke="${PAPER}" stroke-width="3"/>`);
   }
   out.push(`<rect x="700" y="${Y.rear}" width="200" height="${Y.front - Y.rear}" fill="none" stroke="${INK}" stroke-width="3"/>`);
+  // Room interiors last: their door openings cut through every wall line drawn above
+  for (const s of slots) out.push(roomFurniture(s));
 
   // Orientation, north arrow, scale bar, title block
   out.push(label(800, kind === 'ground' ? Y.front + 175 : railY + 40, 'SOUTH · GARDENS &amp; FORECOURT', 11, 600, 0.55));
@@ -256,7 +401,7 @@ function plate({ title, subtitle, slots, kind }) {
   out.push(`<g transform="translate(1500 84)"><circle r="26" fill="none" stroke="${INK}" stroke-width="1"/><path d="M0 -20 L7 8 L0 3 L-7 8 Z" fill="${INK}"/>${label(0, 46, 'N', 11, 600, 0.8)}</g>`);
   out.push(`<g transform="translate(80 ${H - 44})" font-family="${FONT}" font-size="10" fill="${INK}" fill-opacity="0.7">
     <rect width="50" height="6" fill="${INK}"/><rect x="50" width="50" height="6" fill="none" stroke="${INK}"/><rect x="100" width="100" height="6" fill="${INK}"/>
-    <text y="22">0</text><text x="96" y="22">5</text><text x="188" y="22">10 m</text></g>`);
+    <text y="22">0</text><text x="96" y="22">4</text><text x="188" y="22">8 m</text></g>`);
   out.push(`<g font-family="${FONT}" fill="${INK}"><text x="${W - 80}" y="${H - 50}" font-size="13" font-weight="600" letter-spacing="3" text-anchor="end">${title}</text>
     <text x="${W - 80}" y="${H - 30}" font-size="10" letter-spacing="2" fill-opacity="0.6" text-anchor="end">${subtitle}</text></g>`);
 
@@ -427,6 +572,7 @@ if (isMain) {
   write('floors/elysian-plate-sky.svg', plate({ title: 'ELYSIAN HOTEL &amp; RESORT — SKY LEVEL', subtitle: 'LEVEL 5 · 2 SKY SUITES &amp; ROOF TERRACES · ILLUSTRATIVE PLAN', slots: SKY_SLOTS, kind: 'sky' }));
   write('floors/elysian-plate-ground.svg', plate({ title: 'ELYSIAN HOTEL &amp; RESORT — GROUND FLOOR', subtitle: 'ARRIVAL, DINING &amp; WELLNESS · ILLUSTRATIVE PLAN', slots: GROUND_SLOTS, kind: 'ground' }));
 
+  if (process.argv.includes('--floors-only')) process.exit(0); // redraw the plans without touching the placeholders
   let seed = 100;
   for (const o of ['south', 'north', 'east', 'west']) for (const t of ['day', 'night']) write(`views/elysian-view-${o}-${t}.placeholder.svg`, outdoorView(o, t, seed++));
   for (const [type, name] of [['deluxe-balcony', 'deluxe-balcony-room'], ['corner-suite', 'corner-suite'], ['valley-room', 'valley-room'], ['sky-suite', 'sky-suite']]) {

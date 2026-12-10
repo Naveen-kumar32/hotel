@@ -13,7 +13,6 @@ import EnquiryDialog from './components/enquiry/EnquiryDialog';
 import './App.css';
 
 const Calibrator = import.meta.env.DEV ? lazy(() => import('./dev/Calibrator')) : null;
-const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 const SCENES = { building: BuildingScene, floor: FloorScene, unit: UnitScene, view: ViewScene, tour: TourScene };
 
@@ -56,15 +55,6 @@ function Experience() {
 }
 
 function Root() {
-  const route = useRoute();
-  // The builder doesn't need the visitor project loaded
-  if (route.name === 'admin') {
-    return (
-      <Suspense fallback={<BootScreen />}>
-        <AdminApp route={route} />
-      </Suspense>
-    );
-  }
   return (
     <ErrorBoundary title="The project could not be loaded" onRetry={retryProject}>
       <Suspense fallback={<BootScreen />}>

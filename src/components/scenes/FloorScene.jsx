@@ -22,6 +22,7 @@ function groupRooms(p, rooms) {
     if (!groups.has(key)) groups.set(key, { key, label, list: [] });
     groups.get(key).list.push(r);
   }
+  for (const g of groups.values()) g.list.sort((a, b) => a.u.code.localeCompare(b.u.code, undefined, { numeric: true }));
   return [...groups.values()];
 }
 

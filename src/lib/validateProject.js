@@ -88,6 +88,8 @@ export function validateProject(doc) {
       if (a && a.w && Math.abs(a.w / a.h - 2) > 0.01) err(`roomType ${id} tour spot ${sid}: panorama must be 2:1 equirectangular (is ${a.w}×${a.h})`);
       if (s.pos && !(s.pos.length === 2 && s.pos.every(Number.isFinite))) err(`roomType ${id} tour spot ${sid}: pos must be [x, y] (fractions of the room)`);
       if (s.bearing != null && !isBearing(s.bearing)) err(`roomType ${id} tour spot ${sid}: bearing must be 0–359`);
+      if (s.flip != null && typeof s.flip !== 'boolean') err(`roomType ${id} tour spot ${sid}: flip must be true or false`);
+      for (const mk of s.marks || []) if (!mk.label || !Number.isFinite(mk.yaw) || Math.abs(mk.yaw) > 180) err(`roomType ${id} tour spot ${sid}: each mark needs a label and a yaw −180…180`);
       for (const l of s.links || []) {
         if (!spots[l.to]) err(`roomType ${id} tour spot ${sid}: link to unknown spot "${l.to}"`);
         if (!Number.isFinite(l.yaw) || Math.abs(l.yaw) > 180) err(`roomType ${id} tour spot ${sid}: link yaw must be −180…180`);

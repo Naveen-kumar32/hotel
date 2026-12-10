@@ -92,3 +92,8 @@
   .tour__spots { order: -1; flex-basis: 100%; overflow-x: auto; }
   .tour__spots button { flex: 1; white-space: nowrap; }
 }
+
+/* Landscape phones: no room for the mini plan beside the view (the spot buttons still list every room) */
+@media (max-height: 520px) {
+  .tour__map { display: none; }
+}

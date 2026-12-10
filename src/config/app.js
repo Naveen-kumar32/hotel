@@ -20,9 +20,3 @@ export const config = {
 };
 
 export default config;
-
-/**
- * Admin (project builder). DEMO ACCESS ONLY: this check runs in the browser and
- * is not security — a real deployment needs server-side authentication.
- */
-export const adminConfig = { demoPasscode: 'elysian-admin' };

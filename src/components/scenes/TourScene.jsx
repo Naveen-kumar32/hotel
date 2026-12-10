@@ -22,6 +22,8 @@ export default function TourScene({ route }) {
  * A mirror-image room (e.g. the suite at the other end of the wing) shows the
  * same panoramas flipped, so left/right always match its floor plan.
  * Yaws below are in displayed space: mirrored rooms negate the stored yaws.
+ * A spot can also set `flip: true` when its panorama only fits the room's plan
+ * mirror-imaged; its stored yaws are then already in that flipped space.
  */
 function Tour({ p, floor, unit, tour, route }) {
   const d = useMemo(() => unitDetails(p, unit), [p, unit]);
@@ -36,6 +38,8 @@ function Tour({ p, floor, unit, tour, route }) {
   const needle = useRef(null);
   const cone = useRef(null);
   const headingText = useRef(null);
+  const mapRef = useRef(null);
+  const barRef = useRef(null);
 
   // Compass bearing the image centre faces (mirrored rooms swap east and west)
   const rawBearing = spot.bearing ?? d.bearings[0] ?? 180;
@@ -63,11 +67,16 @@ function Tour({ p, floor, unit, tour, route }) {
         ref={viewer}
         src={panoSrc(pano)}
         projection={pano.display || 'perspective'}
-        mirror={mirror}
+        mirror={mirror !== !!spot.flip}
         startYaw={sign * (spot.yaw ?? 0)}
+        viewKey={`${unit.id}:${spotId}`}
+        avoid={() => [mapRef.current, barRef.current]}
         startPitch={spot.pitch ?? 0}
         label={`${d.typeName} ${unit.code}, ${spot.label}`}
-        hotspots={(spot.links || []).map((l) => ({ id: `${spotId}-${l.to}`, yaw: sign * l.yaw, pitch: l.pitch, label: l.label || tour.spots[l.to].label, to: l.to }))}
+        hotspots={[
+          ...(spot.links || []).map((l) => ({ id: `${spotId}-${l.to}`, yaw: sign * l.yaw, pitch: l.pitch, label: l.label || tour.spots[l.to].label, to: l.to })),
+          ...(spot.marks || []).map((mk, i) => ({ id: `${spotId}-mark-${i}`, yaw: sign * mk.yaw, pitch: mk.pitch, label: mk.label, info: true })),
+        ]}
         onSelect={(hs) => go(hs.to, hs.yaw, hs.pitch)}
         onHeading={onHeading}
       />
@@ -96,12 +105,12 @@ function Tour({ p, floor, unit, tour, route }) {
         <span ref={headingText} className="t-mono" />
       </div>
 
-      <aside className="tour__map" aria-label="Where you are in the room">
+      <aside ref={mapRef} className="tour__map" aria-label="Where you are in the room">
         <p className="t-mono">{floor.label} · Room {unit.code} · {spot.label}</p>
         <MiniPlan p={p} floor={floor} slot={slot} tour={tour} current={spotId} coneRef={cone} onSpot={(id) => id !== spotId && go(id)} />
       </aside>
 
-      <footer className="tour__bar">
+      <footer ref={barRef} className="tour__bar">
         <button type="button" className="btn btn--light" onClick={() => goUp(route)}>
           <ArrowLeft size={16} strokeWidth={1.5} /> Back to room
         </button>
@@ -117,7 +126,11 @@ function Tour({ p, floor, unit, tour, route }) {
             <Eye size={16} strokeWidth={1.5} /> Window view
           </button>
         )}
-        <p className="tour__note">AI-generated visualisation of this room type. Not a photograph of the property.</p>
+        <p className="tour__note">
+          {pano.generated?.tool === 'blender'
+            ? '3D visualisation rendered from the floor plan of this room type. Not a photograph of the property.'
+            : 'AI-generated visualisation of this room type. Not a photograph of the property.'}
+        </p>
       </footer>
     </section>
   );

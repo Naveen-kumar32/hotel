@@ -1,10 +1,11 @@
 import { useMemo, useRef } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Eye, Rotate3d } from 'lucide-react';
 import { useProject } from '../../state/ProjectContext';
-import { asset, findFloor, findUnit, floorRooms, plateOf, unitDetails, unitViews, viewImages } from '../../lib/project';
+import { asset, facadeLocation, findFloor, findUnit, floorRooms, plateOf, unitDetails, unitViews, viewImages } from '../../lib/project';
 import { bbox, padBox, compassName } from '../../lib/geometry';
 import { href, navigate, setQuery } from '../../lib/router';
 import { travel } from '../../motion/origin';
+import { useMedia } from '../../lib/useMedia';
 import { prefetch } from '../../lib/preload';
 import ImageStage from '../stage/ImageStage';
 import HotspotLayer, { Spotlight } from '../stage/HotspotLayer';
@@ -35,6 +36,8 @@ function Unit({ p, floor, unit, route }) {
   const interior = d.interiors[imgIndex];
   const plate = plateOf(p, floor);
   const slot = plate.slots[unit.slot];
+  const loc = useMemo(() => facadeLocation(p, floor, unit), [p, floor, unit]);
+  const narrow = useMedia('(max-width: 820px)'); // phones: crop the plan close to the room so doors stay readable
 
   const siblings = floorRooms(p, floor);
   const at = siblings.indexOf(unit);
@@ -121,7 +124,7 @@ function Unit({ p, floor, unit, route }) {
             <ImageStage
               asset={asset(p, plate.asset)}
               mode="region"
-              region={padBox(bbox(slot.points), 1.1, 0.6)}
+              region={narrow ? padBox(bbox(slot.points), 0.3, 0.12) : padBox(bbox(slot.points), 1.1, 0.6)}
               inset={24}
               overlay={({ W, H, layout }) => (
                 <>
@@ -150,12 +153,17 @@ function Unit({ p, floor, unit, route }) {
               region={padBox(bbox(floor.hotspot), 0.04, 1.6)}
               overlay={({ W, H }) => (
                 <>
-                  <Spotlight W={W} H={H} shapes={unit.facade ? [unit.facade] : floor.hotspot} visible />
-                  <HotspotLayer className="hotspots--locate" W={W} H={H} items={[{ id: unit.id, shapes: unit.facade ? [unit.facade] : floor.hotspot, state: 'active' }]} />
+                  <Spotlight W={W} H={H} shapes={loc.shapes} visible />
+                  <HotspotLayer className={`hotspots--locate ${loc.exact ? '' : 'is-behind'}`} W={W} H={H} items={[{ id: unit.id, shapes: loc.shapes, state: 'active' }]} />
                 </>
               )}
             >
-              {!unit.facade && <p className="unit__note t-mono">Faces {d.aspect.toLowerCase()}: not visible on this elevation — it is on the far side of the highlighted floor</p>}
+              {!loc.exact && (
+                <p className="unit__note t-mono">
+                  Faces {d.aspect.toLowerCase()}: not visible on this elevation.{' '}
+                  {loc.behind ? `It sits directly behind room ${loc.behind.code} (dashed outline).` : 'It is on the far side of the highlighted floor.'}
+                </p>
+              )}
             </ImageStage>
           )}
           {placeholder && <span className="badge">Placeholder interior — final render pending</span>}
@@ -257,7 +265,11 @@ function PlanSpots({ W, H, scale = 1, slot, tour, onSpot }) {
   const xs = slot.points.map((q) => q[0]);
   const ys = slot.points.map((q) => q[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const r = 15 / scale; // ~15 px on screen whatever the zoom
+  // ~15 px markers on screen whatever the zoom, smaller in a small room so its doors stay visible;
+  // names only when the room is drawn large enough to hold them
+  const roomPx = Math.min((x1 - x0) * W, (y1 - y0) * H) * scale;
+  const r = Math.min(15, Math.max(12, roomPx / 14)) / scale;
+  const named = roomPx > 150;
   return (
     <g className="plan-spots">
       {Object.entries(tour.spots).map(([id, s], i) => {
@@ -269,7 +281,7 @@ function PlanSpots({ W, H, scale = 1, slot, tour, onSpot }) {
             <title>{`360° view: ${s.label}`}</title>
             <circle cx={cx} cy={cy} r={r} />
             <text x={cx} y={cy + r * 0.38} textAnchor="middle" fontSize={r * 1.05}>{i + 1}</text>
-            <text className="plan-spots__label" x={cx} y={cy + r * 2.1} textAnchor="middle" fontSize={r * 0.75}>{s.label}</text>
+            {named && <text className="plan-spots__label" x={cx} y={cy + r * 2.1} textAnchor="middle" fontSize={r * 0.75} strokeWidth={r * 0.32}>{s.label}</text>}
           </g>
         );
       })}

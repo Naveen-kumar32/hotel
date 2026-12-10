@@ -214,7 +214,6 @@ export default function BuildingScene() {
             )}
           </p>
           <p className="building__lede">{p.meta.intro}</p>
-          <a className="building__admin t-mono" href="#/admin">Builder login →</a>
         </div>
 
         <div className={`building__card ${focusFloor ? 'is-on' : ''}`} aria-live="polite" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && !e.relatedTarget?.closest('.ladder') && setHover(null)}>

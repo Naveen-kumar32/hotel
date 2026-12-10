@@ -14,14 +14,11 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap"
     />
     <script>
-      // Warm the facade image only when the visitor lands on the building view
-      const sample = !sessionStorage.getItem('elysian.activeProject');
-      if (sample && !location.hash.startsWith('#/admin')) {
-        const j = document.createElement('link');
-        Object.assign(j, { rel: 'preload', as: 'fetch', href: '/data/projects/elysian/project.json', crossOrigin: 'anonymous' });
-        document.head.appendChild(j);
-      }
-      if (sample && (!location.hash || location.hash === '#/' || location.hash.startsWith('#/?'))) {
+      // Warm the project data; warm the facade image only when the visitor lands on the building view
+      const j = document.createElement('link');
+      Object.assign(j, { rel: 'preload', as: 'fetch', href: '/data/projects/elysian/project.json', crossOrigin: 'anonymous' });
+      document.head.appendChild(j);
+      if ((!location.hash || location.hash === '#/' || location.hash.startsWith('#/?'))) {
         const l = document.createElement('link');
         Object.assign(l, { rel: 'preload', as: 'image', fetchPriority: 'high' });
         l.setAttribute('imagesrcset', '/images/architecture/hotel-exterior-1600.jpg 1600w, /images/architecture/hotel-exterior.jpg 2688w');

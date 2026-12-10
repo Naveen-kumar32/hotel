@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 15,
-  "updatedAt": "2026-12-07",
+  "revision": 18,
+  "updatedAt": "2026-12-09T21:12:02.749Z",
   "status": "published",
   "sample": true,
   "project": {
@@ -24,7 +24,7 @@
       "w": 2688,
       "h": 1152,
       "status": "final",
-      "alt": "Elysian Hotel & Resort, south facade at golden hour, with its two balconied wings, glass atrium and porte-coch\u00e8re",
+      "alt": "Elysian Hotel & Resort, south facade at golden hour, with its two balconied wings, glass atrium and porte-cochère",
       "bg": "#c9b8a0",
       "generated": {
         "model": "gpt_image_2_6",
@@ -490,7 +490,7 @@
       "src": "tours/elysian-deluxe-bedroom-360.jpg",
       "w": 3840,
       "h": 1920,
-      "alt": "360\u00b0 panorama: bedroom",
+      "alt": "360° panorama: bedroom",
       "status": "final",
       "projection": "equirectangular",
       "variants": [
@@ -512,7 +512,7 @@
       "src": "tours/elysian-deluxe-balcony-360.jpg",
       "w": 3840,
       "h": 1920,
-      "alt": "360\u00b0 panorama: balcony",
+      "alt": "360° panorama: balcony",
       "status": "final",
       "projection": "equirectangular",
       "variants": [
@@ -534,7 +534,7 @@
       "src": "tours/elysian-deluxe-bathroom-360.jpg",
       "w": 3840,
       "h": 1920,
-      "alt": "360\u00b0 panorama: bathroom",
+      "alt": "360° panorama: bathroom",
       "status": "final",
       "projection": "equirectangular",
       "variants": [
@@ -556,7 +556,7 @@
       "src": "tours/elysian-corner-living-360.jpg",
       "w": 3840,
       "h": 1920,
-      "alt": "360\u00b0 panorama: living room",
+      "alt": "360° panorama: living room",
       "status": "final",
       "projection": "equirectangular",
       "variants": [
@@ -578,7 +578,7 @@
       "src": "tours/elysian-corner-bedroom-360.jpg",
       "w": 3840,
       "h": 1920,
-      "alt": "360\u00b0 panorama: bedroom",
+      "alt": "360° panorama: bedroom",
       "status": "final",
       "projection": "equirectangular",
       "variants": [
@@ -600,7 +600,7 @@
       "src": "tours/elysian-valley-bedroom-360.jpg",
       "w": 3840,
       "h": 1920,
-      "alt": "360\u00b0 panorama: bedroom",
+      "alt": "360° panorama: bedroom",
       "status": "final",
       "projection": "equirectangular",
       "variants": [
@@ -622,7 +622,7 @@
       "src": "tours/elysian-valley-bathroom-v2-360.jpg",
       "w": 3840,
       "h": 1920,
-      "alt": "360\u00b0 panorama: bathroom",
+      "alt": "360° panorama: bathroom",
       "status": "final",
       "projection": "equirectangular",
       "variants": [
@@ -644,7 +644,7 @@
       "src": "tours/elysian-sky-living-360.jpg",
       "w": 3840,
       "h": 1920,
-      "alt": "360\u00b0 panorama: living room",
+      "alt": "360° panorama: living room",
       "status": "final",
       "projection": "equirectangular",
       "variants": [
@@ -666,7 +666,7 @@
       "src": "tours/elysian-sky-terrace-360.jpg",
       "w": 3840,
       "h": 1920,
-      "alt": "360\u00b0 panorama: roof terrace",
+      "alt": "360° panorama: roof terrace",
       "status": "final",
       "projection": "equirectangular",
       "variants": [
@@ -688,7 +688,7 @@
       "src": "tours/elysian-corner-bathroom-360.jpg",
       "w": 3840,
       "h": 1920,
-      "alt": "360\u00b0 view: bathroom",
+      "alt": "360° view: bathroom",
       "status": "final",
       "projection": "equirectangular",
       "variants": [
@@ -710,7 +710,7 @@
       "src": "tours/elysian-sky-bedroom-360.jpg",
       "w": 3840,
       "h": 1920,
-      "alt": "360\u00b0 view: bedroom",
+      "alt": "360° view: bedroom",
       "status": "final",
       "projection": "equirectangular",
       "variants": [
@@ -732,7 +732,7 @@
       "src": "tours/elysian-sky-bathroom-360.jpg",
       "w": 3840,
       "h": 1920,
-      "alt": "360\u00b0 view: bathroom",
+      "alt": "360° view: bathroom",
       "status": "final",
       "projection": "equirectangular",
       "variants": [
@@ -748,6 +748,482 @@
       "generated": {
         "model": "gpt_image_2_6",
         "jobId": "8e380d38-82a1-4360-b8f4-43871f9d4264"
+      }
+    },
+    "ast_pano3d_deluxe_bedroom": {
+      "src": "tours/elysian-deluxe-bedroom-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: bedroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-deluxe-bedroom-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-deluxe-bedroom-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_deluxe_balcony": {
+      "src": "tours/elysian-deluxe-balcony-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: balcony",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-deluxe-balcony-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-deluxe-balcony-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_deluxe_bathroom": {
+      "src": "tours/elysian-deluxe-bathroom-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: bathroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-deluxe-bathroom-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-deluxe-bathroom-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_int3d_deluxe": {
+      "src": "interiors/elysian-deluxe-balcony-3d.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Deluxe Balcony Room, rendered from its floor plan",
+      "status": "final",
+      "window": [
+        0,
+        0,
+        0.429,
+        1
+      ],
+      "variants": [
+        {
+          "src": "interiors/elysian-deluxe-balcony-3d-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "interiors/elysian-deluxe-balcony-3d.jpg",
+          "w": 2752
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_valley_bedroom": {
+      "src": "tours/elysian-valley-bedroom-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: bedroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-valley-bedroom-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-valley-bedroom-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_valley_bathroom": {
+      "src": "tours/elysian-valley-bathroom-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: bathroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-valley-bathroom-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-valley-bathroom-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_int3d_valley": {
+      "src": "interiors/elysian-valley-room-3d.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Valley Room, rendered from its floor plan",
+      "status": "final",
+      "window": [
+        0.526,
+        0.061,
+        1,
+        0.751
+      ],
+      "variants": [
+        {
+          "src": "interiors/elysian-valley-room-3d-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "interiors/elysian-valley-room-3d.jpg",
+          "w": 2752
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_corner_living": {
+      "src": "tours/elysian-corner-living-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: living room",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-corner-living-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-corner-living-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_corner_entrance": {
+      "src": "tours/elysian-corner-entrance-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: entrance hall",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-corner-entrance-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-corner-entrance-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_corner_bedroom": {
+      "src": "tours/elysian-corner-bedroom-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: bedroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-corner-bedroom-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-corner-bedroom-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_corner_dressing": {
+      "src": "tours/elysian-corner-dressing-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: dressing room",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-corner-dressing-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-corner-dressing-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_corner_bathroom": {
+      "src": "tours/elysian-corner-bathroom-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: bathroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-corner-bathroom-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-corner-bathroom-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_int3d_corner": {
+      "src": "interiors/elysian-corner-suite-3d.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Corner Suite, rendered from its floor plan",
+      "status": "final",
+      "window": [
+        0,
+        0.18,
+        0.499,
+        0.774
+      ],
+      "variants": [
+        {
+          "src": "interiors/elysian-corner-suite-3d-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "interiors/elysian-corner-suite-3d.jpg",
+          "w": 2752
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_sky_living": {
+      "src": "tours/elysian-sky-living-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: living room",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-sky-living-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-sky-living-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_sky_kitchen": {
+      "src": "tours/elysian-sky-kitchen-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: kitchen & lounge",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-sky-kitchen-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-sky-kitchen-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_sky_bedroom": {
+      "src": "tours/elysian-sky-bedroom-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: bedroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-sky-bedroom-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-sky-bedroom-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_sky_bathroom": {
+      "src": "tours/elysian-sky-bathroom-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: bathroom",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-sky-bathroom-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-sky-bathroom-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_sky_terrace": {
+      "src": "tours/elysian-sky-terrace-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: roof terrace",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-sky-terrace-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-sky-terrace-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_int3d_sky": {
+      "src": "interiors/elysian-sky-suite-3d.jpg",
+      "w": 2752,
+      "h": 1536,
+      "alt": "Sky Suite, rendered from its floor plan",
+      "status": "final",
+      "window": [
+        0.898,
+        0,
+        1,
+        0.963
+      ],
+      "variants": [
+        {
+          "src": "interiors/elysian-sky-suite-3d-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "interiors/elysian-sky-suite-3d.jpg",
+          "w": 2752
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
+      }
+    },
+    "ast_pano3d_sky_walkin": {
+      "src": "tours/elysian-sky-walkin-3d-360.jpg",
+      "w": 4096,
+      "h": 2048,
+      "alt": "360° view: walk-in wardrobe",
+      "status": "final",
+      "projection": "equirectangular",
+      "display": "exact",
+      "variants": [
+        {
+          "src": "tours/elysian-sky-walkin-3d-360-2048.jpg",
+          "w": 2048
+        },
+        {
+          "src": "tours/elysian-sky-walkin-3d-360.jpg",
+          "w": 4096
+        }
+      ],
+      "generated": {
+        "tool": "blender",
+        "from": "scripts/room-layouts.mjs"
       }
     }
   },
@@ -1793,13 +2269,13 @@
     "deluxe-balcony": {
       "name": "Deluxe Balcony Room",
       "category": "room",
-      "areaM2": 42,
-      "outdoorM2": 6,
+      "areaM2": 36,
+      "outdoorM2": 10,
       "beds": "1 king",
       "guests": 2,
       "bathrooms": 1,
       "interiors": [
-        "ast_int_deluxe"
+        "ast_int3d_deluxe"
       ],
       "summary": "South-facing, with full-height glass doors onto a private balcony above the gardens.",
       "features": [
@@ -1813,63 +2289,70 @@
         "spots": {
           "bedroom": {
             "label": "Bedroom",
-            "pano": "ast_pano_deluxe_bedroom",
+            "pano": "ast_pano3d_deluxe_bedroom",
             "yaw": 0,
+            "pos": [
+              0.6,
+              0.5833
+            ],
+            "bearing": 180,
             "links": [
               {
                 "to": "balcony",
-                "yaw": 0,
-                "pitch": -14,
+                "yaw": -16,
+                "pitch": -8,
                 "label": "Balcony"
               },
               {
                 "to": "bathroom",
-                "yaw": 164,
-                "pitch": -10,
+                "yaw": 157,
+                "pitch": -8,
                 "label": "Bathroom"
               }
             ],
-            "pos": [
-              0.62,
-              0.6
-            ],
-            "bearing": 180
+            "marks": [
+              {
+                "label": "Entrance",
+                "yaw": -166,
+                "pitch": -2
+              }
+            ]
           },
           "balcony": {
             "label": "Balcony",
-            "pano": "ast_pano_deluxe_balcony",
+            "pano": "ast_pano3d_deluxe_balcony",
             "yaw": 0,
+            "pos": [
+              0.7667,
+              1.1417
+            ],
+            "bearing": 180,
             "links": [
               {
                 "to": "bedroom",
-                "yaw": -127,
-                "pitch": -10,
+                "yaw": 161,
+                "pitch": -8,
                 "label": "Bedroom"
               }
-            ],
-            "pos": [
-              0.3,
-              1.13
-            ],
-            "bearing": 180
+            ]
           },
           "bathroom": {
             "label": "Bathroom",
-            "pano": "ast_pano_deluxe_bathroom",
-            "yaw": -20,
+            "pano": "ast_pano3d_deluxe_bathroom",
+            "yaw": 0,
+            "pos": [
+              0.2833,
+              0.225
+            ],
+            "bearing": 0,
             "links": [
               {
                 "to": "bedroom",
-                "yaw": -152,
-                "pitch": -10,
+                "yaw": 93,
+                "pitch": -8,
                 "label": "Bedroom"
               }
-            ],
-            "pos": [
-              0.23,
-              0.2
-            ],
-            "bearing": 302
+            ]
           }
         }
       }
@@ -1877,81 +2360,142 @@
     "corner-suite": {
       "name": "Corner Suite",
       "category": "suite",
-      "areaM2": 78,
-      "outdoorM2": 9,
+      "areaM2": 92,
+      "outdoorM2": 0,
       "beds": "1 king + sofa bed",
       "guests": 3,
-      "bathrooms": 1.5,
+      "bathrooms": 1,
       "interiors": [
-        "ast_int_corner"
+        "ast_int3d_corner"
       ],
       "summary": "Dual-aspect suite at the end of each wing, with wraparound glazing and a separate living room.",
       "features": [
         "Two glass walls",
         "Separate living room",
         "Soaking tub",
-        "Guest powder room"
+        "Walk-through dressing room"
       ],
       "tour": {
         "start": "living",
         "spots": {
           "living": {
             "label": "Living room",
-            "pano": "ast_pano_corner_living",
+            "pano": "ast_pano3d_corner_living",
             "yaw": 0,
+            "pos": [
+              0.4559,
+              0.6103
+            ],
+            "bearing": 210,
             "links": [
               {
                 "to": "bedroom",
-                "yaw": 166,
-                "pitch": -10,
+                "yaw": 156,
+                "pitch": -8,
                 "label": "Bedroom"
+              },
+              {
+                "to": "entrance",
+                "yaw": -149,
+                "pitch": -12,
+                "label": "Entrance hall"
               }
-            ],
-            "pos": [
-              0.45,
-              0.78
-            ],
-            "bearing": 225
+            ]
           },
-          "bedroom": {
-            "label": "Bedroom",
-            "pano": "ast_pano_corner_bedroom",
+          "entrance": {
+            "label": "Entrance hall",
+            "pano": "ast_pano3d_corner_entrance",
             "yaw": 0,
+            "pos": [
+              0.8235,
+              0.5074
+            ],
+            "bearing": 250,
             "links": [
               {
                 "to": "living",
-                "yaw": 157,
-                "pitch": -10,
+                "yaw": -9,
+                "pitch": -12,
                 "label": "Living room"
               },
               {
-                "to": "bathroom",
-                "yaw": 70,
-                "pitch": -10,
-                "label": "Dressing & bathroom"
+                "to": "bedroom",
+                "yaw": 42,
+                "pitch": -8,
+                "label": "Bedroom"
               }
             ],
-            "pos": [
-              0.4,
-              0.42
-            ],
-            "bearing": 23
+            "marks": [
+              {
+                "label": "Front door",
+                "yaw": -166,
+                "pitch": -2
+              }
+            ]
           },
-          "bathroom": {
-            "label": "Bathroom",
-            "pano": "ast_pano_corner_bathroom",
-            "yaw": -30,
+          "bedroom": {
+            "label": "Bedroom",
+            "pano": "ast_pano3d_corner_bedroom",
+            "yaw": 0,
             "pos": [
-              0.8,
-              0.15
+              0.3382,
+              0.2721
             ],
-            "bearing": 60,
+            "bearing": 0,
+            "links": [
+              {
+                "to": "living",
+                "yaw": 155,
+                "pitch": -8,
+                "label": "Living room"
+              },
+              {
+                "to": "dressing",
+                "yaw": 110,
+                "pitch": -8,
+                "label": "Dressing room"
+              }
+            ]
+          },
+          "dressing": {
+            "label": "Dressing room",
+            "pano": "ast_pano3d_corner_dressing",
+            "yaw": 0,
+            "pos": [
+              0.7941,
+              0.3272
+            ],
+            "bearing": 90,
             "links": [
               {
                 "to": "bedroom",
-                "yaw": -149,
-                "pitch": -10,
+                "yaw": -180,
+                "pitch": -8,
                 "label": "Bedroom"
+              },
+              {
+                "to": "bathroom",
+                "yaw": -90,
+                "pitch": -8,
+                "label": "Bathroom"
+              }
+            ]
+          },
+          "bathroom": {
+            "label": "Bathroom",
+            "pano": "ast_pano3d_corner_bathroom",
+            "yaw": 0,
+            "pos": [
+              0.7941,
+              0.1471
+            ],
+            "bearing": 0,
+            "links": [
+              {
+                "to": "dressing",
+                "yaw": -180,
+                "pitch": -8,
+                "label": "Dressing room"
               }
             ]
           }
@@ -1961,13 +2505,13 @@
     "valley-room": {
       "name": "Valley Room",
       "category": "room",
-      "areaM2": 38,
+      "areaM2": 36,
       "outdoorM2": 0,
       "beds": "1 king or 2 twin",
       "guests": 2,
       "bathrooms": 1,
       "interiors": [
-        "ast_int_valley"
+        "ast_int3d_valley"
       ],
       "summary": "Quiet north-facing room with a stone window seat framing the mountain valley.",
       "features": [
@@ -1981,39 +2525,46 @@
         "spots": {
           "bedroom": {
             "label": "Bedroom",
-            "pano": "ast_pano_valley_bedroom",
+            "pano": "ast_pano3d_valley_bedroom",
             "yaw": 0,
+            "pos": [
+              0.5833,
+              0.3833
+            ],
+            "bearing": 0,
             "links": [
               {
                 "to": "bathroom",
-                "yaw": -157,
-                "pitch": -10,
+                "yaw": -159,
+                "pitch": -8,
                 "label": "Bathroom"
               }
             ],
-            "pos": [
-              0.6,
-              0.42
-            ],
-            "bearing": 0
+            "marks": [
+              {
+                "label": "Entrance",
+                "yaw": -179,
+                "pitch": -2
+              }
+            ]
           },
           "bathroom": {
             "label": "Bathroom",
-            "pano": "ast_pano_valley_bathroom",
-            "yaw": -75,
+            "pano": "ast_pano3d_valley_bathroom",
+            "yaw": 0,
+            "pos": [
+              0.25,
+              0.7917
+            ],
+            "bearing": 90,
             "links": [
               {
                 "to": "bedroom",
-                "yaw": -146,
-                "pitch": -10,
+                "yaw": -8,
+                "pitch": -8,
                 "label": "Bedroom"
               }
-            ],
-            "pos": [
-              0.22,
-              0.83
-            ],
-            "bearing": 189
+            ]
           }
         }
       }
@@ -2021,19 +2572,20 @@
     "sky-suite": {
       "name": "Sky Suite",
       "category": "suite",
-      "areaM2": 165,
-      "outdoorM2": 70,
-      "beds": "1 king + 1 queen",
-      "guests": 4,
-      "bathrooms": 2,
+      "areaM2": 245,
+      "outdoorM2": 65,
+      "beds": "1 king + sofa bed",
+      "guests": 3,
+      "bathrooms": 1,
       "interiors": [
-        "ast_int_sky"
+        "ast_int3d_sky"
       ],
       "summary": "Full-depth suite beneath the timber roof, with a private roof terrace and views on three sides.",
       "features": [
         "Private roof terrace",
         "Views on three sides",
         "Dining for six",
+        "Walk-in wardrobe",
         "Timber-lined ceiling"
       ],
       "tour": {
@@ -2041,87 +2593,142 @@
         "spots": {
           "living": {
             "label": "Living room",
-            "pano": "ast_pano_sky_living",
+            "pano": "ast_pano3d_sky_living",
             "yaw": 0,
+            "pos": [
+              0.6056,
+              0.7574
+            ],
+            "bearing": 240,
             "links": [
               {
                 "to": "terrace",
-                "yaw": 0,
-                "pitch": -12,
+                "yaw": -4,
+                "pitch": -8,
                 "label": "Roof terrace"
               },
               {
                 "to": "bedroom",
-                "yaw": 165,
-                "pitch": -10,
+                "yaw": 39,
+                "pitch": -8,
                 "label": "Bedroom"
+              },
+              {
+                "to": "kitchen",
+                "yaw": 146,
+                "pitch": -12,
+                "label": "Kitchen & lounge"
               }
-            ],
-            "pos": [
-              0.5,
-              0.68
-            ],
-            "bearing": 180
+            ]
           },
-          "bedroom": {
-            "label": "Bedroom",
-            "pano": "ast_pano_sky_bedroom",
-            "yaw": -124,
+          "kitchen": {
+            "label": "Kitchen & lounge",
+            "pano": "ast_pano3d_sky_kitchen",
+            "yaw": 0,
             "pos": [
-              0.32,
-              0.2
+              0.7444,
+              0.3824
             ],
-            "bearing": 246,
+            "bearing": 300,
             "links": [
               {
                 "to": "living",
-                "yaw": -66,
-                "pitch": -10,
+                "yaw": -94,
+                "pitch": -12,
+                "label": "Living room"
+              }
+            ],
+            "marks": [
+              {
+                "label": "Front door",
+                "yaw": 169,
+                "pitch": -2
+              }
+            ]
+          },
+          "bedroom": {
+            "label": "Bedroom",
+            "pano": "ast_pano3d_sky_bedroom",
+            "yaw": 0,
+            "pos": [
+              0.1667,
+              0.4853
+            ],
+            "bearing": 90,
+            "links": [
+              {
+                "to": "living",
+                "yaw": 93,
+                "pitch": -8,
                 "label": "Living room"
               },
               {
                 "to": "bathroom",
-                "yaw": 158,
-                "pitch": -10,
+                "yaw": -98,
+                "pitch": -8,
                 "label": "Bathroom"
+              },
+              {
+                "to": "walkin",
+                "yaw": -38,
+                "pitch": -8,
+                "label": "Walk-in wardrobe"
+              }
+            ]
+          },
+          "walkin": {
+            "label": "Walk-in wardrobe",
+            "pano": "ast_pano3d_sky_walkin",
+            "yaw": 0,
+            "pos": [
+              0.3333,
+              0.239
+            ],
+            "bearing": 0,
+            "links": [
+              {
+                "to": "bedroom",
+                "yaw": 155,
+                "pitch": -8,
+                "label": "Bedroom"
               }
             ]
           },
           "bathroom": {
             "label": "Bathroom",
-            "pano": "ast_pano_sky_bathroom",
+            "pano": "ast_pano3d_sky_bathroom",
             "yaw": 0,
             "pos": [
-              0.72,
-              0.2
+              0.1444,
+              0.1544
             ],
-            "bearing": 40,
+            "bearing": 0,
             "links": [
               {
                 "to": "bedroom",
-                "yaw": -147,
-                "pitch": -10,
+                "yaw": 179,
+                "pitch": -8,
                 "label": "Bedroom"
               }
             ]
           },
           "terrace": {
             "label": "Roof terrace",
-            "pano": "ast_pano_sky_terrace",
+            "pano": "ast_pano3d_sky_terrace",
             "yaw": 0,
+            "pos": [
+              0.3778,
+              1.1324
+            ],
+            "bearing": 180,
             "links": [
               {
                 "to": "living",
-                "yaw": -157,
-                "pitch": -10,
+                "yaw": 156,
+                "pitch": -8,
                 "label": "Living room"
               }
-            ],
-            "pos": [
-              0.5,
-              1.13
-            ],
-            "bearing": 180
+            ]
           }
         }
       }

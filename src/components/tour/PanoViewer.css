@@ -62,3 +62,21 @@
   pointer-events: none;
 }
 .pano--loading .pano__loading { background: var(--night); }
+
+/* Information marker: a label pinned to a feature of the room (not clickable, never blocks dragging) */
+.pano__spot--info { pointer-events: none !important; gap: 0.35rem; }
+.pano__spot-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brass-2);
+  box-shadow: 0 0 0 4px rgba(196, 160, 106, 0.28), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.pano__spot--info .pano__spot-label { background: rgba(15, 17, 21, 0.6); font-size: 0.68rem; }
+
+/* Doorway out of view: docked at the screen edge with an arrow */
+.pano__spot[data-edge='left'], .pano__spot[data-edge='right'] { gap: 0; }
+.pano__spot[data-edge='left'] .pano__spot-ring, .pano__spot[data-edge='right'] .pano__spot-ring { display: none; }
+.pano__spot[data-edge='left'] .pano__spot-label::before { content: '← '; }
+.pano__spot[data-edge='right'] .pano__spot-label::after { content: ' →'; }
+.pano__spot[data-edge='left'] .pano__spot-label, .pano__spot[data-edge='right'] .pano__spot-label { background: rgba(15, 17, 21, 0.82); border: 1px solid rgba(255, 255, 255, 0.35); }

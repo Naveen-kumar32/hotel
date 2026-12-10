@@ -53,22 +53,16 @@ links placed at a compass yaw. The viewer (`src/components/tour/PanoViewer.jsx`)
 WebGL — no 3D library — with drag/inertia, pinch/scroll zoom, arrow keys, a crossfading
 "walk" between spots, and a flat fallback when WebGL is unavailable.
 
-## Project builder (admin)
+The Elysian tours are rendered from 3D rooms built from the same layout the floor plans are
+drawn from (`scripts/room-layouts.mjs`; pipeline in ASSETS.md), so the plan and the 360° view
+always agree. Doorways out of view dock at the screen edge as arrow pills.
 
-`#/admin` → sign in → **New project**, then six steps:
+## Project builder (removed from the site)
 
-1. **Project** — name, intro, contact, which way the facade faces.
-2. **Building & floors** — upload the building image, drag the building box, set the floor
-   count; **Snap to slab lines** detects the floor slabs in the image.
-3. **Floor plans & rooms** — upload plans, draw rooms (or **Auto-layout**), set each room's
-   type and window directions.
-4. **Room types & tours** — specs, interior photos, 360° panoramas.
-5. **Window views** — upload views and tag their direction and day/night.
-6. **Review & preview** — the draft is compiled to the project schema, validated, and
-   previewed as the live experience; export `project.json`.
-
-Drafts and uploads are stored in the browser (IndexedDB) — the login is a demo gate, not
-security. A backend would replace `src/lib/localStore.js` and the passcode check.
+The admin page (`#/admin`, the browser-only project builder) has been taken out of the site:
+no link, no route, and it is not in the build. Its source is still in the repository, unused
+(`src/admin/`, `src/lib/compile.js`, `src/lib/localStore.js`, `src/lib/detect.js`), pending a
+decision to delete it.
 
 ## Tools
 

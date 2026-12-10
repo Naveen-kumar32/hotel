@@ -1,26 +1,13 @@
 import { createContext, use, useContext } from 'react';
-import { fetchProject, prepareProject } from '../lib/project';
-import { getActiveProject, getDraft, fileUrl } from '../lib/localStore';
-import { compileDraft, resolveFiles } from '../lib/compile';
+import { fetchProject } from '../lib/project';
 
 const ProjectContext = createContext(null);
 let cache = { key: null, promise: null };
 
-/** The sample project, or a builder draft being previewed (?project=<id> sets it for the session). */
-async function loadActive(id) {
-  if (!id) return fetchProject();
-  const draft = await getDraft(id);
-  if (!draft) throw new Error('This preview project no longer exists in this browser.');
-  const doc = await resolveFiles(compileDraft(draft), fileUrl);
-  const p = prepareProject(doc);
-  p.previewOf = draft;
-  return p;
-}
-
 /** Reads the project with React 19 `use()`; suspends while loading, throws on error. */
 export function ProjectProvider({ children }) {
-  const key = getActiveProject() || 'sample';
-  if (cache.key !== key) cache = { key, promise: loadActive(key === 'sample' ? null : key) };
+  const key = 'sample';
+  if (cache.key !== key) cache = { key, promise: fetchProject() };
   const project = use(cache.promise);
   return <ProjectContext value={project}>{children}</ProjectContext>;
 }
